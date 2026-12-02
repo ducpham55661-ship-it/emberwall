@@ -1,0 +1,4036 @@
+{
+ "goblin_walk": {
+  "n": 4,
+  "fw": 374,
+  "fh": 320,
+  "figH": 303,
+  "anchor": "bottom-center",
+  "chanCachDay": 5,
+  "kieu": "gon",
+  "huong": "phai",
+  "dang": "v3",
+  "q": 84
+ },
+ "golem_walk": {
+  "n": 4,
+  "fw": 336,
+  "fh": 320,
+  "figH": 298,
+  "anchor": "bottom-center",
+  "q": 86,
+  "chanCachDay": 5,
+  "kieu": "gon"
+ },
+ "tusk_atk": {
+  "n": 3,
+  "fw": 616,
+  "fh": 320,
+  "figH": 268,
+  "anchor": "bottom-center",
+  "q": 88,
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "sang": true
+ },
+ "shroom_walk": {
+  "n": 4,
+  "fw": 320,
+  "fh": 320,
+  "figH": 179,
+  "anchor": "bottom-center",
+  "chanCachDay": 5,
+  "kieu": "gon",
+  "huong": "phai",
+  "dang": "v3",
+  "q": 90
+ },
+ "shield_walk": {
+  "n": 4,
+  "fw": 344,
+  "fh": 320,
+  "figH": 306,
+  "anchor": "bottom-center",
+  "q": 80,
+  "chanCachDay": 5,
+  "kieu": "gon"
+ },
+ "ram_atk": {
+  "n": 3,
+  "fw": 602,
+  "fh": 320,
+  "figH": 310,
+  "anchor": "bottom-center",
+  "q": 88,
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 0.961,
+  "kieu": "gon",
+  "sang": true
+ },
+ "imp_walk": {
+  "n": 4,
+  "fw": 224,
+  "fh": 320,
+  "figH": 239,
+  "anchor": "bottom-center",
+  "chanCachDay": 5,
+  "kieu": "gon",
+  "huong": "phai",
+  "dang": "v3",
+  "q": 90
+ },
+ "yeti_walk": {
+  "n": 4,
+  "fw": 324,
+  "fh": 320,
+  "figH": 301,
+  "anchor": "bottom-center",
+  "q": 86,
+  "chanCachDay": 5,
+  "kieu": "gon"
+ },
+ "lynx_atk": {
+  "n": 3,
+  "fw": 574,
+  "fh": 320,
+  "figH": 289,
+  "anchor": "bottom-center",
+  "q": 88,
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "sang": true
+ },
+ "leo_atk": {
+  "n": 3,
+  "fw": 516,
+  "fh": 320,
+  "figH": 210,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "huong": "phai",
+  "sang": true,
+  "dang": "cao",
+  "q": 90
+ },
+ "pyra_atk": {
+  "n": 3,
+  "fw": 554,
+  "fh": 332,
+  "figH": 290,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "huong": "phai",
+  "sang": true,
+  "dang": "gon4",
+  "he": "lua",
+  "q": 90,
+  "suaTay": "02/12: vẽ lại khung 3 (tay nắm, vũ khí đủ)"
+ },
+ "sylva_atk": {
+  "n": 3,
+  "fw": 480,
+  "fh": 320,
+  "figH": 299,
+  "anchor": "bottom-center",
+  "q": 88,
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "sang": true
+ },
+ "flint_atk": {
+  "n": 3,
+  "fw": 496,
+  "fh": 320,
+  "figH": 257,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "huong": "phai",
+  "sang": true,
+  "dang": "cao",
+  "q": 90
+ },
+ "frost_atk": {
+  "n": 3,
+  "fw": 662,
+  "fh": 320,
+  "figH": 289,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "huong": "phai",
+  "sang": true,
+  "dang": "gon4",
+  "he": "nuoc",
+  "q": 90,
+  "suaTay": "02/12: vẽ lại khung 3 (tay nắm, vũ khí đủ)"
+ },
+ "ogre_walk": {
+  "n": 4,
+  "fw": 530,
+  "fh": 400,
+  "figH": 375,
+  "anchor": "bottom-center",
+  "q": 56,
+  "chanCachDay": 5,
+  "kieu": "gon"
+ },
+ "frost": {
+  "n": 1,
+  "fw": 192,
+  "fh": 300,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 0,
+  "kieu": "gon",
+  "he": "nuoc",
+  "dang": "gon4",
+  "moTa": "nữ pháp sư băng kiểu gọn 3,5-4 đầu, gậy bông tuyết to",
+  "pxGoc": 532,
+  "thanH": 238,
+  "q": 90
+ },
+ "lynx": {
+  "n": 1,
+  "fw": 256,
+  "fh": 300,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "q": 88,
+  "be": false,
+  "chanCachDay": 0,
+  "kieu": "gon"
+ },
+ "pyra": {
+  "n": 1,
+  "fw": 204,
+  "fh": 300,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 0,
+  "kieu": "gon",
+  "he": "lua",
+  "dang": "gon4",
+  "moTa": "nữ pháp sư lửa kiểu gọn 3,5-4 đầu, gậy lửa to cán liền",
+  "pxGoc": 581,
+  "thanH": 233,
+  "q": 90
+ },
+ "leo": {
+  "n": 1,
+  "fw": 224,
+  "fh": 300,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 0,
+  "kieu": "gon",
+  "dang": "cao",
+  "pxGoc": 378,
+  "q": 90
+ },
+ "tusk": {
+  "n": 1,
+  "fw": 190,
+  "fh": 300,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "q": 88,
+  "be": false,
+  "chanCachDay": 0,
+  "kieu": "gon"
+ },
+ "sylva": {
+  "n": 1,
+  "fw": 232,
+  "fh": 300,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "q": 88,
+  "be": false,
+  "chanCachDay": 0,
+  "kieu": "gon"
+ },
+ "flint": {
+  "n": 1,
+  "fw": 216,
+  "fh": 300,
+  "figH": 276,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 0,
+  "kieu": "gon",
+  "dang": "cao",
+  "pxGoc": 485,
+  "q": 90
+ },
+ "ram": {
+  "n": 1,
+  "fw": 256,
+  "fh": 300,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "q": 88,
+  "be": false,
+  "chanCachDay": 0,
+  "kieu": "gon"
+ },
+ "goblin": {
+  "n": 1,
+  "fw": 350,
+  "fh": 320,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "chanCachDay": 0,
+  "kieu": "gon",
+  "huong": "phai",
+  "dang": "v3",
+  "q": 90
+ },
+ "shroom": {
+  "n": 1,
+  "fw": 262,
+  "fh": 320,
+  "figH": 175,
+  "anchor": "bottom-center",
+  "chanCachDay": 0,
+  "kieu": "gon",
+  "huong": "phai",
+  "dang": "v3",
+  "q": 90
+ },
+ "golem": {
+  "n": 1,
+  "fw": 328,
+  "fh": 320,
+  "figH": 296,
+  "anchor": "bottom-center",
+  "q": 86,
+  "chanCachDay": 0,
+  "kieu": "gon"
+ },
+ "imp": {
+  "n": 1,
+  "fw": 244,
+  "fh": 320,
+  "figH": 245,
+  "anchor": "bottom-center",
+  "chanCachDay": 0,
+  "kieu": "gon",
+  "huong": "phai",
+  "dang": "v3",
+  "q": 90
+ },
+ "yeti": {
+  "n": 1,
+  "fw": 298,
+  "fh": 320,
+  "figH": 295,
+  "anchor": "bottom-center",
+  "q": 86,
+  "chanCachDay": 0,
+  "kieu": "gon"
+ },
+ "ogre": {
+  "n": 1,
+  "fw": 520,
+  "fh": 400,
+  "figH": 371,
+  "anchor": "bottom-center",
+  "q": 86,
+  "chanCachDay": 0,
+  "kieu": "gon"
+ },
+ "shield": {
+  "n": 1,
+  "fw": 336,
+  "fh": 320,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "q": 86,
+  "chanCachDay": 0,
+  "kieu": "gon"
+ },
+ "tusk_walk": {
+  "n": 4,
+  "fw": 260,
+  "fh": 320,
+  "figH": 285,
+  "thanH": 282,
+  "anchor": "bottom-center",
+  "q": 88,
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "sang": false,
+  "huong": "phai"
+ },
+ "leo_walk": {
+  "n": 4,
+  "fw": 274,
+  "fh": 320,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "huong": "phai",
+  "sang": false,
+  "dang": "cao",
+  "thanH": 299,
+  "q": 90
+ },
+ "lynx_walk": {
+  "n": 4,
+  "fw": 320,
+  "fh": 320,
+  "figH": 300,
+  "thanH": 300,
+  "anchor": "bottom-center",
+  "q": 88,
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "sang": false,
+  "huong": "phai"
+ },
+ "ram_walk": {
+  "n": 4,
+  "fw": 290,
+  "fh": 320,
+  "figH": 300,
+  "thanH": 300,
+  "anchor": "bottom-center",
+  "q": 88,
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "sang": false,
+  "huong": "phai"
+ },
+ "tru_no_thap": {
+  "n": 1,
+  "fw": 181,
+  "fh": 200,
+  "anchor": "bottom-center",
+  "mam": [
+   91,
+   24
+  ],
+  "kieu": "gon"
+ },
+ "tru_no_vukhi": {
+  "n": 1,
+  "fw": 211,
+  "fh": 144,
+  "truc": [
+   97,
+   97
+  ],
+  "huong": "phai",
+  "kieu": "gon"
+ },
+ "tru_no_vukhi_ban": {
+  "n": 1,
+  "fw": 211,
+  "fh": 144,
+  "truc": [
+   97,
+   97
+  ],
+  "huong": "phai",
+  "kieu": "gon"
+ },
+ "tru_no": {
+  "n": 1,
+  "fw": 211,
+  "fh": 273,
+  "anchor": "chan",
+  "chan": [
+   96,
+   273
+  ],
+  "thapH": 200,
+  "kieu": "gon"
+ },
+ "tru_phao_thap": {
+  "n": 1,
+  "fw": 182,
+  "fh": 200,
+  "anchor": "bottom-center",
+  "mam": [
+   91,
+   24
+  ],
+  "kieu": "gon"
+ },
+ "tru_phao_vukhi": {
+  "n": 1,
+  "fw": 185,
+  "fh": 108,
+  "truc": [
+   92,
+   87
+  ],
+  "huong": "phai",
+  "kieu": "gon"
+ },
+ "tru_phao": {
+  "n": 1,
+  "fw": 185,
+  "fh": 263,
+  "anchor": "chan",
+  "chan": [
+   92,
+   263
+  ],
+  "thapH": 200,
+  "kieu": "gon"
+ },
+ "tru_da_thap": {
+  "n": 1,
+  "fw": 182,
+  "fh": 200,
+  "anchor": "bottom-center",
+  "mam": [
+   91,
+   24
+  ],
+  "kieu": "gon"
+ },
+ "tru_da_vukhi": {
+  "n": 1,
+  "fw": 181,
+  "fh": 145,
+  "truc": [
+   102,
+   123
+  ],
+  "huong": "phai",
+  "kieu": "gon",
+  "ghichu": "02/12: da nam phia SAU (trai) khi san sang; ban vua ban can vang ve phia truoc (phai). Truc chung moi."
+ },
+ "tru_da_vukhi_ban": {
+  "n": 1,
+  "fw": 211,
+  "fh": 145,
+  "truc": [
+   102,
+   123
+  ],
+  "huong": "phai",
+  "kieu": "gon",
+  "ghichu": "02/12: da nam phia SAU (trai) khi san sang; ban vua ban can vang ve phia truoc (phai). Truc chung moi."
+ },
+ "tru_da": {
+  "n": 1,
+  "fw": 193,
+  "fh": 299,
+  "anchor": "chan",
+  "chan": [
+   91,
+   299
+  ],
+  "thapH": 200,
+  "kieu": "gon"
+ },
+ "tru_nhay_thap": {
+  "n": 1,
+  "fw": 182,
+  "fh": 200,
+  "anchor": "bottom-center",
+  "mam": [
+   91,
+   24
+  ],
+  "kieu": "gon"
+ },
+ "tru_nhay_vukhi": {
+  "n": 1,
+  "fw": 212,
+  "fh": 128,
+  "truc": [
+   89,
+   107
+  ],
+  "huong": "phai",
+  "kieu": "gon"
+ },
+ "tru_nhay": {
+  "n": 1,
+  "fw": 214,
+  "fh": 283,
+  "anchor": "chan",
+  "chan": [
+   91,
+   283
+  ],
+  "thapH": 200,
+  "kieu": "gon"
+ },
+ "dan_no": {
+  "n": 1,
+  "fw": 154,
+  "fh": 34,
+  "anchor": "center",
+  "huong": "phai",
+  "kieu": "gon"
+ },
+ "dan_phao": {
+  "n": 1,
+  "fw": 111,
+  "fh": 67,
+  "anchor": "center",
+  "huong": "phai",
+  "kieu": "gon"
+ },
+ "dan_da": {
+  "n": 1,
+  "fw": 69,
+  "fh": 66,
+  "anchor": "center",
+  "huong": "phai",
+  "kieu": "gon"
+ },
+ "dan_nhay": {
+  "n": 1,
+  "fw": 112,
+  "fh": 55,
+  "anchor": "center",
+  "huong": "phai",
+  "kieu": "gon"
+ },
+ "vung_nhay": {
+  "n": 1,
+  "fw": 145,
+  "fh": 57,
+  "anchor": "center",
+  "huong": "phai",
+  "kieu": "gon"
+ },
+ "rao": {
+  "n": 1,
+  "fw": 76,
+  "fh": 120,
+  "anchor": "chan",
+  "chan": [
+   38,
+   106
+  ],
+  "huong": "phai",
+  "kieu": "gon"
+ },
+ "rao_nut": {
+  "n": 1,
+  "fw": 76,
+  "fh": 120,
+  "anchor": "chan",
+  "chan": [
+   38,
+   106
+  ],
+  "huong": "phai",
+  "kieu": "gon"
+ },
+ "rao_gay": {
+  "n": 1,
+  "fw": 76,
+  "fh": 120,
+  "anchor": "chan",
+  "chan": [
+   38,
+   106
+  ],
+  "huong": "phai",
+  "kieu": "gon"
+ },
+ "pyra_3": {
+  "n": 1,
+  "fw": 304,
+  "fh": 300,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "q": 90,
+  "be": false,
+  "chanCachDay": 0,
+  "kieu": "gon",
+  "sao": 3
+ },
+ "leo_3": {
+  "n": 1,
+  "fw": 262,
+  "fh": 300,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "q": 90,
+  "be": false,
+  "chanCachDay": 0,
+  "kieu": "gon",
+  "sao": 3
+ },
+ "sylva_3": {
+  "n": 1,
+  "fw": 320,
+  "fh": 300,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "q": 90,
+  "be": false,
+  "chanCachDay": 0,
+  "kieu": "gon",
+  "sao": 3
+ },
+ "tusk_3": {
+  "n": 1,
+  "fw": 232,
+  "fh": 300,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "q": 90,
+  "be": false,
+  "chanCachDay": 0,
+  "kieu": "gon",
+  "sao": 3
+ },
+ "flint_3": {
+  "n": 1,
+  "fw": 272,
+  "fh": 300,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "q": 90,
+  "be": false,
+  "chanCachDay": 0,
+  "kieu": "gon",
+  "sao": 3
+ },
+ "ram_3": {
+  "n": 1,
+  "fw": 282,
+  "fh": 300,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "q": 90,
+  "be": false,
+  "chanCachDay": 0,
+  "kieu": "gon",
+  "sao": 3
+ },
+ "frost_3": {
+  "n": 1,
+  "fw": 292,
+  "fh": 300,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "q": 90,
+  "be": false,
+  "chanCachDay": 0,
+  "kieu": "gon",
+  "sao": 3
+ },
+ "lynx_3": {
+  "n": 1,
+  "fw": 272,
+  "fh": 300,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "q": 88,
+  "be": false,
+  "chanCachDay": 0,
+  "kieu": "gon"
+ },
+ "bay_chong": {
+  "n": 1,
+  "fw": 132,
+  "fh": 104,
+  "anchor": "center",
+  "tam": [
+   66,
+   64
+  ],
+  "oRong": 88,
+  "q": 90,
+  "kieu": "gon"
+ },
+ "bay_chong_gay": {
+  "n": 1,
+  "fw": 132,
+  "fh": 104,
+  "anchor": "center",
+  "tam": [
+   66,
+   64
+  ],
+  "oRong": 88,
+  "q": 90,
+  "kieu": "gon"
+ },
+ "pet_soi": {
+  "n": 1,
+  "fw": 174,
+  "fh": 121,
+  "figH": 121,
+  "anchor": "bottom-center",
+  "q": 90,
+  "chanCachDay": 0,
+  "kieu": "gon",
+  "huong": "phai",
+  "bay": false
+ },
+ "pet_soi_walk": {
+  "n": 4,
+  "fw": 186,
+  "fh": 152,
+  "figH": 125,
+  "anchor": "bottom-center",
+  "q": 90,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "huong": "phai",
+  "bay": false
+ },
+ "pet_gau": {
+  "n": 1,
+  "fw": 144,
+  "fh": 150,
+  "figH": 150,
+  "anchor": "bottom-center",
+  "q": 90,
+  "chanCachDay": 0,
+  "kieu": "gon",
+  "huong": "phai",
+  "bay": false
+ },
+ "pet_gau_walk": {
+  "n": 4,
+  "fw": 172,
+  "fh": 164,
+  "figH": 153,
+  "anchor": "bottom-center",
+  "q": 90,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "huong": "phai",
+  "bay": false
+ },
+ "pet_rua": {
+  "n": 1,
+  "fw": 162,
+  "fh": 137,
+  "figH": 137,
+  "anchor": "bottom-center",
+  "q": 90,
+  "chanCachDay": 0,
+  "kieu": "gon",
+  "huong": "phai",
+  "bay": false
+ },
+ "pet_rua_walk": {
+  "n": 4,
+  "fw": 180,
+  "fh": 150,
+  "figH": 139,
+  "anchor": "bottom-center",
+  "q": 90,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "huong": "phai",
+  "bay": false
+ },
+ "pet_ung": {
+  "n": 1,
+  "fw": 178,
+  "fh": 150,
+  "figH": 150,
+  "anchor": "bottom-center",
+  "q": 90,
+  "chanCachDay": 0,
+  "kieu": "gon",
+  "huong": "phai",
+  "bay": true
+ },
+ "pet_ung_walk": {
+  "n": 4,
+  "fw": 252,
+  "fh": 194,
+  "figH": 141,
+  "anchor": "bottom-center",
+  "q": 90,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "huong": "phai",
+  "bay": true
+ },
+ "pet_bo": {
+  "n": 1,
+  "fw": 152,
+  "fh": 127,
+  "figH": 127,
+  "anchor": "bottom-center",
+  "q": 90,
+  "chanCachDay": 0,
+  "kieu": "gon",
+  "huong": "phai",
+  "bay": false
+ },
+ "pet_bo_walk": {
+  "n": 4,
+  "fw": 170,
+  "fh": 140,
+  "figH": 127,
+  "anchor": "bottom-center",
+  "q": 90,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "huong": "phai",
+  "bay": false
+ },
+ "ram_3_atk": {
+  "n": 3,
+  "fw": 562,
+  "fh": 320,
+  "figH": 310,
+  "anchor": "bottom-center",
+  "q": 88,
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 0.986,
+  "kieu": "gon",
+  "sang": true,
+  "sao": 3
+ },
+ "rao2": {
+  "n": 1,
+  "fw": 106,
+  "fh": 156,
+  "anchor": "bottom-center",
+  "chan": [
+   53,
+   141
+  ],
+  "q": 90,
+  "kieu": "gon"
+ },
+ "rao2_nut": {
+  "n": 1,
+  "fw": 106,
+  "fh": 156,
+  "anchor": "bottom-center",
+  "chan": [
+   53,
+   141
+  ],
+  "q": 90,
+  "kieu": "gon"
+ },
+ "rao2_gay": {
+  "n": 1,
+  "fw": 106,
+  "fh": 156,
+  "anchor": "bottom-center",
+  "chan": [
+   53,
+   141
+  ],
+  "q": 90,
+  "kieu": "gon"
+ },
+ "leo_3_atk": {
+  "n": 3,
+  "fw": 586,
+  "fh": 320,
+  "figH": 310,
+  "anchor": "bottom-center",
+  "q": 88,
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 0.991,
+  "kieu": "gon",
+  "sang": true,
+  "sao": 3
+ },
+ "lynx_3_atk": {
+  "n": 3,
+  "fw": 540,
+  "fh": 320,
+  "figH": 290,
+  "anchor": "bottom-center",
+  "q": 88,
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "sang": true,
+  "sao": 3
+ },
+ "pyra_3_atk": {
+  "n": 3,
+  "fw": 594,
+  "fh": 320,
+  "figH": 310,
+  "anchor": "bottom-center",
+  "q": 90,
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 0.986,
+  "kieu": "gon",
+  "sang": true,
+  "sao": 3,
+  "suaTay": "02/12: vẽ lại khung 3 (tay nắm, vũ khí đủ)"
+ },
+ "flint_3_atk": {
+  "n": 3,
+  "fw": 668,
+  "fh": 320,
+  "figH": 251,
+  "anchor": "bottom-center",
+  "q": 90,
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "sang": true,
+  "sao": 3,
+  "suaTay": "02/12: vẽ lại khung 3 (tay nắm, vũ khí đủ)"
+ },
+ "frost_3_atk": {
+  "n": 3,
+  "fw": 504,
+  "fh": 320,
+  "figH": 307,
+  "anchor": "bottom-center",
+  "q": 88,
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "sang": true,
+  "sao": 3
+ },
+ "tusk_3_atk": {
+  "n": 3,
+  "fw": 626,
+  "fh": 320,
+  "figH": 285,
+  "anchor": "bottom-center",
+  "q": 88,
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 0.96,
+  "kieu": "gon",
+  "sang": true,
+  "sao": 3
+ },
+ "sylva_3_atk": {
+  "n": 3,
+  "fw": 308,
+  "fh": 320,
+  "figH": 301,
+  "anchor": "bottom-center",
+  "q": 90,
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "sang": true,
+  "sao": 3,
+  "suaTay": "02/12: vẽ lại khung 1,2,3 (tay nắm, vũ khí đủ)"
+ },
+ "ram_3_walk": {
+  "n": 4,
+  "fw": 302,
+  "fh": 320,
+  "figH": 296,
+  "thanH": 296,
+  "anchor": "bottom-center",
+  "q": 88,
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "sang": false,
+  "huong": "phai",
+  "sao": 3
+ },
+ "lop_phap": {
+  "n": 1,
+  "fw": 48,
+  "fh": 48,
+  "anchor": "center",
+  "q": 94
+ },
+ "lop_cung": {
+  "n": 1,
+  "fw": 48,
+  "fh": 48,
+  "anchor": "center",
+  "q": 94
+ },
+ "lop_dung": {
+  "n": 1,
+  "fw": 48,
+  "fh": 48,
+  "anchor": "center",
+  "q": 94
+ },
+ "lop_ho": {
+  "n": 1,
+  "fw": 48,
+  "fh": 48,
+  "anchor": "center",
+  "q": 94
+ },
+ "lop_sat": {
+  "n": 1,
+  "fw": 48,
+  "fh": 48,
+  "anchor": "center",
+  "q": 94
+ },
+ "leo_3_walk": {
+  "n": 4,
+  "fw": 276,
+  "fh": 320,
+  "figH": 293,
+  "thanH": 292,
+  "anchor": "bottom-center",
+  "q": 88,
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "sang": false,
+  "huong": "phai",
+  "sao": 3
+ },
+ "tusk_3_walk": {
+  "n": 4,
+  "fw": 244,
+  "fh": 320,
+  "figH": 296,
+  "thanH": 289,
+  "anchor": "bottom-center",
+  "q": 88,
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 0.984,
+  "kieu": "gon",
+  "sang": false,
+  "huong": "phai",
+  "sao": 3
+ },
+ "the_tuong": {
+  "n": 1,
+  "fw": 120,
+  "fh": 160,
+  "anchor": "center",
+  "q": 92
+ },
+ "the_tru": {
+  "n": 1,
+  "fw": 120,
+  "fh": 160,
+  "anchor": "center",
+  "q": 92
+ },
+ "the_rao": {
+  "n": 1,
+  "fw": 120,
+  "fh": 160,
+  "anchor": "center",
+  "q": 92
+ },
+ "the_pet": {
+  "n": 1,
+  "fw": 120,
+  "fh": 160,
+  "anchor": "center",
+  "q": 92
+ },
+ "the_phep": {
+  "n": 1,
+  "fw": 120,
+  "fh": 160,
+  "anchor": "center",
+  "q": 92
+ },
+ "the_hiem": {
+  "n": 1,
+  "fw": 120,
+  "fh": 160,
+  "anchor": "center",
+  "q": 92
+ },
+ "lynx_3_walk": {
+  "n": 4,
+  "fw": 332,
+  "fh": 320,
+  "figH": 270,
+  "thanH": 270,
+  "anchor": "bottom-center",
+  "q": 88,
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 0.9,
+  "kieu": "gon",
+  "sang": false,
+  "huong": "phai",
+  "sao": 3
+ },
+ "vk_no_1_de": {
+  "n": 1,
+  "fw": 109,
+  "fh": 63,
+  "anchor": "chan",
+  "chan": [
+   54,
+   59
+  ],
+  "mam": [
+   54,
+   5
+  ],
+  "cap": 1,
+  "kieu": "gon"
+ },
+ "vk_no_1_vukhi": {
+  "n": 1,
+  "fw": 160,
+  "fh": 117,
+  "truc": [
+   75,
+   75
+  ],
+  "nong": [
+   80,
+   -23
+  ],
+  "huong": "phai",
+  "cap": 1,
+  "kieu": "gon"
+ },
+ "vk_no_1_vukhi_ban": {
+  "n": 1,
+  "fw": 160,
+  "fh": 117,
+  "truc": [
+   75,
+   75
+  ],
+  "nong": [
+   80,
+   -23
+  ],
+  "huong": "phai",
+  "cap": 1,
+  "kieu": "gon"
+ },
+ "vk_no_1": {
+  "n": 1,
+  "fw": 160,
+  "fh": 133,
+  "anchor": "chan",
+  "chan": [
+   75,
+   129
+  ],
+  "cap": 1,
+  "kieu": "gon"
+ },
+ "vk_no_2_de": {
+  "n": 1,
+  "fw": 132,
+  "fh": 69,
+  "anchor": "chan",
+  "chan": [
+   66,
+   65
+  ],
+  "mam": [
+   66,
+   5
+  ],
+  "cap": 2,
+  "kieu": "gon"
+ },
+ "vk_no_2_vukhi": {
+  "n": 1,
+  "fw": 188,
+  "fh": 162,
+  "truc": [
+   86,
+   102
+  ],
+  "nong": [
+   95,
+   -26
+  ],
+  "huong": "phai",
+  "cap": 2,
+  "kieu": "gon"
+ },
+ "vk_no_2_vukhi_ban": {
+  "n": 1,
+  "fw": 188,
+  "fh": 162,
+  "truc": [
+   86,
+   102
+  ],
+  "nong": [
+   95,
+   -26
+  ],
+  "huong": "phai",
+  "cap": 2,
+  "kieu": "gon"
+ },
+ "vk_no_2": {
+  "n": 1,
+  "fw": 188,
+  "fh": 166,
+  "anchor": "chan",
+  "chan": [
+   86,
+   162
+  ],
+  "cap": 2,
+  "kieu": "gon"
+ },
+ "vk_no_3_de": {
+  "n": 1,
+  "fw": 143,
+  "fh": 79,
+  "anchor": "chan",
+  "chan": [
+   71,
+   75
+  ],
+  "mam": [
+   71,
+   5
+  ],
+  "cap": 3,
+  "kieu": "gon"
+ },
+ "vk_no_3_vukhi": {
+  "n": 1,
+  "fw": 232,
+  "fh": 158,
+  "truc": [
+   107,
+   107
+  ],
+  "nong": [
+   121,
+   -30
+  ],
+  "huong": "phai",
+  "cap": 3,
+  "kieu": "gon"
+ },
+ "vk_no_3_vukhi_ban": {
+  "n": 1,
+  "fw": 232,
+  "fh": 158,
+  "truc": [
+   107,
+   107
+  ],
+  "nong": [
+   121,
+   -30
+  ],
+  "huong": "phai",
+  "cap": 3,
+  "kieu": "gon"
+ },
+ "vk_no_3": {
+  "n": 1,
+  "fw": 232,
+  "fh": 181,
+  "anchor": "chan",
+  "chan": [
+   107,
+   177
+  ],
+  "cap": 3,
+  "kieu": "gon"
+ },
+ "vk_phao_1_de": {
+  "n": 1,
+  "fw": 108,
+  "fh": 64,
+  "anchor": "chan",
+  "chan": [
+   54,
+   60
+  ],
+  "mam": [
+   53,
+   5
+  ],
+  "cap": 1,
+  "kieu": "gon"
+ },
+ "vk_phao_1_vukhi": {
+  "n": 1,
+  "fw": 138,
+  "fh": 101,
+  "truc": [
+   65,
+   75
+  ],
+  "nong": [
+   65,
+   -38
+  ],
+  "huong": "phai",
+  "cap": 1,
+  "kieu": "gon"
+ },
+ "vk_phao_1": {
+  "n": 1,
+  "fw": 138,
+  "fh": 134,
+  "anchor": "chan",
+  "chan": [
+   66,
+   130
+  ],
+  "cap": 1,
+  "kieu": "gon"
+ },
+ "vk_phao_2_de": {
+  "n": 1,
+  "fw": 133,
+  "fh": 70,
+  "anchor": "chan",
+  "chan": [
+   66,
+   66
+  ],
+  "mam": [
+   66,
+   5
+  ],
+  "cap": 2,
+  "kieu": "gon"
+ },
+ "vk_phao_2_vukhi": {
+  "n": 1,
+  "fw": 164,
+  "fh": 97,
+  "truc": [
+   72,
+   78
+  ],
+  "nong": [
+   82,
+   -33
+  ],
+  "huong": "phai",
+  "cap": 2,
+  "kieu": "gon"
+ },
+ "vk_phao_2": {
+  "n": 1,
+  "fw": 164,
+  "fh": 143,
+  "anchor": "chan",
+  "chan": [
+   72,
+   139
+  ],
+  "cap": 2,
+  "kieu": "gon"
+ },
+ "vk_phao_3_de": {
+  "n": 1,
+  "fw": 158,
+  "fh": 77,
+  "anchor": "chan",
+  "chan": [
+   79,
+   73
+  ],
+  "mam": [
+   78,
+   5
+  ],
+  "cap": 3,
+  "kieu": "gon"
+ },
+ "vk_phao_3_vukhi": {
+  "n": 1,
+  "fw": 204,
+  "fh": 121,
+  "truc": [
+   96,
+   96
+  ],
+  "nong": [
+   79,
+   -29
+  ],
+  "huong": "phai",
+  "cap": 3,
+  "kieu": "gon"
+ },
+ "vk_phao_3": {
+  "n": 1,
+  "fw": 204,
+  "fh": 168,
+  "anchor": "chan",
+  "chan": [
+   97,
+   164
+  ],
+  "cap": 3,
+  "kieu": "gon"
+ },
+ "vk_da_1_de": {
+  "n": 1,
+  "fw": 107,
+  "fh": 63,
+  "anchor": "chan",
+  "chan": [
+   53,
+   59
+  ],
+  "mam": [
+   53,
+   5
+  ],
+  "cap": 1,
+  "kieu": "gon"
+ },
+ "vk_da_1_vukhi": {
+  "n": 1,
+  "fw": 152,
+  "fh": 109,
+  "truc": [
+   105,
+   90
+  ],
+  "nong": [
+   20,
+   -71
+  ],
+  "huong": "phai",
+  "cap": 1,
+  "kieu": "gon"
+ },
+ "vk_da_1_vukhi_ban": {
+  "n": 1,
+  "fw": 152,
+  "fh": 109,
+  "truc": [
+   105,
+   90
+  ],
+  "nong": [
+   20,
+   -71
+  ],
+  "huong": "phai",
+  "cap": 1,
+  "kieu": "gon"
+ },
+ "vk_da_1": {
+  "n": 1,
+  "fw": 159,
+  "fh": 148,
+  "anchor": "chan",
+  "chan": [
+   105,
+   144
+  ],
+  "cap": 1,
+  "kieu": "gon"
+ },
+ "vk_da_2_de": {
+  "n": 1,
+  "fw": 134,
+  "fh": 67,
+  "anchor": "chan",
+  "chan": [
+   67,
+   63
+  ],
+  "mam": [
+   66,
+   5
+  ],
+  "cap": 2,
+  "kieu": "gon"
+ },
+ "vk_da_2_vukhi": {
+  "n": 1,
+  "fw": 181,
+  "fh": 130,
+  "truc": [
+   120,
+   108
+  ],
+  "nong": [
+   28,
+   -89
+  ],
+  "huong": "phai",
+  "cap": 2,
+  "kieu": "gon"
+ },
+ "vk_da_2_vukhi_ban": {
+  "n": 1,
+  "fw": 181,
+  "fh": 130,
+  "truc": [
+   120,
+   108
+  ],
+  "nong": [
+   28,
+   -89
+  ],
+  "huong": "phai",
+  "cap": 2,
+  "kieu": "gon"
+ },
+ "vk_da_2": {
+  "n": 1,
+  "fw": 188,
+  "fh": 170,
+  "anchor": "chan",
+  "chan": [
+   121,
+   166
+  ],
+  "cap": 2,
+  "kieu": "gon"
+ },
+ "vk_da_3_de": {
+  "n": 1,
+  "fw": 152,
+  "fh": 78,
+  "anchor": "chan",
+  "chan": [
+   76,
+   74
+  ],
+  "mam": [
+   76,
+   5
+  ],
+  "cap": 3,
+  "kieu": "gon"
+ },
+ "vk_da_3_vukhi": {
+  "n": 1,
+  "fw": 269,
+  "fh": 143,
+  "truc": [
+   133,
+   125
+  ],
+  "nong": [
+   98,
+   -77
+  ],
+  "huong": "phai",
+  "cap": 3,
+  "kieu": "gon"
+ },
+ "vk_da_3_vukhi_ban": {
+  "n": 1,
+  "fw": 269,
+  "fh": 143,
+  "truc": [
+   133,
+   125
+  ],
+  "nong": [
+   98,
+   -77
+  ],
+  "huong": "phai",
+  "cap": 3,
+  "kieu": "gon"
+ },
+ "vk_da_3": {
+  "n": 1,
+  "fw": 269,
+  "fh": 198,
+  "anchor": "chan",
+  "chan": [
+   133,
+   194
+  ],
+  "cap": 3,
+  "kieu": "gon"
+ },
+ "vk_nhay_1_de": {
+  "n": 1,
+  "fw": 109,
+  "fh": 62,
+  "anchor": "chan",
+  "chan": [
+   54,
+   58
+  ],
+  "mam": [
+   54,
+   5
+  ],
+  "cap": 1,
+  "kieu": "gon"
+ },
+ "vk_nhay_1_vukhi": {
+  "n": 1,
+  "fw": 158,
+  "fh": 123,
+  "truc": [
+   57,
+   101
+  ],
+  "nong": [
+   91,
+   -42
+  ],
+  "huong": "phai",
+  "cap": 1,
+  "kieu": "gon"
+ },
+ "vk_nhay_1": {
+  "n": 1,
+  "fw": 158,
+  "fh": 158,
+  "anchor": "chan",
+  "chan": [
+   57,
+   154
+  ],
+  "cap": 1,
+  "kieu": "gon"
+ },
+ "vk_nhay_2_de": {
+  "n": 1,
+  "fw": 137,
+  "fh": 69,
+  "anchor": "chan",
+  "chan": [
+   68,
+   65
+  ],
+  "mam": [
+   67,
+   11
+  ],
+  "cap": 2,
+  "kieu": "gon"
+ },
+ "vk_nhay_2_vukhi": {
+  "n": 1,
+  "fw": 188,
+  "fh": 130,
+  "truc": [
+   79,
+   108
+  ],
+  "nong": [
+   100,
+   -45
+  ],
+  "huong": "phai",
+  "cap": 2,
+  "kieu": "gon"
+ },
+ "vk_nhay_2": {
+  "n": 1,
+  "fw": 188,
+  "fh": 166,
+  "anchor": "chan",
+  "chan": [
+   80,
+   162
+  ],
+  "cap": 2,
+  "kieu": "gon"
+ },
+ "vk_nhay_3_de": {
+  "n": 1,
+  "fw": 147,
+  "fh": 77,
+  "anchor": "chan",
+  "chan": [
+   73,
+   73
+  ],
+  "mam": [
+   73,
+   6
+  ],
+  "cap": 3,
+  "kieu": "gon"
+ },
+ "vk_nhay_3_vukhi": {
+  "n": 1,
+  "fw": 234,
+  "fh": 149,
+  "truc": [
+   112,
+   121
+  ],
+  "nong": [
+   108,
+   -42
+  ],
+  "huong": "phai",
+  "cap": 3,
+  "kieu": "gon"
+ },
+ "vk_nhay_3": {
+  "n": 1,
+  "fw": 234,
+  "fh": 192,
+  "anchor": "chan",
+  "chan": [
+   112,
+   188
+  ],
+  "cap": 3,
+  "kieu": "gon"
+ },
+ "vk_bang_1_de": {
+  "n": 1,
+  "fw": 100,
+  "fh": 64,
+  "anchor": "chan",
+  "chan": [
+   50,
+   60
+  ],
+  "mam": [
+   50,
+   5
+  ],
+  "cap": 1,
+  "kieu": "gon"
+ },
+ "vk_bang_1_vukhi": {
+  "n": 1,
+  "fw": 140,
+  "fh": 113,
+  "truc": [
+   57,
+   93
+  ],
+  "nong": [
+   77,
+   -31
+  ],
+  "huong": "phai",
+  "cap": 1,
+  "kieu": "gon"
+ },
+ "vk_bang_1": {
+  "n": 1,
+  "fw": 140,
+  "fh": 152,
+  "anchor": "chan",
+  "chan": [
+   57,
+   148
+  ],
+  "cap": 1,
+  "kieu": "gon"
+ },
+ "vk_bang_2_de": {
+  "n": 1,
+  "fw": 134,
+  "fh": 75,
+  "anchor": "chan",
+  "chan": [
+   67,
+   71
+  ],
+  "mam": [
+   67,
+   7
+  ],
+  "cap": 2,
+  "kieu": "gon"
+ },
+ "vk_bang_2_vukhi": {
+  "n": 1,
+  "fw": 175,
+  "fh": 128,
+  "truc": [
+   66,
+   109
+  ],
+  "nong": [
+   95,
+   -43
+  ],
+  "huong": "phai",
+  "cap": 2,
+  "kieu": "gon"
+ },
+ "vk_bang_2": {
+  "n": 1,
+  "fw": 176,
+  "fh": 177,
+  "anchor": "chan",
+  "chan": [
+   67,
+   173
+  ],
+  "cap": 2,
+  "kieu": "gon"
+ },
+ "vk_bang_3_de": {
+  "n": 1,
+  "fw": 150,
+  "fh": 74,
+  "anchor": "chan",
+  "chan": [
+   75,
+   70
+  ],
+  "mam": [
+   75,
+   6
+  ],
+  "cap": 3,
+  "kieu": "gon"
+ },
+ "vk_bang_3_vukhi": {
+  "n": 1,
+  "fw": 245,
+  "fh": 152,
+  "truc": [
+   98,
+   126
+  ],
+  "nong": [
+   105,
+   -34
+  ],
+  "huong": "phai",
+  "cap": 3,
+  "kieu": "gon"
+ },
+ "vk_bang_3": {
+  "n": 1,
+  "fw": 245,
+  "fh": 194,
+  "anchor": "chan",
+  "chan": [
+   98,
+   190
+  ],
+  "cap": 3,
+  "kieu": "gon"
+ },
+ "dan_bang": {
+  "n": 1,
+  "fw": 100,
+  "fh": 37,
+  "anchor": "center",
+  "huong": "phai",
+  "kieu": "gon"
+ },
+ "chuong_soi": {
+  "n": 1,
+  "fw": 236,
+  "fh": 226,
+  "figH": 222,
+  "anchor": "bottom-center",
+  "chan": [
+   118,
+   224
+  ],
+  "chanCachDay": 2,
+  "kieu": "gon",
+  "pet": "pet_soi",
+  "q": 90
+ },
+ "chuong_soi_gay": {
+  "n": 1,
+  "fw": 236,
+  "fh": 226,
+  "figH": 222,
+  "anchor": "bottom-center",
+  "chan": [
+   118,
+   224
+  ],
+  "chanCachDay": 2,
+  "kieu": "gon",
+  "pet": "pet_soi",
+  "q": 90
+ },
+ "chuong_gau": {
+  "n": 1,
+  "fw": 224,
+  "fh": 224,
+  "figH": 219,
+  "anchor": "bottom-center",
+  "chan": [
+   112,
+   222
+  ],
+  "chanCachDay": 2,
+  "kieu": "gon",
+  "pet": "pet_gau",
+  "q": 90
+ },
+ "chuong_gau_gay": {
+  "n": 1,
+  "fw": 224,
+  "fh": 224,
+  "figH": 219,
+  "anchor": "bottom-center",
+  "chan": [
+   112,
+   222
+  ],
+  "chanCachDay": 2,
+  "kieu": "gon",
+  "pet": "pet_gau",
+  "q": 90
+ },
+ "chuong_rua": {
+  "n": 1,
+  "fw": 242,
+  "fh": 200,
+  "figH": 196,
+  "anchor": "bottom-center",
+  "chan": [
+   121,
+   198
+  ],
+  "chanCachDay": 2,
+  "kieu": "gon",
+  "pet": "pet_rua",
+  "q": 90
+ },
+ "chuong_rua_gay": {
+  "n": 1,
+  "fw": 242,
+  "fh": 200,
+  "figH": 196,
+  "anchor": "bottom-center",
+  "chan": [
+   121,
+   198
+  ],
+  "chanCachDay": 2,
+  "kieu": "gon",
+  "pet": "pet_rua",
+  "q": 90
+ },
+ "chuong_ung": {
+  "n": 1,
+  "fw": 212,
+  "fh": 253,
+  "figH": 249,
+  "anchor": "bottom-center",
+  "chan": [
+   106,
+   251
+  ],
+  "chanCachDay": 2,
+  "kieu": "gon",
+  "pet": "pet_ung",
+  "q": 90
+ },
+ "chuong_ung_gay": {
+  "n": 1,
+  "fw": 212,
+  "fh": 253,
+  "figH": 249,
+  "anchor": "bottom-center",
+  "chan": [
+   106,
+   251
+  ],
+  "chanCachDay": 2,
+  "kieu": "gon",
+  "pet": "pet_ung",
+  "q": 90
+ },
+ "chuong_bo": {
+  "n": 1,
+  "fw": 246,
+  "fh": 186,
+  "figH": 181,
+  "anchor": "bottom-center",
+  "chan": [
+   123,
+   184
+  ],
+  "chanCachDay": 2,
+  "kieu": "gon",
+  "pet": "pet_bo",
+  "q": 90
+ },
+ "chuong_bo_gay": {
+  "n": 1,
+  "fw": 246,
+  "fh": 186,
+  "figH": 181,
+  "anchor": "bottom-center",
+  "chan": [
+   123,
+   184
+  ],
+  "chanCachDay": 2,
+  "kieu": "gon",
+  "pet": "pet_bo",
+  "q": 90
+ },
+ "bay_chong_2": {
+  "n": 1,
+  "fw": 132,
+  "fh": 108,
+  "anchor": "center",
+  "tam": [
+   66,
+   68
+  ],
+  "oRong": 88,
+  "q": 90,
+  "kieu": "gon",
+  "cap": 2
+ },
+ "bay_chong_2_gay": {
+  "n": 1,
+  "fw": 132,
+  "fh": 104,
+  "anchor": "center",
+  "tam": [
+   66,
+   64
+  ],
+  "oRong": 88,
+  "q": 90,
+  "kieu": "gon",
+  "cap": 2
+ },
+ "linh_coi_1": {
+  "n": 1,
+  "fw": 380,
+  "fh": 277,
+  "figH": 263,
+  "anchor": "bottom-center",
+  "chan": [
+   190,
+   275
+  ],
+  "chanCachDay": 2,
+  "cap": 1,
+  "kieu": "gon",
+  "huong": "phai",
+  "o": [
+   1,
+   2
+  ],
+  "q": 90,
+  "nong": [
+   274,
+   113
+  ]
+ },
+ "linh_coi_1_ban": {
+  "n": 1,
+  "fw": 380,
+  "fh": 277,
+  "figH": 263,
+  "anchor": "bottom-center",
+  "chan": [
+   190,
+   275
+  ],
+  "chanCachDay": 2,
+  "cap": 1,
+  "kieu": "gon",
+  "huong": "phai",
+  "o": [
+   1,
+   2
+  ],
+  "q": 90,
+  "nong": [
+   274,
+   113
+  ]
+ },
+ "linh_coi_2": {
+  "n": 1,
+  "fw": 392,
+  "fh": 282,
+  "figH": 266,
+  "anchor": "bottom-center",
+  "chan": [
+   196,
+   280
+  ],
+  "chanCachDay": 2,
+  "cap": 2,
+  "kieu": "gon",
+  "huong": "phai",
+  "o": [
+   1,
+   2
+  ],
+  "q": 90,
+  "nong": [
+   292,
+   113
+  ]
+ },
+ "linh_coi_2_ban": {
+  "n": 1,
+  "fw": 392,
+  "fh": 282,
+  "figH": 266,
+  "anchor": "bottom-center",
+  "chan": [
+   196,
+   280
+  ],
+  "chanCachDay": 2,
+  "cap": 2,
+  "kieu": "gon",
+  "huong": "phai",
+  "o": [
+   1,
+   2
+  ],
+  "q": 90,
+  "nong": [
+   292,
+   113
+  ]
+ },
+ "linh_coi_3": {
+  "n": 1,
+  "fw": 412,
+  "fh": 313,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "chan": [
+   206,
+   311
+  ],
+  "chanCachDay": 2,
+  "cap": 3,
+  "kieu": "gon",
+  "huong": "phai",
+  "o": [
+   1,
+   2
+  ],
+  "q": 90,
+  "nong": [
+   316,
+   149
+  ]
+ },
+ "linh_coi_3_ban": {
+  "n": 1,
+  "fw": 412,
+  "fh": 313,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "chan": [
+   206,
+   311
+  ],
+  "chanCachDay": 2,
+  "cap": 3,
+  "kieu": "gon",
+  "huong": "phai",
+  "o": [
+   1,
+   2
+  ],
+  "q": 90,
+  "nong": [
+   316,
+   149
+  ]
+ },
+ "ruong_kho": {
+  "n": 1,
+  "fw": 324,
+  "fh": 226,
+  "figH": 222,
+  "anchor": "bottom-center",
+  "chan": [
+   162,
+   224
+  ],
+  "kieu": "gon",
+  "q": 90
+ },
+ "ruong_sao": {
+  "n": 2,
+  "fw": 348,
+  "fh": 391,
+  "figH": 233,
+  "anchor": "bottom-center",
+  "chan": [
+   174,
+   389
+  ],
+  "khung": [
+   "dong",
+   "mo"
+  ],
+  "kieu": "gon",
+  "q": 90
+ },
+ "pet_soi_atk": {
+  "n": 2,
+  "fw": 206,
+  "fh": 130,
+  "figH": 119,
+  "anchor": "bottom-center",
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "khung": [
+   "lay_da",
+   "ra_don"
+  ],
+  "kieu": "gon",
+  "huong": "phai",
+  "bay": false,
+  "q": 90
+ },
+ "pet_gau_atk": {
+  "n": 2,
+  "fw": 208,
+  "fh": 176,
+  "figH": 151,
+  "anchor": "bottom-center",
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "khung": [
+   "lay_da",
+   "ra_don"
+  ],
+  "kieu": "gon",
+  "huong": "phai",
+  "bay": false,
+  "q": 90
+ },
+ "pet_rua_atk": {
+  "n": 2,
+  "fw": 216,
+  "fh": 146,
+  "figH": 133,
+  "anchor": "bottom-center",
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "khung": [
+   "lay_da",
+   "ra_don"
+  ],
+  "kieu": "gon",
+  "huong": "phai",
+  "bay": false,
+  "q": 90
+ },
+ "pet_ung_atk": {
+  "n": 2,
+  "fw": 222,
+  "fh": 176,
+  "figH": 145,
+  "anchor": "bottom-center",
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "khung": [
+   "lay_da",
+   "ra_don"
+  ],
+  "kieu": "gon",
+  "huong": "phai",
+  "bay": true,
+  "q": 90
+ },
+ "pet_bo_atk": {
+  "n": 2,
+  "fw": 182,
+  "fh": 138,
+  "figH": 124,
+  "anchor": "bottom-center",
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "khung": [
+   "lay_da",
+   "ra_don"
+  ],
+  "kieu": "gon",
+  "huong": "phai",
+  "bay": false,
+  "q": 90
+ },
+ "zap": {
+  "n": 1,
+  "fw": 328,
+  "fh": 300,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 0,
+  "kieu": "gon",
+  "he": "set",
+  "dang": "cao",
+  "moTa": "chồn sét gầy, sát thủ",
+  "pxGoc": 342,
+  "q": 90
+ },
+ "talon": {
+  "n": 1,
+  "fw": 298,
+  "fh": 300,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 0,
+  "kieu": "gon",
+  "he": "set",
+  "moTa": "đại bàng sấm, cung thủ",
+  "pxGoc": 658,
+  "q": 90
+ },
+ "vela": {
+  "n": 1,
+  "fw": 206,
+  "fh": 300,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 0,
+  "kieu": "gon",
+  "he": "set",
+  "dang": "cao",
+  "moTa": "nữ kiếm khách sét (dáng cao)",
+  "pxGoc": 422,
+  "q": 90
+ },
+ "magnus": {
+  "n": 1,
+  "fw": 288,
+  "fh": 300,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 0,
+  "kieu": "gon",
+  "he": "set",
+  "moTa": "pháp sư sấm",
+  "pxGoc": 658,
+  "q": 90
+ },
+ "zap_atk": {
+  "n": 3,
+  "fw": 660,
+  "fh": 320,
+  "figH": 220,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "huong": "phai",
+  "sang": true,
+  "dang": "cao",
+  "he": "set",
+  "q": 90,
+  "suaTay": "02/12: vẽ lại khung 3 (tay nắm, vũ khí đủ)"
+ },
+ "talon_atk": {
+  "n": 3,
+  "fw": 438,
+  "fh": 320,
+  "figH": 255,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "sang": true,
+  "he": "set",
+  "q": 90
+ },
+ "vela_atk": {
+  "n": 3,
+  "fw": 384,
+  "fh": 320,
+  "figH": 278,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "huong": "phai",
+  "sang": true,
+  "dang": "cao",
+  "he": "set",
+  "q": 90
+ },
+ "magnus_atk": {
+  "n": 3,
+  "fw": 640,
+  "fh": 352,
+  "figH": 313,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "sang": true,
+  "he": "set",
+  "q": 90,
+  "suaTay": "02/12: vẽ lại khung 3 (tay nắm, vũ khí đủ)"
+ },
+ "vk_set_1": {
+  "n": 1,
+  "fw": 128,
+  "fh": 178,
+  "anchor": "chan",
+  "chan": [
+   64,
+   176
+  ],
+  "cau": [
+   63,
+   23
+  ],
+  "cap": 1,
+  "kieu": "gon",
+  "he": "set",
+  "xoay": false,
+  "q": 90
+ },
+ "vk_set_2": {
+  "n": 1,
+  "fw": 134,
+  "fh": 225,
+  "anchor": "chan",
+  "chan": [
+   67,
+   223
+  ],
+  "cau": [
+   65,
+   31
+  ],
+  "cap": 2,
+  "kieu": "gon",
+  "he": "set",
+  "xoay": false,
+  "q": 90
+ },
+ "vk_set_3": {
+  "n": 1,
+  "fw": 162,
+  "fh": 264,
+  "anchor": "chan",
+  "chan": [
+   81,
+   262
+  ],
+  "cau": [
+   81,
+   47
+  ],
+  "cap": 3,
+  "kieu": "gon",
+  "he": "set",
+  "xoay": false,
+  "q": 90
+ },
+ "spark": {
+  "n": 1,
+  "fw": 248,
+  "fh": 302,
+  "figH": 302,
+  "anchor": "bottom-center",
+  "chanCachDay": 0,
+  "kieu": "gon",
+  "he": "set",
+  "huong": "phai",
+  "q": 90
+ },
+ "spark_walk": {
+  "n": 4,
+  "fw": 298,
+  "fh": 316,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "chanCachDay": 5,
+  "kieu": "gon",
+  "he": "set",
+  "huong": "phai",
+  "q": 90
+ },
+ "the_coi_1": {
+  "n": 1,
+  "fw": 132,
+  "fh": 132,
+  "anchor": "center",
+  "cap": 1,
+  "o": [
+   1,
+   2
+  ],
+  "q": 90
+ },
+ "the_coi_2": {
+  "n": 1,
+  "fw": 132,
+  "fh": 132,
+  "anchor": "center",
+  "cap": 2,
+  "o": [
+   1,
+   2
+  ],
+  "q": 90
+ },
+ "the_coi_3": {
+  "n": 1,
+  "fw": 132,
+  "fh": 132,
+  "anchor": "center",
+  "cap": 3,
+  "o": [
+   1,
+   2
+  ],
+  "q": 90
+ },
+ "the_chuong_soi": {
+  "n": 1,
+  "fw": 132,
+  "fh": 132,
+  "anchor": "center",
+  "pet": "pet_soi",
+  "q": 90
+ },
+ "the_chuong_gau": {
+  "n": 1,
+  "fw": 132,
+  "fh": 132,
+  "anchor": "center",
+  "pet": "pet_gau",
+  "q": 90
+ },
+ "the_chuong_rua": {
+  "n": 1,
+  "fw": 132,
+  "fh": 132,
+  "anchor": "center",
+  "pet": "pet_rua",
+  "q": 90
+ },
+ "the_chuong_ung": {
+  "n": 1,
+  "fw": 132,
+  "fh": 132,
+  "anchor": "center",
+  "pet": "pet_ung",
+  "q": 90
+ },
+ "the_chuong_bo": {
+  "n": 1,
+  "fw": 132,
+  "fh": 132,
+  "anchor": "center",
+  "pet": "pet_bo",
+  "q": 90
+ },
+ "the_set_1": {
+  "n": 1,
+  "fw": 132,
+  "fh": 132,
+  "anchor": "center",
+  "kieu": "gon",
+  "cap": 1,
+  "he": "set",
+  "dang": "v5 rộng",
+  "q": 90
+ },
+ "the_set_2": {
+  "n": 1,
+  "fw": 132,
+  "fh": 132,
+  "anchor": "center",
+  "kieu": "gon",
+  "cap": 2,
+  "he": "set",
+  "dang": "v5 rộng",
+  "q": 90
+ },
+ "the_set_3": {
+  "n": 1,
+  "fw": 132,
+  "fh": 132,
+  "anchor": "center",
+  "kieu": "gon",
+  "cap": 3,
+  "he": "set",
+  "dang": "v5 rộng",
+  "q": 90
+ },
+ "zap_3": {
+  "n": 1,
+  "fw": 406,
+  "fh": 300,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 0,
+  "kieu": "gon",
+  "he": "set",
+  "sao": 3,
+  "moTa": "chồn sét 3 sao",
+  "pxGoc": 651,
+  "q": 90
+ },
+ "vela_3": {
+  "n": 1,
+  "fw": 396,
+  "fh": 300,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 0,
+  "kieu": "gon",
+  "he": "set",
+  "sao": 3,
+  "moTa": "nữ kiếm khách sét 3 sao",
+  "pxGoc": 769,
+  "q": 90
+ },
+ "talon_3": {
+  "n": 1,
+  "fw": 330,
+  "fh": 300,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 0,
+  "kieu": "gon",
+  "he": "set",
+  "sao": 3,
+  "moTa": "đại bàng sấm 3 sao",
+  "pxGoc": 852,
+  "q": 90
+ },
+ "magnus_3": {
+  "n": 1,
+  "fw": 288,
+  "fh": 300,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 0,
+  "kieu": "gon",
+  "he": "set",
+  "sao": 3,
+  "moTa": "pháp sư sấm 3 sao",
+  "pxGoc": 845,
+  "q": 90
+ },
+ "zap_walk": {
+  "n": 4,
+  "fw": 378,
+  "fh": 320,
+  "figH": 238,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "huong": "phai",
+  "sang": false,
+  "dang": "cao",
+  "he": "set",
+  "thanH": 245,
+  "q": 90
+ },
+ "vela_walk": {
+  "n": 4,
+  "fw": 324,
+  "fh": 324,
+  "figH": 309,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "huong": "phai",
+  "sang": false,
+  "dang": "cao",
+  "he": "set",
+  "thanH": 310,
+  "q": 90
+ },
+ "fx_hit_set": {
+  "n": 1,
+  "fw": 204,
+  "fh": 181,
+  "kieu": "gon",
+  "he": "set",
+  "anchor": "center",
+  "q": 90
+ },
+ "fx_shot_set": {
+  "n": 1,
+  "fw": 204,
+  "fh": 76,
+  "kieu": "gon",
+  "he": "set",
+  "anchor": "center",
+  "huong": "phai",
+  "q": 90
+ },
+ "fx_slash_set": {
+  "n": 1,
+  "fw": 120,
+  "fh": 220,
+  "kieu": "gon",
+  "he": "set",
+  "anchor": "center",
+  "huong": "phai",
+  "dang": "v4 gọn",
+  "q": 90
+ },
+ "dan_lao_set": {
+  "n": 1,
+  "fw": 170,
+  "fh": 39,
+  "kieu": "gon",
+  "he": "set",
+  "anchor": "center",
+  "huong": "phai",
+  "q": 90
+ },
+ "dan_set": {
+  "n": 1,
+  "fw": 170,
+  "fh": 39,
+  "kieu": "gon",
+  "he": "set",
+  "anchor": "center",
+  "huong": "phai",
+  "q": 90,
+  "ghiChu": "ban sao cua dan_lao_set (ten ma index.html dang cho)"
+ },
+ "the_bang_1": {
+  "n": 1,
+  "fw": 132,
+  "fh": 132,
+  "anchor": "center",
+  "kieu": "gon",
+  "cap": 1,
+  "he": "nuoc",
+  "q": 90
+ },
+ "the_bang_2": {
+  "n": 1,
+  "fw": 132,
+  "fh": 132,
+  "anchor": "center",
+  "kieu": "gon",
+  "cap": 2,
+  "he": "nuoc",
+  "q": 90
+ },
+ "the_bang_3": {
+  "n": 1,
+  "fw": 132,
+  "fh": 132,
+  "anchor": "center",
+  "kieu": "gon",
+  "cap": 3,
+  "he": "nuoc",
+  "q": 90
+ },
+ "ember": {
+  "n": 1,
+  "fw": 304,
+  "fh": 300,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 0,
+  "kieu": "gon",
+  "he": "lua",
+  "dang": "cao",
+  "moTa": "cáo lửa, sát thủ, 2 dao găm",
+  "pxGoc": 377,
+  "q": 90
+ },
+ "ember_atk": {
+  "n": 3,
+  "fw": 554,
+  "fh": 320,
+  "figH": 233,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "huong": "phai",
+  "sang": true,
+  "dang": "cao",
+  "he": "lua",
+  "q": 90
+ },
+ "ember_walk": {
+  "n": 4,
+  "fw": 356,
+  "fh": 320,
+  "figH": 275,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "huong": "phai",
+  "sang": false,
+  "dang": "cao",
+  "he": "lua",
+  "thanH": 276,
+  "q": 90
+ },
+ "hoot": {
+  "n": 1,
+  "fw": 256,
+  "fh": 300,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 0,
+  "kieu": "gon",
+  "he": "cay",
+  "dang": "cao",
+  "moTa": "cú rừng, pháp sư, trượng quả cầu xanh",
+  "pxGoc": 380,
+  "q": 90
+ },
+ "hoot_atk": {
+  "n": 3,
+  "fw": 560,
+  "fh": 338,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "huong": "phai",
+  "sang": true,
+  "dang": "cao",
+  "he": "cay",
+  "q": 90,
+  "suaTay": "02/12: vẽ lại khung 3 (tay nắm, vũ khí đủ)"
+ },
+ "pip": {
+  "n": 1,
+  "fw": 242,
+  "fh": 300,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 0,
+  "kieu": "gon",
+  "he": "nuoc",
+  "dang": "cao",
+  "moTa": "chim cánh cụt, cung thủ, lao băng",
+  "pxGoc": 400,
+  "q": 90
+ },
+ "pip_atk": {
+  "n": 3,
+  "fw": 482,
+  "fh": 320,
+  "figH": 252,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "huong": "phai",
+  "sang": true,
+  "dang": "cao",
+  "he": "nuoc",
+  "q": 90
+ },
+ "rhino": {
+  "n": 1,
+  "fw": 256,
+  "fh": 300,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 0,
+  "kieu": "gon",
+  "he": "dat",
+  "dang": "cao",
+  "moTa": "tê giác giáp đá, dũng sĩ, chuỳ đá",
+  "pxGoc": 383,
+  "q": 90
+ },
+ "rhino_atk": {
+  "n": 3,
+  "fw": 410,
+  "fh": 320,
+  "figH": 219,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "huong": "phai",
+  "sang": true,
+  "dang": "cao",
+  "he": "dat",
+  "q": 90,
+  "suaTay": "02/12: vẽ lại khung 3 (tay nắm, vũ khí đủ)"
+ },
+ "rhino_walk": {
+  "n": 4,
+  "fw": 256,
+  "fh": 320,
+  "figH": 294,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "huong": "phai",
+  "sang": false,
+  "dang": "cao",
+  "he": "dat",
+  "thanH": 296,
+  "q": 90
+ },
+ "zap_3_atk": {
+  "n": 3,
+  "fw": 510,
+  "fh": 320,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "huong": "phai",
+  "sang": true,
+  "sao": 3,
+  "he": "set",
+  "dung": "khung 1 = ảnh đứng, khung 2 = ảnh đứng ngả lấy đà, khung 3 = đòn (vẽ)",
+  "q": 90
+ },
+ "talon_3_atk": {
+  "n": 3,
+  "fw": 540,
+  "fh": 320,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "huong": "phai",
+  "sang": true,
+  "sao": 3,
+  "he": "set",
+  "dung": "khung 1 = ảnh đứng, khung 2 = ảnh đứng ngả lấy đà, khung 3 = đòn (vẽ)",
+  "q": 90
+ },
+ "vela_3_atk": {
+  "n": 3,
+  "fw": 588,
+  "fh": 320,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "huong": "phai",
+  "sang": true,
+  "sao": 3,
+  "he": "set",
+  "dung": "khung 1 = ảnh đứng, khung 2 = ảnh đứng ngả lấy đà, khung 3 = đòn (vẽ)",
+  "q": 90
+ },
+ "magnus_3_atk": {
+  "n": 3,
+  "fw": 732,
+  "fh": 320,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "huong": "phai",
+  "sang": true,
+  "sao": 3,
+  "he": "set",
+  "dung": "khung 1 = ảnh đứng, khung 2 = ảnh đứng ngả lấy đà, khung 3 = đòn (vẽ)",
+  "q": 90,
+  "suaTay": "02/12: vẽ lại khung 3 (tay nắm, vũ khí đủ)"
+ },
+ "ember_3": {
+  "n": 1,
+  "fw": 316,
+  "fh": 300,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 0,
+  "kieu": "gon",
+  "he": "lua",
+  "sao": 3,
+  "moTa": "cáo lửa, sát thủ, 2 dao găm 3 sao",
+  "pxGoc": 441,
+  "q": 90
+ },
+ "ember_3_atk": {
+  "n": 3,
+  "fw": 518,
+  "fh": 320,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "huong": "phai",
+  "sang": true,
+  "sao": 3,
+  "he": "lua",
+  "dung": "khung 1 = ảnh đứng, khung 2 = ảnh đứng ngả lấy đà, khung 3 = đòn (vẽ)",
+  "q": 90
+ },
+ "rhino_3": {
+  "n": 1,
+  "fw": 260,
+  "fh": 300,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 0,
+  "kieu": "gon",
+  "he": "dat",
+  "sao": 3,
+  "moTa": "tê giác giáp đá, dũng sĩ, chuỳ đá 3 sao",
+  "pxGoc": 463,
+  "q": 90
+ },
+ "rhino_3_atk": {
+  "n": 3,
+  "fw": 410,
+  "fh": 320,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "huong": "phai",
+  "sang": true,
+  "sao": 3,
+  "he": "dat",
+  "dung": "khung 1 = ảnh đứng, khung 2 = ảnh đứng ngả lấy đà, khung 3 = đòn (vẽ)",
+  "q": 90,
+  "suaTay": "02/12: vẽ lại khung 3 (tay nắm, vũ khí đủ)"
+ },
+ "hoot_3": {
+  "n": 1,
+  "fw": 272,
+  "fh": 300,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 0,
+  "kieu": "gon",
+  "he": "cay",
+  "sao": 3,
+  "moTa": "cú rừng, pháp sư, trượng quả cầu xanh 3 sao",
+  "pxGoc": 506,
+  "q": 90
+ },
+ "hoot_3_atk": {
+  "n": 3,
+  "fw": 630,
+  "fh": 320,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "huong": "phai",
+  "sang": true,
+  "sao": 3,
+  "he": "cay",
+  "dung": "khung 1 = ảnh đứng, khung 2 = ảnh đứng ngả lấy đà, khung 3 = đòn (vẽ)",
+  "q": 90,
+  "suaTay": "02/12: vẽ lại khung 3 (tay nắm, vũ khí đủ)"
+ },
+ "pip_3": {
+  "n": 1,
+  "fw": 236,
+  "fh": 300,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 0,
+  "kieu": "gon",
+  "he": "nuoc",
+  "sao": 3,
+  "moTa": "chim cánh cụt, cung thủ, lao băng 3 sao",
+  "pxGoc": 516,
+  "q": 90
+ },
+ "pip_3_atk": {
+  "n": 3,
+  "fw": 400,
+  "fh": 320,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "be": false,
+  "chanCachDay": 5,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "huong": "phai",
+  "sang": true,
+  "sao": 3,
+  "he": "nuoc",
+  "dung": "khung 1 = ảnh đứng, khung 2 = ảnh đứng ngả lấy đà, khung 3 = đòn (vẽ)",
+  "q": 90
+ },
+ "moss": {
+  "n": 1,
+  "fw": 292,
+  "fh": 320,
+  "figH": 235,
+  "anchor": "bottom-center",
+  "chanCachDay": 0,
+  "kieu": "gon",
+  "huong": "phai",
+  "dang": "v4",
+  "moTa": "Elder Shroom: thú rễ già, lưng mọc nấm",
+  "q": 90
+ },
+ "moss_walk": {
+  "n": 4,
+  "fw": 314,
+  "fh": 320,
+  "figH": 231,
+  "anchor": "bottom-center",
+  "chanCachDay": 5,
+  "kieu": "gon",
+  "huong": "phai",
+  "dang": "v4",
+  "q": 90
+ },
+ "lua_cao": {
+  "n": 3,
+  "fw": 400,
+  "fh": 46,
+  "anchor": "bottom-center",
+  "huong": "phai",
+  "kieu": "gon",
+  "he": "lua",
+  "dang": "v5",
+  "moTa": "vệt lửa cáo lửa để lại, mũi nhọn bên PHẢI, 3 khung nhấp nháy",
+  "vetChay": [
+   0,
+   20,
+   400,
+   26
+  ],
+  "q": 90
+ },
+ "vk_set_1_de": {
+  "n": 1,
+  "fw": 300,
+  "fh": 94,
+  "anchor": "chan",
+  "chan": [
+   150,
+   90
+  ],
+  "mam": [
+   150,
+   0
+  ],
+  "cap": 1,
+  "kieu": "gon",
+  "he": "set",
+  "dang": "v5 rộng",
+  "q": 90
+ },
+ "vk_set_1_vukhi": {
+  "n": 1,
+  "fw": 300,
+  "fh": 143,
+  "truc": [
+   150,
+   140
+  ],
+  "nong": [
+   0,
+   -105
+  ],
+  "cau": [
+   150,
+   35
+  ],
+  "rCau": 34,
+  "xoay": false,
+  "huong": "phai",
+  "cap": 1,
+  "kieu": "gon",
+  "he": "set",
+  "dang": "v5 rộng",
+  "ghiChu": "không xoay; vẽ đè lên đế, mép dưới chồm 3 px",
+  "q": 90
+ },
+ "vk_set_1_to": {
+  "n": 1,
+  "fw": 300,
+  "fh": 234,
+  "anchor": "chan",
+  "chan": [
+   150,
+   230
+  ],
+  "cau": [
+   150,
+   35
+  ],
+  "rCau": 34,
+  "cap": 1,
+  "kieu": "gon",
+  "he": "set",
+  "xoay": false,
+  "dang": "v5 rộng",
+  "q": 90
+ },
+ "vk_set_2_de": {
+  "n": 1,
+  "fw": 326,
+  "fh": 104,
+  "anchor": "chan",
+  "chan": [
+   162,
+   100
+  ],
+  "mam": [
+   162,
+   0
+  ],
+  "cap": 2,
+  "kieu": "gon",
+  "he": "set",
+  "dang": "v5 rộng",
+  "q": 90
+ },
+ "vk_set_2_vukhi": {
+  "n": 1,
+  "fw": 326,
+  "fh": 160,
+  "truc": [
+   162,
+   157
+  ],
+  "nong": [
+   2,
+   -113
+  ],
+  "cau": [
+   164,
+   44
+  ],
+  "rCau": 44,
+  "xoay": false,
+  "huong": "phai",
+  "cap": 2,
+  "kieu": "gon",
+  "he": "set",
+  "dang": "v5 rộng",
+  "ghiChu": "không xoay; vẽ đè lên đế, mép dưới chồm 3 px",
+  "q": 90
+ },
+ "vk_set_2_to": {
+  "n": 1,
+  "fw": 326,
+  "fh": 261,
+  "anchor": "chan",
+  "chan": [
+   162,
+   257
+  ],
+  "cau": [
+   164,
+   44
+  ],
+  "rCau": 44,
+  "cap": 2,
+  "kieu": "gon",
+  "he": "set",
+  "xoay": false,
+  "dang": "v5 rộng",
+  "q": 90
+ },
+ "vk_set_3_de": {
+  "n": 1,
+  "fw": 366,
+  "fh": 99,
+  "anchor": "chan",
+  "chan": [
+   182,
+   95
+  ],
+  "mam": [
+   182,
+   0
+  ],
+  "cap": 3,
+  "kieu": "gon",
+  "he": "set",
+  "dang": "v5 rộng",
+  "q": 90
+ },
+ "vk_set_3_vukhi": {
+  "n": 1,
+  "fw": 366,
+  "fh": 151,
+  "truc": [
+   182,
+   148
+  ],
+  "nong": [
+   -1,
+   -103
+  ],
+  "cau": [
+   181,
+   45
+  ],
+  "rCau": 46,
+  "xoay": false,
+  "huong": "phai",
+  "cap": 3,
+  "kieu": "gon",
+  "he": "set",
+  "dang": "v5 rộng",
+  "ghiChu": "không xoay; vẽ đè lên đế, mép dưới chồm 3 px",
+  "q": 90
+ },
+ "vk_set_3_to": {
+  "n": 1,
+  "fw": 366,
+  "fh": 247,
+  "anchor": "chan",
+  "chan": [
+   182,
+   243
+  ],
+  "cau": [
+   181,
+   45
+  ],
+  "rCau": 46,
+  "cap": 3,
+  "kieu": "gon",
+  "he": "set",
+  "xoay": false,
+  "dang": "v5 rộng",
+  "q": 90
+ },
+ "vet_chay": {
+  "n": 3,
+  "fw": 244,
+  "fh": 104,
+  "anchor": "bottom-center",
+  "kieu": "gon",
+  "he": "lua",
+  "dang": "v6",
+  "moTa": "vết cháy / lửa lan hình tự do sát đất, 3 khung bập bùng",
+  "q": 90
+ },
+ "the_khoa": {
+  "n": 1,
+  "fw": 132,
+  "fh": 132,
+  "anchor": "center",
+  "kieu": "gon",
+  "dang": "v6",
+  "moTa": "ổ khoá slot đội hình (thân thép xanh viền vàng, quai thép), kín ô 132",
+  "q": 90
+ },
+ "tl_lua": {
+  "n": 1,
+  "fw": 152,
+  "fh": 158,
+  "figH": 144,
+  "anchor": "center",
+  "kieu": "gon",
+  "he": "lua",
+  "huong": "phai",
+  "bay": true,
+  "moTa": "tinh linh lua (1 khung, mã tự nhún và bay)",
+  "q": 90
+ },
+ "tl_cay": {
+  "n": 1,
+  "fw": 152,
+  "fh": 158,
+  "figH": 145,
+  "anchor": "center",
+  "kieu": "gon",
+  "he": "cay",
+  "huong": "phai",
+  "bay": true,
+  "moTa": "tinh linh cay (1 khung, mã tự nhún và bay)",
+  "q": 90
+ },
+ "tl_dat": {
+  "n": 1,
+  "fw": 152,
+  "fh": 158,
+  "figH": 132,
+  "anchor": "center",
+  "kieu": "gon",
+  "he": "dat",
+  "huong": "phai",
+  "bay": true,
+  "moTa": "tinh linh dat (1 khung, mã tự nhún và bay)",
+  "q": 90
+ },
+ "tl_nuoc": {
+  "n": 1,
+  "fw": 152,
+  "fh": 158,
+  "figH": 140,
+  "anchor": "center",
+  "kieu": "gon",
+  "he": "nuoc",
+  "huong": "phai",
+  "bay": true,
+  "moTa": "tinh linh nuoc (1 khung, mã tự nhún và bay)",
+  "q": 90
+ },
+ "tl_set": {
+  "n": 1,
+  "fw": 152,
+  "fh": 158,
+  "figH": 150,
+  "anchor": "center",
+  "kieu": "gon",
+  "he": "set",
+  "huong": "phai",
+  "bay": true,
+  "moTa": "tinh linh set (1 khung, mã tự nhún và bay)",
+  "q": 90
+ },
+ "quai_doi": {
+  "n": 1,
+  "fw": 378,
+  "fh": 362,
+  "figH": 220,
+  "anchor": "center",
+  "neo": "tâm thân",
+  "kieu": "gon",
+  "he": "set",
+  "huong": "phai",
+  "bay": true,
+  "moTa": "dơi sấm (quái bay hệ Sét) lơ lửng",
+  "q": 90
+ },
+ "quai_doi_bay": {
+  "n": 4,
+  "fw": 378,
+  "fh": 362,
+  "figH": 220,
+  "anchor": "center",
+  "neo": "tâm thân",
+  "kieu": "gon",
+  "he": "set",
+  "huong": "phai",
+  "bay": true,
+  "moTa": "4 khung vỗ cánh: cánh lên, ngang, xuống, giữa (lặp 0-1-2-3)",
+  "q": 90
+ },
+ "quai_doi_atk": {
+  "n": 3,
+  "fw": 400,
+  "fh": 316,
+  "figH": 220,
+  "anchor": "center",
+  "neo": "tâm thân",
+  "kieu": "gon",
+  "he": "set",
+  "huong": "phai",
+  "bay": true,
+  "moTa": "3 nhịp bổ nhào: lấy đà, lao chéo xuống phải, cắn + tia sét ở nanh",
+  "q": 90
+ },
+ "nha_tl": {
+  "n": 1,
+  "fw": 250,
+  "fh": 220,
+  "figH": 205,
+  "anchor": "bottom-center",
+  "chanCachDay": 2,
+  "kieu": "gon",
+  "moTa": "nhà tinh linh: đá xám lam, vòng vàng, chùm pha lê 5 màu",
+  "q": 90
+ },
+ "nha_tl_gay": {
+  "n": 1,
+  "fw": 250,
+  "fh": 220,
+  "figH": 205,
+  "anchor": "bottom-center",
+  "chanCachDay": 2,
+  "kieu": "gon",
+  "moTa": "nhà tinh linh vỡ: đá đổ, pha lê gãy xám, khói",
+  "q": 90
+ },
+ "the_tl": {
+  "n": 1,
+  "fw": 132,
+  "fh": 132,
+  "anchor": "center",
+  "kieu": "gon",
+  "moTa": "thẻ nhà tinh linh: nhà + 2 tinh linh",
+  "q": 90
+ },
+ "the_doi": {
+  "n": 1,
+  "fw": 132,
+  "fh": 132,
+  "anchor": "center",
+  "kieu": "gon",
+  "he": "set",
+  "moTa": "thẻ / biểu tượng dơi sấm",
+  "q": 90
+ },
+ "the_up": {
+  "n": 1,
+  "fw": 132,
+  "fh": 132,
+  "anchor": "center",
+  "kieu": "gon",
+  "q": 92,
+  "moTa": "mặt sau thẻ úp: ô tím viền vàng, dấu ? vàng lớn (dựng bằng mã, goc/ve-the-up.py)"
+ },
+ "quai_doi_chet": {
+  "n": 3,
+  "fw": 324,
+  "fh": 304,
+  "figH": 220,
+  "anchor": "center",
+  "neo": "tâm thân",
+  "kieu": "gon",
+  "he": "set",
+  "huong": "phai",
+  "bay": true,
+  "moTa": "dơi chết 3 nhịp: trúng đòn (mắt nhắm X, lưỡi thè, tai gãy, 2 tia sét văng), rơi lộn ngược (nhạt màu, khói tím ở mép cánh), nổ thành đám khói tím + 2 tia sét. Phát một lần, không lặp",
+  "q": 90
+ },
+ "tl_lua_atk": {
+  "n": 1,
+  "fw": 298,
+  "fh": 166,
+  "figH": 147,
+  "anchor": "center",
+  "neo": "tâm thân",
+  "kieu": "gon",
+  "he": "lua",
+  "huong": "phai",
+  "bay": true,
+  "dan": [
+   144,
+   8
+  ],
+  "moTa": "tinh linh lua ra chiêu: hai nắm tay đẩy ra, đạn hệ ở bên phải (dan = mép phải đạn so với tâm khung, px gốc)",
+  "q": 90
+ },
+ "tl_cay_atk": {
+  "n": 1,
+  "fw": 278,
+  "fh": 166,
+  "figH": 145,
+  "anchor": "center",
+  "neo": "tâm thân",
+  "kieu": "gon",
+  "he": "cay",
+  "huong": "phai",
+  "bay": true,
+  "dan": [
+   135,
+   10
+  ],
+  "moTa": "tinh linh cay ra chiêu: hai nắm tay đẩy ra, đạn hệ ở bên phải (dan = mép phải đạn so với tâm khung, px gốc)",
+  "q": 90
+ },
+ "tl_dat_atk": {
+  "n": 1,
+  "fw": 292,
+  "fh": 166,
+  "figH": 135,
+  "anchor": "center",
+  "neo": "tâm thân",
+  "kieu": "gon",
+  "he": "dat",
+  "huong": "phai",
+  "bay": true,
+  "dan": [
+   141,
+   -1
+  ],
+  "moTa": "tinh linh dat ra chiêu: hai nắm tay đẩy ra, đạn hệ ở bên phải (dan = mép phải đạn so với tâm khung, px gốc)",
+  "q": 90
+ },
+ "tl_nuoc_atk": {
+  "n": 1,
+  "fw": 304,
+  "fh": 166,
+  "figH": 139,
+  "anchor": "center",
+  "neo": "tâm thân",
+  "kieu": "gon",
+  "he": "nuoc",
+  "huong": "phai",
+  "bay": true,
+  "dan": [
+   147,
+   6
+  ],
+  "moTa": "tinh linh nuoc ra chiêu: hai nắm tay đẩy ra, đạn hệ ở bên phải (dan = mép phải đạn so với tâm khung, px gốc)",
+  "q": 90
+ },
+ "tl_set_atk": {
+  "n": 1,
+  "fw": 304,
+  "fh": 166,
+  "figH": 146,
+  "anchor": "center",
+  "neo": "tâm thân",
+  "kieu": "gon",
+  "he": "set",
+  "huong": "phai",
+  "bay": true,
+  "dan": [
+   148,
+   8
+  ],
+  "moTa": "tinh linh set ra chiêu: hai nắm tay đẩy ra, đạn hệ ở bên phải (dan = mép phải đạn so với tâm khung, px gốc)",
+  "q": 90
+ },
+ "lai4_luadat": {
+  "n": 1,
+  "fw": 373,
+  "fh": 406,
+  "figH": 400,
+  "anchor": "bottom-center",
+  "chanCachDay": 2,
+  "kieu": "gon",
+  "sao": 4,
+  "lai": 1,
+  "bay": 0,
+  "chuaDuyet": true,
+  "q": 90
+ },
+ "lai4_luadat_atk": {
+  "n": 3,
+  "fw": 473,
+  "fh": 401,
+  "figH": 400,
+  "anchor": "bottom-center",
+  "chanCachDay": 2,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "huong": "phai",
+  "sao": 4,
+  "lai": 1,
+  "bay": 0,
+  "mepPhai": [
+   127,
+   232,
+   211
+  ],
+  "chuaDuyet": true,
+  "q": 88
+ },
+ "lai4_caynuoc": {
+  "n": 1,
+  "fw": 446,
+  "fh": 406,
+  "figH": 400,
+  "anchor": "bottom-center",
+  "chanCachDay": 2,
+  "kieu": "gon",
+  "sao": 4,
+  "lai": 1,
+  "bay": 1,
+  "chuaDuyet": true,
+  "q": 90
+ },
+ "lai4_caynuoc_atk": {
+  "n": 3,
+  "fw": 766,
+  "fh": 471,
+  "figH": 400,
+  "anchor": "bottom-center",
+  "chanCachDay": 2,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "huong": "phai",
+  "sao": 4,
+  "lai": 1,
+  "bay": 1,
+  "mepPhai": [
+   181,
+   279,
+   379
+  ],
+  "chuaDuyet": true,
+  "q": 88
+ },
+ "vk_vo": {
+  "n": 1,
+  "fw": 150,
+  "fh": 80,
+  "figH": 56,
+  "anchor": "bottom-center",
+  "chanCachDay": 2,
+  "kieu": "gon",
+  "q": 90
+ },
+ "lai4_luadat_fx": {
+  "n": 1,
+  "fw": 512,
+  "fh": 512,
+  "anchor": "center",
+  "kieu": "gon",
+  "q": 88,
+  "lai": 1,
+  "moTa": "nen canh FUSED: dang lai dung giua cot sang hai mau tren nen toi, mep tron mo dan ve trong suot (ve chong len lop toi phu kin)"
+ },
+ "lai4_caynuoc_fx": {
+  "n": 1,
+  "fw": 512,
+  "fh": 512,
+  "anchor": "center",
+  "kieu": "gon",
+  "q": 88,
+  "lai": 1,
+  "moTa": "nen canh FUSED: dang lai dung giua cot sang hai mau tren nen toi, mep tron mo dan ve trong suot (ve chong len lop toi phu kin)"
+ },
+ "the_thuong_0": {
+  "n": 1,
+  "fw": 320,
+  "fh": 440,
+  "anchor": "center",
+  "kieu": "gon",
+  "q": 90,
+  "moTa": "mat the PICK A REWARD (COMMON), ve o 160x220 (= w,h trong drawCards), giua trong cho icon va chu"
+ },
+ "the_thuong_1": {
+  "n": 1,
+  "fw": 320,
+  "fh": 440,
+  "anchor": "center",
+  "kieu": "gon",
+  "q": 90,
+  "moTa": "mat the PICK A REWARD (RARE), ve o 160x220 (= w,h trong drawCards), giua trong cho icon va chu"
+ },
+ "the_thuong_2": {
+  "n": 1,
+  "fw": 320,
+  "fh": 440,
+  "anchor": "center",
+  "kieu": "gon",
+  "q": 90,
+  "moTa": "mat the PICK A REWARD (LEGENDARY), ve o 160x220 (= w,h trong drawCards), giua trong cho icon va chu"
+ },
+ "rao_icon": {
+  "n": 1,
+  "fw": 55,
+  "fh": 156,
+  "figH": 150,
+  "anchor": "bottom-center",
+  "chanCachDay": 3,
+  "kieu": "gon",
+  "q": 92,
+  "moTa": "VONG 10: hinh Fence chung cho the, khay, So tay: cat sat tu rao_doc (bbox 24,12,73,162) + le 3 px, khong ve moi"
+ },
+ "bt_skills": {
+  "n": 1,
+  "fw": 128,
+  "fh": 128,
+  "anchor": "center",
+  "kieu": "gon",
+  "q": 92,
+  "moTa": "bieu tuong SKILLS READY: nam tay + tia sang"
+ },
+ "bt_guard_row": {
+  "n": 1,
+  "fw": 128,
+  "fh": 128,
+  "anchor": "center",
+  "kieu": "gon",
+  "q": 92,
+  "moTa": "canh bao hang trong (Guard row N!): khien xanh vien vang + mui ten vang cam nam ngang chi sang PHAI (lat ngang bang ma neu can chi sang trai)"
+ },
+ "lai4_datnuoc": {
+  "n": 1,
+  "fw": 401,
+  "fh": 406,
+  "figH": 400,
+  "anchor": "bottom-center",
+  "chanCachDay": 2,
+  "kieu": "gon",
+  "sao": 4,
+  "lai": 1,
+  "bay": 0,
+  "chuaDuyet": true,
+  "q": 90
+ },
+ "lai4_datnuoc_atk": {
+  "n": 3,
+  "fw": 595,
+  "fh": 413,
+  "figH": 400,
+  "anchor": "bottom-center",
+  "chanCachDay": 2,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "huong": "phai",
+  "sao": 4,
+  "lai": 1,
+  "bay": 0,
+  "mepPhai": [
+   131,
+   293,
+   232
+  ],
+  "chuaDuyet": true,
+  "q": 88
+ },
+ "lai4_setlua": {
+  "n": 1,
+  "fw": 647,
+  "fh": 406,
+  "figH": 400,
+  "anchor": "bottom-center",
+  "chanCachDay": 2,
+  "kieu": "gon",
+  "sao": 4,
+  "lai": 1,
+  "bay": 1,
+  "chuaDuyet": true,
+  "q": 90
+ },
+ "lai4_setlua_atk": {
+  "n": 3,
+  "fw": 755,
+  "fh": 424,
+  "figH": 400,
+  "anchor": "bottom-center",
+  "chanCachDay": 2,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "huong": "phai",
+  "sao": 4,
+  "lai": 1,
+  "bay": 1,
+  "mepPhai": [
+   235,
+   158,
+   373
+  ],
+  "chuaDuyet": true,
+  "q": 88
+ },
+ "lai4_cayset": {
+  "n": 1,
+  "fw": 403,
+  "fh": 406,
+  "figH": 400,
+  "anchor": "bottom-center",
+  "chanCachDay": 2,
+  "kieu": "gon",
+  "sao": 4,
+  "lai": 1,
+  "bay": 0,
+  "chuaDuyet": true,
+  "q": 90
+ },
+ "lai4_cayset_atk": {
+  "n": 3,
+  "fw": 718,
+  "fh": 462,
+  "figH": 400,
+  "anchor": "bottom-center",
+  "chanCachDay": 2,
+  "tiLeSoTinh": 1.0,
+  "kieu": "gon",
+  "huong": "phai",
+  "sao": 4,
+  "lai": 1,
+  "bay": 0,
+  "mepPhai": [
+   181,
+   286,
+   355
+  ],
+  "chuaDuyet": true,
+  "q": 88
+ }
+}
