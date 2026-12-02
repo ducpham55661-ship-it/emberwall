@@ -13,7 +13,7 @@
 <link rel="icon" href="favicon.png">
 <style>
 html,body{margin:0;height:100%;background:#120c1c;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
-canvas{display:block;width:100vw;height:100vh;touch-action:none}
+canvas{display:block;position:fixed;left:0;top:0;width:100%;height:100%;touch-action:none} /* 02/12: Safari 100vh tính cả phần dưới thanh công cụ nên đáy game bị cắt: dùng 100% khung nhìn thật */
 /* GIAO DIỆN HƯỚNG 3 (02/12): chữ tròn Fredoka (OFL, a/font/), dự phòng Trebuchet MS */
 @font-face{font-family:Fredoka;src:url(a/font/Fredoka.ttf) format('truetype');font-weight:300 700;font-display:swap}
 @font-face{font-family:Lilita;src:url(a/font/LilitaOne-Regular.ttf) format('truetype');font-display:swap}
@@ -38,7 +38,7 @@ function resize() {
   sc = Math.min(cv.width / W, cv.height / H); SMALL = Math.min(innerWidth / W, innerHeight / H) < 0.72; MINZ = SMALL ? Math.min(32, Math.ceil(16 / Math.max(0.3, Math.min(innerWidth / W, innerHeight / H)))) : 0; ox = (cv.width - W * sc) / 2; oy = (cv.height - H * sc) / 2;
   if (relayoutFn) relayoutFn();
 }
-addEventListener('resize', resize); resize();
+addEventListener('resize', resize); addEventListener('orientationchange', () => setTimeout(resize, 300)); if (window.visualViewport) visualViewport.addEventListener('resize', resize); resize();
 let seed = 12345;
 function rnd() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
 const rint = n => Math.floor(rnd() * n);
@@ -168,7 +168,7 @@ const EN = {
 const LEVELS = [
   // bite: hệ số sức cắn của quái; gateCd: giây giữa hai lần mất tim ở cùng một hàng (quái tới trong lúc đó bị hất ra); hpMul: máu gốc của màn; wHp: máu tăng thêm mỗi đợt; deck: số thẻ phát miễn phí; cardT: giây giữa hai thẻ; tw: hệ số sức trụ, pet, rào, bẫy của màn; ref: sức đội hình chuẩn (trùm, toán đột kích lì theo sức người chơi)
   { name: 'Sunset Courtyard', theme: 0, press: { 4: { n: 16, at: 0.55, rows: [2, 5], hp: 8, all: 1, run: 1 } } /* VÒNG 11 (A3): đợt 5 màn 1 có TOÁN DỒN ÉP */, raids: [0, 0, 1, 1, 2, 2], raidN: 4, raidHp: 14, raidRef: 2, raidMax: 4, bossLoss: 1, bite: 5, gateCd: 4.5, waves: [6, 11, 20, 34, 48, 44], flank: [4], flankN: 5, flankHp: 4, flankRef: 1.5, flankMax: 4, flankCalm: 2.4, pool: { goblin: [0, 6], shroom: [1, 2.5], imp: [2, 2.5] }, hpMul: 0.45, wHp: 0.14, roarDur: 30, high: [], crowd: 40, roar: [5], boss: 'ogre', bossMul: 0.12, mercy: 6, upHp: [5, 0.03, 0.6], bossRush: [3.2, 0.3, 4.5], hordeN: 3, deck: 24, cardT: 7.5, tw: 1, ref: 6, intro: { 1: 'shroom', 2: 'imp' }, mix: ['goblin', 'shroom', 'imp'] },
-  { name: 'Whisper Woods', theme: 1, raids: [0, 0, 0, 1, 1, 1, 1, 2], raidN: 4, raidHp: 3, raidMax: 5, raidRef: 1.0, waves: [8, 14, 26, 40, 56, 70, 82, 98], raid2: 3, flank: [5, 6], flankN: 5, flankHp: 1.4, flankRef: 1.5, flankMax: 4, flankCalm: 2, mainMin: 0.5, pool: { goblin: [0, 6], shroom: [0, 2.5], imp: [1, 2.5], golem: [2, 1.2], shield: [3, 1.2] }, hpMul: 4.5, bite: 2.6, gateCd: 2.2, wHp: 0.2, high: [], crowd: 52, roar: [7], boss: 'ogre', bossMul: 0.6, bossRest: 6, deck: 36, cardT: 7.5, tw: 1.6, ref: 10, intro: { 1: 'moss', 2: 'golem', 3: 'shield' }, main: ['moss', 1, 0.35, 4, 0.52], mix: ['moss', 'shield', 'golem'] },
+  { name: 'Whisper Woods', theme: 1, raids: [0, 0, 0, 1, 1, 1, 1, 2], raidN: 4, raidHp: 3, raidMax: 5, raidRef: 1.0, raidWarn: 10, raidSpd: 2.2 /* 02/12: luật không kéo tướng: đột kích màn 2 báo trước 10 giây (chung 7), chạy x2,2 (chung x3) để kịp đặt THẺ vào hàng đó */, waves: [8, 14, 26, 40, 56, 70, 82, 98], raid2: 3, flank: [5, 6], flankN: 5, flankHp: 1.4, flankRef: 1.5, flankMax: 4, flankCalm: 2, mainMin: 0.5, pool: { goblin: [0, 6], shroom: [0, 2.5], imp: [1, 2.5], golem: [2, 1.2], shield: [3, 1.2] }, hpMul: 4.5, bite: 2.6, gateCd: 2.2, wHp: 0.2, high: [], crowd: 52, roar: [7], boss: 'ogre', bossMul: 0.6, bossRest: 6, deck: 36, cardT: 7.5, tw: 1.6, ref: 10, intro: { 1: 'moss', 2: 'golem', 3: 'shield' }, main: ['moss', 1, 0.35, 4, 0.52], mix: ['moss', 'shield', 'golem'] },
   { name: 'Frostfang Rampart', theme: 2, raids: [0, 1, 1, 1, 1, 1, 2, 2, 2, 2], raidN: 4, raidHp: 1.6, waves: [8, 14, 22, 32, 44, 56, 66, 78, 88, 98], soft: { yeti: [4, 8, [0.87, 0.87, 0.87, 0.91, 0.95]] }, hCap: [4, 6, 4], burst: { 4: [3, 7] }, cap: { 4: 38, 5: 50, 6: 62 }, pool: { goblin: [0, 6], shroom: [0, 2.5], imp: [1, 2.5], golem: [2, 1.3], shield: [3, 1.3], spark: [3, 1.5] }, hpMul: 8.0, /* VÒNG 10: 7,2 -> 7,6 (dạng lai mạnh hơn, gợi ý lai); VÒNG 11: 8,0 (Yeti bớt mềm MAIN_SOFT 0,85 nhưng điểm cộng cặp lai làm Suggest mạnh hơn; máy 32 ván: giỏi 72%, trung bình 84%) */ mainMin: 0.36, ease: [0.72, 0.8, 0.88, 0.94, 1, 1, 1, 1, 1.03, 1.06], bite: 1.8, wHp: 0.3, high: [], crowd: 58, roar: [4, 9], boss: 'ogre', bossMul: 0.62, deck: 56, cardT: 7.5, tw: 3, ref: 16, intro: { 0: 'yeti', 2: 'spark', 3: 'bat' }, fly: [3, 3], main: ['yeti', 0, 0.26, 4, 0.38] },
 ];
 try { const m = typeof location !== 'undefined' && location.search.match(/[?&]tune=([^&]+)/); if (m) for (const kv of decodeURIComponent(m[1]).split(',')) { const q = kv.split(':'); LEVELS[+q[0]][q[1]] = +q[2]; } } catch (e) { } // VÒNG 8: chỉnh thử số cân bằng qua địa chỉ (?tune=1:hpMul:3.9,1:gateCd:2) cho máy tự chơi
@@ -575,7 +575,7 @@ function cardTag(cd) { // nhãn trên thẻ: 1 = UPGRADE (thẻ trùng, dùng đ
 const TKEY = { hero: 'h:', tower: 't:', pet: 'p:' };
 function teamIds(k) { const all = k === 'hero' ? HIDS.filter(heroOn) : k === 'tower' ? TWS : PETS; return S.team ? all.filter(id => S.team.includes(TKEY[k] + id)) : all; }
 const teamHas = k => (k !== 'spirit' || S.li >= 2) && (!S.team || (TKEY[k] ? S.team.some(t => t.indexOf(TKEY[k]) === 0) : S.team.includes(k)));
-const DRAG_UNITS = 0; // 02/12 (chủ dự án, iPhone): 0 = không kéo quân đã đặt trên sân
+const DRAG_UNITS = DEV && /[?&]keo\b/.test(location.search) ? 1 : 0; // ?keo: CHỈ để máy so sánh luật cũ (kéo tướng); 02/12 (chủ dự án, iPhone): 0 = không kéo quân đã đặt trên sân
 const fzOf = cd => null; // 02/12 (chủ dự án chốt): BỎ thẻ nộ. Hai tướng gốc đã lai rời sân, thẻ của họ ra sau đó là tướng MỚI 1 sao (heroOf không tính dạng lai), lên sao lại và có thể lai tiếp. Giữ hàm để các chỗ gọi cũ không vỡ
 const kennelOf = id => { for (const u of S.units) if (!u.dead && u.k === 'kennel' && u.id === id) return u; return null; };
 function petIds() { const n = {}; for (const t of S.tray) if (t && t.k === 'pet') n[t.id] = (n[t.id] || 0) + 1 + t.gold; for (const t of S.pend) if (t.k === 'pet') n[t.id] = (n[t.id] || 0) + 1 + t.gold; return teamIds('pet').filter(p => { const k = kennelOf(p); return (k ? k.lv : 0) + (n[p] || 0) < 3; }); }
@@ -799,7 +799,7 @@ function twPick(u, R) { // mục tiêu: quái GẦN THÀNH NHẤT trong tầm, n
   for (let i = 0; i < en.length; i++) { const e = en[i]; if (e.dead || e.x > x1) continue; const dx = ncx(e.x) - u.gx, dy = e.row + 0.5 - u.gy, d = dx * dx + dy * dy; if (d > R * R) continue; if (d < TW_BLIND * TW_BLIND) { if (dx > 0.05 && Math.abs(dy) <= dx * TW_ARC) near++; continue; } if (e.d.fly && u.id !== 'no' && u.id !== 'bang' && u.id !== 'set') continue; /* VÒNG 8: pháo, cẩu đá, nhầy không bắn trúng quái bay */ if (dx <= 0.05 || Math.abs(dy) > dx * TW_ARC) { if (e.x < sx) { sx = e.x; sd = e; } continue; } if (e.x < bx) { bx = e.x; t = e; } }
   u.blind = !t && near > 0; u.side = t ? null : sd; return t; // VÒNG 8: u.side = quái trong tầm nhưng NGOÀI góc 70 độ: nòng vẫn xoay theo tới hết giới hạn, có dấu báo
 }
-function twLead(e) { return e.blocker || e.stun > 0 || e.root > 0 || e.eat > 0 || e.kbT > 0 || e.lure ? 0 : e.d.spd * S.spdMul * L.cw * (1 - e.slowAmt) * (e.raid ? CFG.raidSpd : e.x > CFG.rushX && !e.d.boss ? CFG.rush : 1); } // tốc độ quái đang đi (điểm ảnh/giây) để ngắm đón đầu
+function twLead(e) { return e.blocker || e.stun > 0 || e.root > 0 || e.eat > 0 || e.kbT > 0 || e.lure ? 0 : e.d.spd * S.spdMul * L.cw * (1 - e.slowAmt) * (e.raid ? (S.LV.raidSpd || CFG.raidSpd) : e.x > CFG.rushX && !e.d.boss ? CFG.rush : 1); } // tốc độ quái đang đi (điểm ảnh/giây) để ngắm đón đầu
 function pylonOrb(u, out) { const n = 'vk_set_' + u.lv + '_to', K = vkK(n), sv = vkS('set', u.lv); out[0] = u.x + (K.cau[0] - K.chan[0]) * sv; out[1] = u.y + (K.cau[1] - K.chan[1]) * sv; return out; } // tâm quả cầu sét (điểm phát tia)
 function towerStep(u, dt) {
   const T = TW[u.id], dmg = T.dmg * TW_MUL[u.lv - 1] * S.LV.tw;
@@ -1395,7 +1395,7 @@ function step(dt) {
     S.wt += dt;
     const zCap = S.LV.cap && S.LV.cap[S.wave] || CFG.zMax; // VÒNG 6: số quái cùng lúc có trần theo đợt (màn 3 đợt 4 / 5 / 6: 40 / 55 / 65), quái dư chờ ngoài cổng: sức ép tăng dần, không thành tường quái
     while (S.sp < WV.sp.length && WV.sp[S.sp].t <= S.wt && S.enemies.length < zCap) { const s = WV.sp[S.sp++]; if (s.press) { pressSpawn(WV, s); continue; } spawnEnemy(s.type, s.row, s.dx ? L.spawnX + s.dx + rnd() * 14 : 0); }
-    for (const rd of WV.raids) { if (rd.done) continue; if (rd.row < 0 && S.wt >= rd.t - CFG.raidWarn) { rd.row = rd.frow != null ? rd.frow : rd.par && rd.par.row >= 0 ? rd.par.row : raidRow(rd.lead); if (!rd.par) fxRaidWarn(rd.row); if (rd.flank) banner(S.li === 1 ? (rd.row ? 'SNEAK RAID: bottom row!' : 'SNEAK RAID: top row!') : 'SNEAK RAID: top and bottom rows!', '#ff8a6a', 3); } if (rd.par && !rd.warned && S.wt >= rd.t - 3) { rd.warned = 1; fxRaidWarn(rd.row); } if (S.wt >= rd.t) { rd.done = 1; const tough = rd.flank ? (S.LV.flankHp || 1) * clamp(teamPw() / (S.LV.ref * (S.LV.flankRef || 1.2)), 1, S.LV.flankMax || 3) * (S.hearts >= 9 && S.wardsLost <= 1 ? S.LV.flankCalm || 1 : S.hearts <= 7 || S.wardsLost >= 2 ? 0.4 : 1) /* đang thắng dễ (đủ tim, còn đủ đá) thì toán mép lì hơn; đang đuối thì nhẹ đi một nửa */ : S.LV.raidHp * clamp(teamPw() / (S.LV.ref * (S.LV.raidRef || 1.2)), 1, S.LV.raidMax || 3); for (let i = 0, nn = rd.flank && (S.hearts <= 7 || S.wardsLost >= 2) ? Math.max(2, rd.n - 2) : rd.n; i < nn && S.enemies.length < CFG.zMax; i++) { const e = spawnEnemy('goblin', rd.row, L.spawnX + i * 46); e.raid = 1; if (rd.flank) e.flank = 1; e.hp = e.max = e.max * tough; } fxRaid(rd.row); } }
+    for (const rd of WV.raids) { if (rd.done) continue; if (rd.row < 0 && S.wt >= rd.t - (S.LV.raidWarn || CFG.raidWarn)) { rd.row = rd.frow != null ? rd.frow : rd.par && rd.par.row >= 0 ? rd.par.row : raidRow(rd.lead); if (!rd.par) fxRaidWarn(rd.row); if (rd.flank) banner(S.li === 1 ? (rd.row ? 'SNEAK RAID: bottom row!' : 'SNEAK RAID: top row!') : 'SNEAK RAID: top and bottom rows!', '#ff8a6a', 3); } if (rd.par && !rd.warned && S.wt >= rd.t - 3) { rd.warned = 1; fxRaidWarn(rd.row); } if (S.wt >= rd.t) { rd.done = 1; const tough = rd.flank ? (S.LV.flankHp || 1) * clamp(teamPw() / (S.LV.ref * (S.LV.flankRef || 1.2)), 1, S.LV.flankMax || 3) * (S.hearts >= 9 && S.wardsLost <= 1 ? S.LV.flankCalm || 1 : S.hearts <= 7 || S.wardsLost >= 2 ? 0.4 : 1) /* đang thắng dễ (đủ tim, còn đủ đá) thì toán mép lì hơn; đang đuối thì nhẹ đi một nửa */ : S.LV.raidHp * clamp(teamPw() / (S.LV.ref * (S.LV.raidRef || 1.2)), 1, S.LV.raidMax || 3); for (let i = 0, nn = rd.flank && (S.hearts <= 7 || S.wardsLost >= 2) ? Math.max(2, rd.n - 2) : rd.n; i < nn && S.enemies.length < CFG.zMax; i++) { const e = spawnEnemy('goblin', rd.row, L.spawnX + i * 46); e.raid = 1; if (rd.flank) e.flank = 1; e.hp = e.max = e.max * tough; } fxRaid(rd.row); } }
     guardRowTick(dt, WV); // VÒNG 11 (A2): hàng mép trống sắp có toán quái: băng rôn Guard + mũi tên nháy 4 giây trước
     // "bầy lớn theo sức người chơi": ở các đợt tràn, nếu người chơi diệt quá nhanh làm sân vắng thì bầy kéo thêm quân cho đủ đông (không thêm khi quái đã lấn sâu hoặc sắp hết tim)
     if (WV.surge && S.wt < WV.dur && S.extra < WV.extraMax && S.hearts >= 4) {
@@ -1465,7 +1465,7 @@ function step(dt) {
         if (b) { b.numb = NUMB_T; e.zapT = ZAP_CD; S.stats.numbs++; fxNumb(e, b); } else e.zapT = 0.4; }
     }
     if (e.eat > 0) { e.eat -= dt; e.ph += dt * 7; continue; }
-    const sp = e.d.spd * S.spdMul * L.cw * (1 - e.slowAmt) * dt * (e.raid ? CFG.raidSpd : e.rush ? S.LV.bossRush[0] : e.x > CFG.rushX && !e.d.boss ? CFG.rush : 1); // vừa qua cổng vỡ thì lao nhanh vào sân, rồi mới đi chậm lại: trận đánh diễn ra ở giữa sân
+    const sp = e.d.spd * S.spdMul * L.cw * (1 - e.slowAmt) * dt * (e.raid ? (S.LV.raidSpd || CFG.raidSpd) : e.rush ? S.LV.bossRush[0] : e.x > CFG.rushX && !e.d.boss ? CFG.rush : 1); // vừa qua cổng vỡ thì lao nhanh vào sân, rồi mới đi chậm lại: trận đánh diễn ra ở giữa sân
     if (e.rush) { if (e.x < L.x0 + S.LV.bossRush[2] * L.cw) e.rush = 0; else if (e.blocker) { const b = e.blocker; if (b.unit && b.k === 'fence' && !b.dead) { fxTag(e, 'SMASH!', '#ffb08a'); shake(0.35, 8); hurtB(b, b.hp + 1, e); e.blocker = null; e.stun = Math.max(e.stun, 0.7); } e.rush = 0; } if (!e.rush) banner('The King broke through!', '#ff9a8a', 2); }
     if (e.lure) {
       const b = e.lure;
@@ -3254,7 +3254,7 @@ function drawGame() {
     { S._lk = [x + L.cw / 2, x, y]; // GD VÒNG 9: nhãn LUCKY không vẽ ở lớp nền nữa (bị quân che); sao nhỏ + chữ vẽ ở lớp trên trong drawLuckTip
     }
   }
-  drawGridHint(); drawBackMarks();
+  drawGridHint(); drawTapAid(); drawBackMarks(); // 02/12: thẻ đang chọn (chạm thẻ rồi chạm ô): ô đặt được xanh, không được đỏ
   drawFxUnder(); drawGround(); drawRuins(); drawZones(); drawPairs();
   for (let r = 0; r < L.rows; r++) drawWard(r);
   for (const d of DP) if (d.on) { // quái đổ xuống, mờ dần
@@ -3285,7 +3285,7 @@ function drawGame() {
   drawCrowdBars(); drawSpirits(); if (S.bossSk) drawBossSk(S.bossSk);
   ctx.drawImage(board, L.x1 + 34, 0, W - L.x1 - 34, 618, L.x1 + 34, 0, W - L.x1 - 34, 618); if (S._dim > 0.01) { ctx.fillStyle = 'rgba(8,2,16,' + S._dim + ')'; ctx.fillRect(L.x1 + 34, L.topH, W - L.x1 - 34, 618 - L.topH); } drawSides(); // quái đi ra từ SAU tường vỡ: phần tường vẽ đè lên quái
   drawPeek(); for (const h of S.heroes) if (h !== dg) drawHeroUI(h); drawPairMarks(); drawSkFull();
-  drawShots(); drawBolts(); drawArcs(); drawLobs(); drawFxOver(); drawEvo(); drawFuseHint(); /* VÒNG 10: gợi ý lai vẽ trên lớp quân, dưới cảnh lai */ if (S.fuseFx || S.fuseCut) drawFuseFx();
+  drawShots(); drawBolts(); drawArcs(); drawLobs(); drawFxOver(); drawEvo(); drawFuseHint(); drawFuseBtns(); /* VÒNG 10: gợi ý lai vẽ trên lớp quân, dưới cảnh lai; 02/12: nút FUSE */ if (S.fuseFx || S.fuseCut) drawFuseFx();
   // nền sống
   ctx.globalCompositeOperation = li === 2 ? 'source-over' : 'lighter';
   for (const a of AM) { const tw = 0.5 + 0.5 * Math.sin(a.ph * 2.3); if (li === 2) { ctx.globalAlpha = 0.8; ctx.fillStyle = '#fff'; ctx.fillRect(a.x, a.y, 3, 3); } else glow(li === 1 ? 'green' : 'gold', a.x, a.y, li === 1 ? 7 + tw * 4 : 5, 0.35 + 0.6 * tw); }
@@ -3972,7 +3972,7 @@ function drawFusionPage(X, Y, PW, PH) { // GD VÒNG 8: SỔ TAY, trang FUSION: v
   const rx = X + 286, ry = Y + 330; ctx.fillStyle = 'rgba(16,6,18,.6)'; rrp(ctx, rx - 250, ry - 200, 500, 430, 28); ctx.fill(); ctx.strokeStyle = 'rgba(160,255,140,.5)'; ctx.lineWidth = 3; ctx.stroke();
   ctx.globalCompositeOperation = 'lighter'; glow('nature', rx, ry - 20, 140 + 10 * Math.sin(vt * 2.4), 0.2); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
   txt('FUSION', rx, ry - 160, 38, '#ffe46a'); supRing(rx, ry - 10, 104, 30);
-  txt('Drag a 3-star hero', rx, ry + 148, 22, '#f0e8f8', 'center', 0); txt('onto another 3-star hero', rx, ry + 176, 22, '#f0e8f8', 'center', 0); txt('Green link = can fuse', rx, ry + 208, 20, '#b6f7a8', 'center', 0);
+  txt('Tap FUSE when two', rx, ry + 148, 22, '#f0e8f8', 'center', 0); txt('3-star heroes can fuse', rx, ry + 176, 22, '#f0e8f8', 'center', 0); txt('Green link = can fuse', rx, ry + 208, 20, '#b6f7a8', 'center', 0);
   // 02/12: BÀY TOÀN BỘ DẠNG LAI: 5 cặp cùng hệ + 5 cặp hỗ trợ (tryFuse cho lai mọi cặp không khắc), đã mở (laiOk) = hình sáng, chưa mở = bóng mờ + Coming soon; 5 cặp khắc nhau: dấu X
   const bx = X + 572, by = Y + 120, els = ['fire', 'nature', 'earth', 'ice', 'storm'], fm = [], cl = []; for (let i = 0; i < 5; i++) for (let j = i; j < 5; j++) { const a = els[i], b = els[j]; (EL[a].beats === b || EL[b].beats === a ? cl : fm).push([a, b]); }
   fm.sort((p, q) => (laiOk(fuseKey(q[0], q[1])) ? 1 : 0) - (laiOk(fuseKey(p[0], p[1])) ? 1 : 0) || (p[0] === p[1]) - (q[0] === q[1]));
@@ -4261,6 +4261,18 @@ const fusePairIn = team => team.some(k => fuseMate(k, team));
 const fuseCutTick = dt => { S.fuseCut.t += dt; if (S.fuseCut.t > FCUT_T) S.fuseCut = null; };
 const FCUT_T = 3.0, fuseHide = h => !!(S && S.fuseCut && S.fuseCut.h === h && S.fuseCut.t < FCUT_T - 0.4); // VÒNG 10 (A1): cảnh lai dài 3 giây; dạng lai trên sân giấu tên, vương miện, dải sao tới 0,4 giây cuối cảnh
 const FUSE_DMG = 1.3; // VÒNG 10: hệ số chỉnh sát thương dạng lai (đo 8 giây lên 6 golem phải từ 1,5 lần tổng hai tướng gốc)
+function drawFuseBtns() { // 02/12 (chủ dự án, iPhone): có cặp lai được (fusePairNow: hai tướng 3 sao, cặp đã duyệt) thì nút FUSE nhấp nháy trên đầu CẢ HAI tướng; chạm = lai (tryFuse), không phải kéo
+  UI.fuseB = []; if (!S || S.fuseCut || S.cards || S.evo || S.drag) return; const P = fusePairNow(); if (!P) return; const p = 0.5 + 0.5 * Math.sin(vt * 6);
+  for (const [h, o] of [[P[0], P[1]], [P[1], P[0]]]) { const w = 104, bh = 42, x = clamp(h.x + (h.ox || 0) - w / 2, 8, W - w - 8), y = Math.max(L.topH + 4, h.y - heroH(h) - 58);
+    ctx.globalCompositeOperation = 'lighter'; glow('gold', x + w / 2, y + bh / 2, 64, 0.3 + 0.3 * p); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+    btn(x, y, w, bh, '#ffd84a', '#c8741a'); txt('FUSE', x + w / 2, y + bh / 2 + 1, 22, '#fff', 'center', '#5a2408'); ctx.strokeStyle = 'rgba(255,255,255,' + (0.4 + 0.6 * p) + ')'; ctx.lineWidth = 3; rrp(ctx, x - 3, y - 3, w + 6, bh + 6, 14); ctx.stroke();
+    UI.fuseB.push([[x - 8, y - 8, w + 16, bh + 16], o, h]); } // chạm nút trên tướng h: tướng kia (o) nhập vào h
+}
+function drawTapAid() { // 02/12: CHẠM THẺ rồi CHẠM Ô: thẻ đang chọn thì tô ô đặt được (xanh) / không được (đỏ); thẻ tướng trùng: tướng đó sáng, chạm đâu trên sân cũng lên sao
+  if (!S || S.drag || S.selCard < 0 || !S.tray[S.selCard] || S.cards || S.pause) return; const cd = S.tray[S.selCard], p = 0.5 + 0.5 * Math.sin(vt * 5);
+  if (cd.k === 'hero' && heroOf(cd.id)) { const h = heroOf(cd.id); ctx.fillStyle = 'rgba(125,234,106,.08)'; ctx.fillRect(L.x0, L.y0, L.x1 - L.x0, L.y1 - L.y0); ctx.globalCompositeOperation = 'lighter'; glow('nature', h.x, h.y - heroH(h) * 0.45, heroH(h) * 0.8, 0.4 + 0.3 * p); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; return; }
+  for (let r = 0; r < L.rows; r++) for (let c = 0; c < L.cols; c++) { const ok = cardOk(cd, c, r); ctx.fillStyle = ok ? 'rgba(110,240,120,' + (0.2 + 0.12 * p) + ')' : 'rgba(255,80,70,.1)'; rrp(ctx, L.x0 + c * L.cw + 3, L.y0 + r * L.ch + 3, L.cw - 6, L.ch - 6, 8); ctx.fill(); if (ok) { ctx.strokeStyle = 'rgba(160,255,150,.7)'; ctx.lineWidth = 2; ctx.stroke(); } }
+}
 function fusePairNow() { // VÒNG 10 (A4): hai tướng 3 sao trên sân thuộc cặp lai được (đã duyệt + có hình), chưa lai, không gục
   const hs = S.heroes; for (let i = 0; i < hs.length; i++) { const a = hs[i]; if (a.star < 3 || a.fused || a.faint > 0) continue; for (let j = i + 1; j < hs.length; j++) { const b = hs[j]; if (b.star < 3 || b.fused || b.faint > 0) continue; const ea = HERO[a.id].el, eb = HERO[b.id].el; if (ea !== eb && laiOk(fuseKey(ea, eb))) return [a, b]; } } return null; }
 function fuseHintTick(dt) { // gợi ý LAI: hiện lần đầu khi có cặp, 6 giây; người chơi chưa lai thì 20 giây sau nhắc lại; lai rồi thì thôi
@@ -4270,7 +4282,7 @@ function drawFuseHint() { const H = S.fzh; if (!H || !H.on || S.fuseCut || S.car
   ctx.save(); ctx.globalAlpha = k; ctx.globalCompositeOperation = 'lighter'; glow('gold', ax, ay, 70, 0.35 * k); glow('gold', bx, by, 70, 0.35 * k); ctx.globalAlpha = k; ctx.strokeStyle = 'rgba(255,220,90,.55)'; ctx.lineWidth = 14; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke(); ctx.globalCompositeOperation = 'source-over'; ctx.lineCap = 'butt';
   ctx.strokeStyle = '#fff3a0'; ctx.lineWidth = 4; ctx.setLineDash([14, 10]); ctx.lineDashOffset = -vt * 60; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke(); ctx.setLineDash([]);
   const u = ((H.t * 0.7) % 1), e = u < 0.75 ? ease(u / 0.75) : 1, hx = ax + (bx - ax) * e, hy = ay + (by - ay) * e + 26; drawFuseHand(hx, hy, u < 0.8 ? 1 : 0.9);
-  ctx.font = font(26); const tw = ctx.measureText('Drag to FUSE!').width + 36, [mx, my] = freeSpot((ax + bx) / 2, Math.max(L.topH + 40, Math.min(a.y - heroH(a), b.y - heroH(b)) - 26), tw, 40, null, [[0, 0], [0, -40], [-120, 0], [120, 0], [0, -80], [0, 150], [0, 200]]); /* GD VÒNG 11 (C2): nhãn ngay trên ĐỈNH ĐẦU hai tướng, tự né mặt tướng khác và mũi tên báo đợt */ ctx.fillStyle = 'rgba(120,30,170,.92)'; rrp(ctx, mx - tw / 2, my - 20, tw, 40, 20); ctx.fill(); ctx.strokeStyle = '#ffd0ff'; ctx.lineWidth = 3; ctx.stroke(); txt('Drag to FUSE!', mx, my + 1, 26, '#fff', 'center', '#3a0a3a'); ctx.restore(); }
+  ctx.font = font(26); const tw = ctx.measureText('Tap FUSE!').width + 36, [mx, my] = freeSpot((ax + bx) / 2, Math.max(L.topH + 40, Math.min(a.y - heroH(a), b.y - heroH(b)) - 26), tw, 40, null, [[0, 0], [0, -40], [-120, 0], [120, 0], [0, -80], [0, 150], [0, 200]]); /* GD VÒNG 11 (C2): nhãn ngay trên ĐỈNH ĐẦU hai tướng, tự né mặt tướng khác và mũi tên báo đợt */ ctx.fillStyle = 'rgba(120,30,170,.92)'; rrp(ctx, mx - tw / 2, my - 20, tw, 40, 20); ctx.fill(); ctx.strokeStyle = '#ffd0ff'; ctx.lineWidth = 3; ctx.stroke(); txt('Tap FUSE!', mx, my + 1, 26, '#fff', 'center', '#3a0a3a'); ctx.restore(); }
 function drawFuseHand(x, y, s) { // bàn tay chỉ (vẽ bằng mã): ngón trỏ chỉ lên, viền đậm
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(-0.35); ctx.lineJoin = 'round'; ctx.fillStyle = '#fff6e8'; ctx.strokeStyle = '#2a1408'; ctx.lineWidth = 3.5;
   ctx.beginPath(); ctx.moveTo(-5, -30); ctx.quadraticCurveTo(0, -38, 5, -30); ctx.lineTo(5, -6); ctx.lineTo(14, -8); ctx.quadraticCurveTo(22, -6, 20, 4); ctx.lineTo(18, 18); ctx.quadraticCurveTo(14, 30, 0, 30); ctx.quadraticCurveTo(-16, 30, -18, 16); ctx.lineTo(-20, 0); ctx.quadraticCurveTo(-20, -8, -12, -6); ctx.lineTo(-5, -2); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); }
@@ -4927,7 +4939,7 @@ function botThink(o) {
   o = o || {};
   if (S.cards && S.cards.pick < 0) { pickCard(o.slow ? 1 : bestCard()); return; } // máy chọn lá hiếm nhất (kiểu lười: lá giữa)
   if (!o.slow) for (const h of S.heroes) if (h.rage >= 100 && h.faint <= 0 && ultReady(h) && (!o.mid || h.ultWait > 0.8)) { castUlt(h); return; } // chạm tướng đang sáng để tung chiêu
-  if (!o.slow && !o.noFz && S.fzh && S.fzh.on && S.fzh.t > (o.mid ? 2 : 0.8)) { S.stats.fzTry = (S.stats.fzTry || 0) + 1; if (tryFuse(S.fzh.a, S.fzh.b) === 'ok') return; } // VÒNG 10 (A4): máy như NGƯỜI THƯỜNG: chỉ kéo lai khi gợi ý 'Drag to FUSE!' đang hiện (trung bình chậm 2 giây); noFz = không lai (để so)
+  { const P = !o.slow && !o.noFz && !S.fuseCut && !S.evo ? fusePairNow() : null; if (!P) S.botFzT = 0; else { if (!S.botFzT) S.botFzT = S.time; if (S.time - S.botFzT > (o.mid ? 2 : 0.8)) { S.botFzT = 0; S.stats.fzTry = (S.stats.fzTry || 0) + 1; if (tryFuse(P[1], P[0]) === 'ok') return; } } } // 02/12: máy CHẠM NÚT FUSE (hiện khi có cặp lai được) như người, trung bình chậm 2 giây // VÒNG 10 (A4): máy như NGƯỜI THƯỜNG: chỉ kéo lai khi gợi ý 'Tap FUSE!' đang hiện (trung bình chậm 2 giây); noFz = không lai (để so)
   for (let i = 0; i < L.trayN; i++) { // dùng thẻ trong khay
     const cd = S.tray[i]; if (!cd) continue;
     const loc = botPlace(cd, o); if (loc && useCard(i, loc.c, loc.r)) return;
@@ -4942,14 +4954,14 @@ function botThink(o) {
     const need = botNeed(), cov = botCover(); let nr = -1; for (let r = 0; r < L.rows; r++) if (cov[r] < 1 && need[r] > 1.2 && (nr < 0 || need[r] / (cov[r] + 0.3) > need[nr] / (cov[nr] + 0.3))) nr = r;
     if (o.mid && nr >= 0) { if (!S.botPull || S.botPull.r !== nr) { S.botPull = { r: nr, t: S.time }; nr = -1; } else if (S.time - S.botPull.t < 3) nr = -1; } else if (o.mid) S.botPull = null;
     if (S.waveOn && !o.mid) for (const rd of S.waves[S.wave - 1].raids) if (!rd.done && rd.row >= 0 && rd.t - S.wt < 1.8 && cov[rd.row] < 3) nr = rd.row; // máy phản ứng chậm 2 giây như người
-    if (nr >= 0) { let h = null; for (const x of S.heroes) if (isMelee(x) && x.faint <= 0 && x.r !== nr && need[x.r] < 0.6 && x.nb === 0 && (!h || need[x.r] < need[h.r])) h = x; if (h) { const c = botFree(nr, [h.c, 6, 5, 7, 4]); if (c >= 0) { moveHome(h, c, nr); return; } } }
+    if (nr >= 0 && DRAG_UNITS) { let h = null; for (const x of S.heroes) if (isMelee(x) && x.faint <= 0 && x.r !== nr && need[x.r] < 0.6 && x.nb === 0 && (!h || need[x.r] < need[h.r])) h = x; if (h) { const c = botFree(nr, [h.c, 6, 5, 7, 4]); if (c >= 0) { moveHome(h, c, nr); return; } } } // 02/12: người chơi không kéo tướng được nữa: máy cũng không
   }
   if (!o.noUp && o.mid) { const c = puCost(); if (c && S.gold >= c + 40) { powerAll(); return; } } // VÒNG 9: kiểu trung bình bấm nút Power Up (cả nhóm cấp thấp nhất)
   if (!o.noUp && !o.mid) { const c = puCost(); if (c && S.gold >= c) { powerAll(); return; } } // VÒNG 9: máy giỏi cũng bấm Power Up (cả nhóm) khi đủ vàng, rồi mới nâng lẻ
   if (!o.noUp && !o.mid) { const b = upPick(), c = b ? upCost(b) : 0; if (b && S.gold >= c && (b.hero || S.gold >= c + 30)) { upgrade(b); return; } } // như người chơi bấm nút Power Up
   if (S.tray.includes(null) && S.gold >= CFG.buyGold + (o.mid ? 40 : 20)) { buyGold(); return; } // dư vàng mà hết thứ để nâng: bấm nửa nút GOLD (thẻ vàng 120), cả kiểu trung bình
   if (!o.noBuy && !o.mid && S.tray.includes(null) && S.gold >= buyCost() + (S.heroes.length < 4 ? 10 : 30) && buyCost() <= 220) { buyCard(); return; }
-  if (!o.mid && S.lucky && !S.grid[S.lucky.r][S.lucky.c]) { const lk = S.lucky; let b = null; for (const h of S.heroes) if (h.r === lk.r && h.nb === 0 && (isMelee(h) ? lk.c >= 3 : lk.c <= 5) && (!b || statMul(h) > statMul(b))) b = h; if (b) { moveHome(b, lk.c, lk.r); return; } }
+  if (!o.mid && DRAG_UNITS && S.lucky && !S.grid[S.lucky.r][S.lucky.c]) { const lk = S.lucky; let b = null; for (const h of S.heroes) if (h.r === lk.r && h.nb === 0 && (isMelee(h) ? lk.c >= 3 : lk.c <= 5) && (!b || statMul(h) > statMul(b))) b = h; if (b) { moveHome(b, lk.c, lk.r); return; } }
 }
 function ovScan(dt) { // ĐO CHỒNG ĐÈ: hai quân mặt đất của mình (tướng, pet, rào, chuồng, tổ cối) cùng hàng mà cách nhau dưới 0,45 ô; S.ovMax = lâu nhất (giây)
   const A = OVA; A.length = 0; let worst = 0;
