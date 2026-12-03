@@ -73,7 +73,8 @@ window.LV50 = (function () {
   const DIFF = [0.6, 0.68, 0.76, 0.7, 0.82, 0.86, 0.94, 0.8, 1.0, 1.0];
   // chỉnh riêng từng màn theo máy tự chơi (số màn 1-50: hệ số máu)
   // VÒNG 19 (thiết kế màn): ADJ 14/17/18/19/20 dày thêm (vùng 2 lười 95-98%: nay 73-93%, trùm 20 giỏi 75% lười 40%); ADJ2 các màn mượn mẫu vùng 2 (54-60, 104-110, 154-160) chia lại cùng hệ số để giữ nguyên
-  const ADJ = { 4: 1.45, 5: 1.6, 6: 1.4, 7: 1.6, 8: 4, 9: 3.7, 10: 2.6, 11: 1.85, 12: 1.8, 13: 1.5, 14: 3.06, 15: 1.7, 16: 1.75, 17: 1.63, 18: 1.3, 19: 1.3, 20: 1.46, 22: 1.8, 23: 2, 24: 1.8, 25: 2.76, 28: 1.75, 30: 1.05, 32: 2, 34: 2, 37: 1.3, 40: 1.2, 42: 2, 43: 2.4, 44: 3.3, 45: 2, 46: 1.56, 47: 1.5, 49: 1.15, 50: 1.2 };
+  // VÒNG 20 (thiết kế màn): sau khi bỏ hCap / mercy (04/12) màn 8-10 thành TƯỜNG (máy giỏi 25%, lười 17%; chủ dự án bỏ cuộc ở đây): 6 1,4->1,12; 7 1,6->1,28; 8 4->2; 9 3,7->1,85; 10 2,6->1,95; 32 2->1,5 và 34 2->1,7 (lười 50% / 75% giữa các màn lười 100%) . Đo lại: 8 -> 1,7, 9 -> 1,4, 10 -> 1,3 + máu trùm 0,95; 43 2,4->2,2, 44 3,3->2,6 (lười 58%)
+  const ADJ = { 4: 1.45, 5: 1.6, 6: 1.12, 7: 1.28, 8: 1.7, 9: 1.4, 10: 1.3, 11: 1.85, 12: 1.8, 13: 1.5, 14: 3.06, 15: 1.7, 16: 1.75, 17: 1.63, 18: 1.3, 19: 1.3, 20: 1.46, 22: 1.8, 23: 2, 24: 1.8, 25: 2.76, 28: 1.75, 30: 1.05, 32: 1.5, 34: 1.7, 37: 1.3, 40: 1.2, 42: 2, 43: 2.2, 44: 2.6, 45: 2, 46: 1.56, 47: 1.5, 49: 1.15, 50: 1.2 };
   const ZONE_K = [1, 1, 1, 1, 1]; // chỉnh theo máy tự chơi (xem doi/phong-ban/15-thiet-ke-man.md)
   // 20 ZONE: máu vùng 6-20 = máu màn cùng thứ tự của vùng MẪU (kể cả ADJ, CAN50 đã cân) x ZK2[vùng - 6]; ADJ2 = chỉnh riêng từng màn 51-200 theo máy tự chơi (doi/phong-ban/20-zone.md)
   const ZK2 = [1.0, 1.03, 1.06, 1.09, 1.12, 1.15, 1.18, 1.21, 1.24, 1.27, 1.3, 1.33, 1.36, 1.39, 1.42];
@@ -165,7 +166,7 @@ window.LV50 = (function () {
     C.intro = {}; for (const q in T.intro || {}) if (!ban.includes(T.intro[q])) C.intro[f(+q)] = T.intro[q];
     if (z >= 2 && C.fly && ban.includes('bat')) C.fly = null; else if (T.fly) C.fly = [f(T.fly[0]), T.fly[1]];
     if (z >= 5 && Z.fly && k >= 3) C.fly = [f(Z.fly[0]), Z.fly[1]];
-    if (z === 0 && (k === 3 || k === 7 || k === 8)) C.fly = [Math.max(1, n - (k === 3 ? 3 : 4)), k === 3 ? 5 : 4]; // VÒNG 19 (D1, thiết kế màn): DƠI ra mắt ở màn 4 (thẻ NEW, ít: 3 đợt cuối, 1/5 lính quái), màn 8-9 có lại (1/4; màn 7 có tường đổ nên bỏ dơi: đo 40 ván giỏi 30% khi có dơi)
+    if (z === 0 && (k === 3 || k === 7 || k === 8)) C.fly = [Math.max(1, n - (k === 3 ? 2 : 3)), k === 3 ? 8 : 6]; /* VÒNG 20 (thiết kế màn): dơi lọt là mất tim thật (không còn hCap): màn 4 chỉ 2 đợt cuối 1/8, màn 8-9 3 đợt cuối 1/6 (máy lười thua ở đợt dơi 3/3) */ // VÒNG 19 (D1, thiết kế màn): DƠI ra mắt ở màn 4 (thẻ NEW, ít: 3 đợt cuối, 1/5 lính quái), màn 8-9 có lại (1/4; màn 7 có tường đổ nên bỏ dơi: đo 40 ván giỏi 30% khi có dơi)
     if (gi >= 4) C.spirit = 1; // VÒNG 19 (D1): thẻ NHÀ TINH LINH mở từ màn 5 (trước chỉ vùng mẫu 3-5); index.html đọc LEVELS[li].spirit
     if (T.main) C.main = [T.main[0], f(T.main[1]), T.main[2], f(T.main[3]), T.main[4]];
     C.press = rmk(T.press); C.burst = rmk(T.burst); C.cap = rmk(T.cap);
@@ -183,7 +184,7 @@ window.LV50 = (function () {
     }
     C.hpMul = T.hpMul * hp * 0.82 /* 04/12 (chủ dự án lần 2: game đang khó quá): máu quái mọi màn từ màn 2 còn 82% */ * (gi === 9 ? 0.75 : 1) /* 04/12: màn trùm 10 đo lại chỉ thắng ~60% sau các luật mới: máu quái còn 75% */; C.seedK = gi * 17;
     if (z === 0 && k >= 3) { C.mercy = k >= 8 ? 2 : k >= 5 ? 3 : 4; C.hCap = k >= 7 && k <= 8 ? [1, n, 7, 6] : [1, n, 5, 4]; /* VÒNG 17 (thiết kế màn): màn 8, 9 trần tim mỗi đợt 6 (trần 4 làm máy lười thắng 100% dù máu quái tăng) */ C.bossMul = (T.bossMul || 0.12) + 0.025 * k; if (k === 9) { C.bossMul *= 0.65; C.bossLoss = 2; } /* 04/12: màn trùm 10 khó lên sau khi vũ khí bị rút tầm: máu trùm còn 65%, trùm lọt chỉ mất 2 tim */ } // vùng 1 từ màn 4: bớt nương tay (màn gốc nương rất nhiều cho người mới)
-    if (k === 9) { C.boss = EN[bossOf(z)] ? bossOf(z) : T.boss; C.bossMul = BOSS_MUL[tz] * 0.8; C.bossRest = Math.max(T.bossRest || 0, 5); if (z === 0) { C.bossLoss = 3; C.bossMul = 1.1; } /* 04/12: quái ít đi thì chiêu nạp chậm hơn, trùm thành khó: máu trùm còn 80% (màn 10: 2,0 -> 1,1) */ }
+    if (k === 9) { C.boss = EN[bossOf(z)] ? bossOf(z) : T.boss; C.bossMul = BOSS_MUL[tz] * 0.8; C.bossRest = Math.max(T.bossRest || 0, 5); if (z === 0) { C.bossLoss = 3; C.bossMul = 0.95; /* VÒNG 20 (thiết kế màn): 1,1 -> 0,95, trùm đầu tiên giỏi 65% lười 45% -> đích giỏi 75-85% */ } /* 04/12: quái ít đi thì chiêu nạp chậm hơn, trùm thành khó: máu trùm còn 80% (màn 10: 2,0 -> 1,1) */ }
     else if (z === 0) { C.boss = T.boss; } // vùng 1: ogre nhỏ cuối màn như màn 1 gốc
     else C.boss = null;
     if (ch) { if (ch.cardT) C.cardT = T.cardT * ch.cardT; if (ch.deck) C.deck = Math.round(T.deck * ch.deck); }
