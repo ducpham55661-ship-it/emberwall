@@ -759,7 +759,7 @@ function rollCard0(force, gold) {
     const inTray = {}; for (const t of S.tray) if (t && t.k === 'hero') inTray[t.id] = (inTray[t.id] || 0) + 1; for (const t of S.pend) if (t.k === 'hero') inTray[t.id] = (inTray[t.id] || 0) + 1;
     const HT = teamIds('hero'), fresh = HT.filter(id => dayEl(id) && !heroOf(id) && !inTray[id]), dup = HT.filter(id => { const h = heroOf(id); return dayEl(id) && (h ? h.star < 3 : inTray[id] === 1); });
     const pool = fresh.length && (rnd() < CFG.newP || !dup.length) ? fresh : dup;
-    if (!pool.length) { const alt = ['tower', 'fence', 'pet', 'trap', 'mortar'].filter(teamHas); c.k = alt.length ? alt[rint(alt.length)] : 'bait'; k = c.k; } else c.id = pool[rint(pool.length)];
+    if (!pool.length) { const alt = ['tower', 'fence', 'pet', 'trap', 'mortar'].filter(teamHas); c.k = alt.length ? alt[rint(alt.length)] : 'bait'; k = c.k; } else { c.id = pool[rint(pool.length)]; if (pool === fresh && !S.tut) { const q = rnd(); c.st = q < 0.01 ? 3 : q < 0.12 ? 2 : 1; if (c.st >= 3 && !BOT_MODE) lazyEvo(c.id); } /* 04/12 (chủ dự án: tướng có thể ra random 1-2-3 sao, 3 thì cực hiếm): thẻ tướng MỚI ra sẵn 1 sao (88%), 2 sao (11%), 3 sao (1%) */ }
   }
   const alt2 = () => { const a = ['fence', 'trap'].filter(teamHas); return a.length ? a[rint(a.length)] : 'bait'; };
   if (k === 'mortar' && !mtOk()) c.k = k = teamHas('tower') ? 'tower' : alt2(); // đủ 2 tổ cối và đều cấp 3: không phát thẻ cối nữa
@@ -887,7 +887,7 @@ function useCard(i, c, r) {
   if (ok === 5) { const fz = fzOf(cd); fz.rage = 100; S.stats.rageCard = (S.stats.rageCard || 0) + 1; banner((HERO[fz.id] ? HERO[fz.id].name + ': skill full!' : 'Skill full!'), '#ffb04a', 1.4); /* GD VÒNG 12 (C1): vào làn thông báo */ if (!NOFX) { ring(fz.x + L.cw / 2, fz.y - 60, 'fire', 14, 160, 0.6, 10); beep(660, 0.1); beep(990, 0.14, 0.08); } }
   else if (cd.k === 'hero') {
     if (ok === 2) { addShard(heroOf(cd.id), 1 + cd.gold); S.stats.merges++; }
-    else { const h = newHero(cd.id, 1); placeHero(h, c, r); h.spin = 0.4; if (cd.gold) addShard(h, 1); if (S.tut && S.heroes.length === 1) h.rage = 60; fxPlace(h.x, h.y, HERO[cd.id].el); }
+    else { const h = newHero(cd.id, cd.st || 1); placeHero(h, c, r); h.spin = 0.4; if (cd.gold) addShard(h, 1); if (S.tut && S.heroes.length === 1) h.rage = 60; fxPlace(h.x, h.y, HERO[cd.id].el); }
   } else if (cd.k === 'bait') placeBait(c, r, cd.gold);
   else if (cd.k === 'pet') { if (ok === 4) { twUp(kennelOf(cd.id)); S.stats.petUp++; } else { addUnit('kennel', cd.id, c, r, cd.gold); S.stats.pet++; } }
   else if (cd.k === 'spirit') { const hs = spHouse(); if (ok === 4) { hs.nextEl = cd.id; twUp(hs); } else addUnit('spirit', cd.id, c, r, cd.gold); S.stats.tl = (S.stats.tl || 0) + 1; }
@@ -3896,7 +3896,7 @@ const cardTip2 = cd => cd.k === 'tower' ? 'Needs 2x2 free tiles' : cd.k === 'mor
 function drawCardArt(cd, x, y, s, field) { // hình của thẻ; field: đang kéo lên sân nên vẽ cỡ thật trong trận
   if (cd.k === 'hero') { const im = IMG[cd.id], hh = (field ? HERO_H[0] * (TALL[cd.id] || 1) : 74) * s; if (im) { wpReset(); warp(im, 1, 0, x, y, hh, ctx.globalAlpha, 4); } else elIcon(HERO[cd.id].el, x, y - hh / 2, hh * 0.3); }
   else if (cd.k === 'tower') drawVk(cd.id, cd.gold ? 2 : 1, x - (field ? 0 : 2), y + (field ? 0 : 1), (field ? 1 : 0.5) * s, field ? 0 : 0.1, false, 0, ctx.globalAlpha, 1); // vũ khí + đế; đang kéo lên sân thì vẽ cỡ thật (khối 2x2)
-  else if (cd.k === 'fence' && !field && (IMG.rao_icon || lazy('rao_icon'))) { drawImgH(ctx, 'rao_icon', x, y + 2, 70 * s); } /* GD VÒNG 10 (B5): thẻ, khay: MỘT hình rao_icon (cả thẻ vàng) */ else if (cd.k === 'fence') { const im = (cd.gold && lazy('rao_gach')) || IMG.rao_doc, ss = field ? (2 * L.ch + 18) / 170 : 0.42 * s; if (im) ctx.drawImage(im, x - 48 * ss, y + (field ? 0 : 4) - 162 * ss, 96 * ss, 170 * ss); else { ctx.fillStyle = '#9a6a34'; ctx.fillRect(x - 6, y - 60, 12, 58); } }
+  else if (cd.k === 'fence' && !field && !cd.gold && (IMG.rao_icon || lazy('rao_icon'))) { drawImgH(ctx, 'rao_icon', x, y + 2, 70 * s); } /* GD VÒNG 10 (B5): thẻ, khay: MỘT hình rao_icon (cả thẻ vàng) */ else if (cd.k === 'fence') { const im = (cd.gold && lazy('rao_gach')) || IMG.rao_doc, ss = field ? (2 * L.ch + 18) / 170 : 0.42 * s; if (im) ctx.drawImage(im, x - 48 * ss, y + (field ? 0 : 4) - 162 * ss, 96 * ss, 170 * ss); else { ctx.fillStyle = '#9a6a34'; ctx.fillRect(x - 6, y - 60, 12, 58); } }
   else if (cd.k === 'trap') { const u = { k: 'trap', lv: cd.gold ? 2 : 1, uses: 1, x, y: y - (field ? 0 : 6), r: 0, c: 0, dead: false, hurtT: 0, bornT: 0, gone: 0 }, im = IMG.bay_chong; if (im) { const w = (field ? 82 : 66) * s; ctx.drawImage(im, x - w / 2, y - (field ? 30 : 0) - w * im.height / im.width * (field ? 0.4 : 1), w, w * im.height / im.width); } else { const cy0 = y - 12; ctx.fillStyle = u.lv >= 2 ? '#5a6474' : '#8a5a2c'; ctx.strokeStyle = '#1e1218'; ctx.lineWidth = 3; rrp(ctx, x - 31, cy0 - 8, 62, 20, 7); ctx.fill(); ctx.stroke(); for (let i = 0; i < 5; i++) { const sx = x - 22 + i * 11; ctx.fillStyle = '#e4e8f2'; ctx.beginPath(); ctx.moveTo(sx - 5, cy0 - 2); ctx.lineTo(sx, cy0 - 22 - (i & 1 ? 4 : 0)); ctx.lineTo(sx + 5, cy0 - 2); ctx.closePath(); ctx.fill(); ctx.lineWidth = 2; ctx.stroke(); } } }
   else if (cd.k === 'mortar') { const lv = cd.gold ? 2 : 1, ti = !field && IMG['the_coi_' + lv]; if (ti) { const w = 76 * s; ctx.drawImage(ti, x - w / 2, y - w * ti.height / ti.width, w, w * ti.height / ti.width); } else drawMt(lv, x, y, field ? 1 : 0.56 * s, false, ctx.globalAlpha); }
   else if (cd.k === 'pet' && field) drawKen(cd.id, x, y, 1, false, ctx.globalAlpha); // kéo thẻ pet lên sân: thấy cái CHUỒNG sẽ đặt
@@ -3918,7 +3918,8 @@ function drawCard(cd, x, y, s, sel) {
     ctx.save(); ctx.beginPath(); ctx.arc(px, py, R, 0, 7); ctx.clip();
     if (hero) { if (!heroBust(cd.id, px, py, R)) drawCardArt(cd, 48, h + 34, 1.74, false); } else if (objArt(cd.k, cd.id, px - R * 0.78, py - R * 0.72, R * 1.56, R * 1.5, false, cd.gold ? 2 : 1)) { /* khay thẻ: vật / pet thu vừa trọn vòng (khung chung) */ } else if (cd.k === 'tower') drawCardArt(cd, 50, h - 12, 1.05, false); else if (cd.k === 'bait') drawCardArt(cd, 48, h - 10, 1.1, false); else if (cd.k === 'fence') drawCardArt(cd, 48, h - 12, 1.0, false); else drawCardArt(cd, 48, h - 14, 1.1, false);
     ctx.restore(); ctx.globalAlpha = a0;
-    if (hero) { ctx.fillStyle = 'rgba(8,10,22,.92)'; ctx.beginPath(); ctx.arc(px - R + 5, py - R + 7, 15, 0, 7); ctx.fill(); elIcon(el, px - R + 5, py - R + 7, 13); } // HỆ nổi ở góc chân dung (chủ dự án: hiện hệ hơn lớp)
+    if (hero) { ctx.fillStyle = 'rgba(8,10,22,.92)'; ctx.beginPath(); ctx.arc(px - R + 5, py - R + 7, 15, 0, 7); ctx.fill(); elIcon(el, px - R + 5, py - R + 7, 13); }
+    if (cd.k !== 'bait') { const lvN = cd.k === 'hero' ? (heroOf(cd.id) ? 0 : cd.st || 1) : cd.gold ? 2 : 1; if (lvN) { const rr = 6.5, ww = lvN * rr * 2.1 + 8; ctx.fillStyle = 'rgba(20,8,16,.85)'; rrp(ctx, px - ww / 2, py + R - 13, ww, 16, 8); ctx.fill(); stars(px, py + R - 5, lvN, rr); } } /* 04/12 (chủ dự án: thẻ rào hiện cấp 1 nhưng ra cấp 2): thẻ ghi rõ số sao / bậc mà nó sẽ ra */ // HỆ nổi ở góc chân dung (chủ dự án: hiện hệ hơn lớp)
   }
   ctx.globalAlpha = a0;
   const nm = cardName(cd), tx = 90 + (w - 96) / 2; txt3(nm, tx, 26, SMALL ? 25 : nm.length > 7 ? 19 : 23, '#fff', 'center', w - 98);
