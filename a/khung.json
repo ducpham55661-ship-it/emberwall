@@ -7594,7 +7594,8 @@
    240
   ],
   "moTa": "LÔ D (chưa ráp) Bramble: nam hộ vệ rừng hệ Cây, râu đỏ nâu rậm, mũ thép hở mặt nhành lá, giáp vỏ cây + thép xanh rêu, MỘT khiên tròn gỗ viền sắt xanh núm thép trơn, MỘT búa chiến đầu vuông vuông góc cán: 3 nhịp đòn (sẵn sàng, lấy đà, ra đòn)",
-  "q": 90
+  "q": 90,
+  "suaTay": "20b: khung đập xoay đầu búa 31,8 độ cho vuông góc cán"
  },
  "sable_3": {
   "dang": "v20",
@@ -8026,6 +8027,56 @@
   "he": "cay",
   "thanH": 296,
   "moTa": "4 khung chạy (tướng bắn xa, vẽ 04/12)",
+  "q": 90
+ },
+ "bramble_3_walk": {
+  "dang": "v20b",
+  "tuDuyet": "20b",
+  "n": 4,
+  "fw": 296,
+  "fh": 320,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "chanCachDay": 5,
+  "kieu": "gon",
+  "huong": "phai",
+  "lo": "D",
+  "sang": false,
+  "moTa": "LÔ D Bramble 3 sao: viền vàng, khiên tròn núm viền vàng tay trái, búa đai vàng vác vai: 4 khung đi",
+  "sao": 3,
+  "q": 90
+ },
+ "sable_3_walk": {
+  "dang": "v20b",
+  "tuDuyet": "20b",
+  "n": 4,
+  "fw": 322,
+  "fh": 320,
+  "figH": 268,
+  "anchor": "bottom-center",
+  "chanCachDay": 5,
+  "kieu": "gon",
+  "huong": "phai",
+  "lo": "D",
+  "sang": false,
+  "moTa": "LÔ D Sable 3 sao: nữ sát thủ Đất, viền vàng, ngọc hổ phách, hai dao găm cầm ngược: 4 khung chạy",
+  "sao": 3,
+  "q": 90
+ },
+ "bramble_walk": {
+  "dang": "v20b",
+  "tuDuyet": "20b",
+  "n": 4,
+  "fw": 260,
+  "fh": 320,
+  "figH": 300,
+  "anchor": "bottom-center",
+  "chanCachDay": 5,
+  "kieu": "gon",
+  "huong": "phai",
+  "lo": "D",
+  "sang": false,
+  "moTa": "LÔ D Bramble (1 sao): nam hộ vệ Cây, khiên tròn tay trái, búa đầu vuông vác vai phải: 4 khung đi",
   "q": 90
  }
 }

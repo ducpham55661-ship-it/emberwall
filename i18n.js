@@ -31,7 +31,7 @@
   function setLang(l) { if (!LANGS.includes(l)) return; try { localStorage.setItem('emw_lang', l); } catch (e) { } try { const u = new URL(location.href); u.searchParams.delete('lang'); location.replace(u.toString()); } catch (e) { location.reload(); } }
 
   // Tên riêng giữ nguyên (tướng, địa danh): thay bằng @ khi dò khuôn. Tên quái, vũ khí thì có trong bảng dịch (dịch nếu bảng có).
-  const KEEP = ['Blaze Lion', 'Grove Huntress', 'Frost Seraph', 'Storm Phoenix', 'Thunder Doe', 'Thunder King', 'Mist Queen', 'Magma Lord', 'Stone Colossus', 'Tidehorn', 'Magnus', 'Talon', 'Ember', 'Flint', 'Frost', 'Hoot', 'Leo', 'Lynx', 'Pip', 'Pyra', 'Ram', 'Rhino', 'Sylva', 'Tusk', 'Vela', 'Zap', 'Emberwall', 'EMBERWALL', 'Cinder', 'Rowan', 'Opal', 'Bjorn']; // VÒNG 16: tướng lô C giữ tên
+  const KEEP = ['Blaze Lion', 'Grove Huntress', 'Frost Seraph', 'Storm Phoenix', 'Thunder Doe', 'Thunder King', 'Mist Queen', 'Magma Lord', 'Stone Colossus', 'Tidehorn', 'Magnus', 'Talon', 'Ember', 'Flint', 'Frost', 'Hoot', 'Leo', 'Lynx', 'Pip', 'Pyra', 'Ram', 'Rhino', 'Sylva', 'Tusk', 'Vela', 'Zap', 'Emberwall', 'EMBERWALL', 'Cinder', 'Rowan', 'Opal', 'Bjorn', 'Sable', 'Bramble']; // VÒNG 16: tướng lô C giữ tên; VÒNG 20: lô D (Sable, Bramble)
   let NAMES = null, NAMERE = null, NAMEUP = null;
   function names() {
     if (NAMES) return NAMES;
@@ -60,6 +60,7 @@
     names();
     const nums = [], nms = [];
     let t = s.replace(/\d+(?:[.,]\d+)?/g, m => { nums.push(m); return '#'; });
+    if (nums.length) { const t0 = t, v0 = look(D, t0) ?? low(D, t0); if (v0 != null && !/@/.test(v0)) { let i = 0; const r0 = v0.replace(/#/g, () => nums[i++] ?? ''); return up ? UP(r0) : r0; } } // VÒNG 20: khuôn chỉ có số tra TRƯỚC khi thay tên (chữ thường như "lightning" trùng tên riêng "Lightning" làm hỏng khuôn)
     if (NAMERE) t = t.replace(NAMERE, m => { nms.push(m); return '@'; });
     if (t !== s) {
       let tv = look(D, t);
