@@ -841,7 +841,7 @@ function stuckAt(c, r) { for (const h of S.heroes) if (h.r === r && (h.faint > 0
 function bigWhy(u) { return !u ? 'Tile is taken' : u.hero ? 'Too close to the fused hero' : u.k === 'tower' ? 'Too close: it would hide the weapon' : u.k === 'spirit' ? 'Too close to Spirit house' : u.k === 'kennel' ? 'Too close to pet home' : 'Tile is taken'; } // VÒNG 16 (A1/C4): lý do ngắn cho ô cấm
 function dropWhy(cd, c, r) { if (c < 0 || r < 0 || c >= L.cols || r >= L.rows) return 'Drop it on the field'; if (r < rowLo() || r > rowHi()) return 'This row opens in a later stage'; if (S.lava && lavaBlocks(cd, c, r) && !S.grid[r][c]) return 'Burning tile: build elsewhere'; return fzOf(cd) ? 'Drop it on ' + fzOf(cd).fused.name : cd.k === 'hero' && heroOf(cd.id) ? 'Already 3 stars' : cd.k === 'bait' ? 'Max ' + CFG.baitMax + ' baits' : cd.k === 'fence' ? (S.grid[fenceTop(clamp(r, 0, L.rows - 1))] && !S.grid[fenceTop(clamp(r, 0, L.rows - 1))][clamp(c, 0, L.cols - 1)] && !S.grid[fenceTop(clamp(r, 0, L.rows - 1)) + 1][clamp(c, 0, L.cols - 1)] ? 'A hero is resting there' : 'Needs 2 free tiles') : cd.k === 'pet' ? (kennelOf(cd.id) ? 'Home is max level' : 'Tile is taken') : cd.k === 'mortar' ? (S.grid[r] && S.grid[r][c] && S.grid[r][c].k === 'mortar' ? 'Already max level' : mtCount() >= MT.max ? 'Max ' + MT.max + ' mortar squads' : 'Needs 2 free tiles') : cd.k === 'tower' ? (S.grid[r] && S.grid[r][c] && S.grid[r][c].k === 'tower' && S.grid[r][c].id === cd.id ? 'Already max level' : twCount() >= TW_MAX ? 'Max ' + TW_MAX + ' weapons' : twSame(cd.id) >= TW_SAME ? 'Max ' + TW_SAME + ' of a kind: drop it on one to upgrade' : twHero(c, r) ? 'Occupied: a hero stands there' : S.grid[clamp(r, 0, L.rows - 2)] && bigCellBad(twBoxAt(clamp(c, 0, L.cols - 2), clamp(r, 0, L.rows - 2))) ? 'Too close to a hero below' : 'Needs 2x2 free tiles') : cd.k === 'hero' && S.grid[r] && !S.grid[r][c] && heroCellBad(c, r) ? bigWhy(heroCellBad(c, r)) : (cd.k === 'pet' || cd.k === 'spirit') && S.grid[r] && !S.grid[r][c] ? 'Too close to a hero' : S.grid[r] && !S.grid[r][c] && heroOnCell(c, r) ? 'A hero stands there' : 'Tile is taken'; } // VÒNG 16 (A1): lý do thả trượt (một chỗ, dùng cho chữ lúc thả và chữ lúc kéo)
 function canPlace(cd, c, r) { const ok = cardOk(cd, c, r); return { ok, why: ok ? '' : dropWhy(cd, c, r) }; } // VÒNG 16 (A1): MỘT LUẬT THẢ THẺ cho người (thả, ô xanh / đỏ), máy (botPlace) và gợi ý: trả về mã (0 không, 1 đặt, 2 lên sao, 3 nâng vũ khí, 4 nâng chuồng / nhà, 5 thẻ nộ) và lý do
-function cardOk(cd, c, r) { const v = cardOk0(cd, c, r); return v === 1 && (r < rowLo() || r > rowHi()) ? 0 : v; } // 03/12: hàng chưa mở thì không ĐẶT MỚI được (lên sao, nâng cấp vẫn được)
+function cardOk(cd, c, r) { const v = cardOk0(cd, c, r); return v === 1 && (r < rowLo() || r > rowHi() || (cd.k === 'tower' && r + 1 > rowHi())) ? 0 : v; } // 03/12: hàng chưa mở thì không ĐẶT MỚI được (lên sao, nâng cấp vẫn được)
 function cardOk0(cd, c, r) { // thẻ này thả được vào ô (c, r) không: 0 không, 1 đặt, 2 lên sao cho tướng đang có
   if (c < 0 || r < 0 || c >= L.cols || r >= L.rows) return 0;
   { const fz = fzOf(cd); if (fz) return S.grid[r][c] === fz ? 5 : 0; } // VÒNG 9: THẺ NỘ: thả lên dạng lai
@@ -1504,7 +1504,8 @@ function inCross(h, e) { const dx = e.x - h.x; return rowIn(h, e.row) && dx >= -
 function findTarget(h) {
   let best = null, bx = 1e9;
   if (isMelee(h)) { for (const e of S.enemies) if (!e.dead && !e.d.fly && inCross(h, e)) { const s = Math.abs(e.x - h.x) + (e.row === h.r ? 0 : 60); if (s < bx) { bx = s; best = e; } } }
-  else { const x1 = Math.min(L.x1 + 16, h.x + rangeOf(h)); for (const e of S.enemies) if (!e.dead && rowIn(h, e.row) && e.x >= h.x - 24 && e.x <= x1) { const s = e.x + (e.row === h.r || (h.fused && e.row === h.r + 1) ? 0 : 70); if (s < bx) { bx = s; best = e; } } } // tướng bắn xa: hàng mình trước, rồi hai hàng kề
+  else { const x1 = Math.min(L.x1 + 16, h.x + rangeOf(h)); for (const e of S.enemies) if (!e.dead && rowIn(h, e.row) && e.x >= h.x - 24 && e.x <= x1) { const s = e.x + (e.row === h.r || (h.fused && e.row === h.r + 1) ? 0 : 70); if (s < bx) { bx = s; best = e; } }
+    if (!best) for (const e of S.enemies) if (!e.dead && !e.d.chest && rowIn(h, e.row) && e.x < h.x - 24 && e.x > L.x0 - 50 && e.x < bx) { bx = e.x; best = e; } } // tướng bắn xa: hàng mình trước, rồi hai hàng kề. 03/12 (chủ dự án: quái vượt qua, tướng không đánh): trước mặt không còn ai thì QUAY LẠI đánh quái đã lọt ra sau lưng (con gần thành nhất)
   return best;
 }
 function strike(h) {
@@ -1517,6 +1518,7 @@ function strike(h) {
     if (n) { h.crossT = 0.34; fxSlash(h, h.tgt && !h.tgt.dead ? h.tgt : first); fxCross(h); } h.x = sx; if (!n) return;
   } else {
     const t = h.tgt && !h.tgt.dead ? h.tgt : findTarget(h); if (!t) return;
+    if (t.x < h.x - 24) { h.face = -1; h.faceT = 0.5; ST = 1; applyHit(t, dmg, FEL); ST = 0; S.stats.backHit = (S.stats.backHit || 0) + 1; if (!NOFX) fxo('flash', t.x, t.y - 36, 0.25, 64, 0, 0, 0, FEL === 'storm' ? 'gold' : FEL); return; } /* 03/12: quái sau lưng: quay lại đánh trúng ngay (đạn chỉ bay về phía trước) */ h.face = 1;
     const kk = heroH(h) / 300, bow = h.id === 'sylva', s = shoot(h.x + (bow ? 112 * kk : 30), h.y - (bow ? 158 * kk : heroH(h) * 0.55), t.row, dmg, FEL, FEL === 'nature' ? 1 : 0, 0, CC, 0.8 + h.star * 0.25); fxShoot(h);
     if (h.id === 'pyra') s.aoe = 58 + 8 * h.star; else if (h.id === 'frost' || h.id === 'talon') s.pierce = 1; if (h.id === 'talon' || h.id === 'pip') s.jav = 1; if (D.chillS) s.chill = D.chillS; if (D.ign) { s.pierce = 2; s.ign = 3; } if (D.rootS) s.rt = D.rootS; if (D.qk) s.qk = D.qk; /* VÒNG 17 (A3): lô C */
     if (h.fused) { s.pierce = 1; let t2 = null, b2 = 1e9; /* dạng lai bắn xa: đạn xuyên */ const x1 = Math.min(L.x1 + 16, h.x + rangeOf(h)); for (const e of S.enemies) if (!e.dead && e !== t && e.row !== t.row && rowIn(h, e.row) && e.x >= h.x - 24 && e.x <= x1 && e.x < b2) { b2 = e.x; t2 = e; } const s2 = shoot(h.x + 30, h.y - heroH(h) * 0.45, (t2 || t).row, dmg, FEL === D.el ? h.fused.el2 : D.el, s.pierce, 0, CC, s.sz); s2.aoe = s.aoe; s2.jav = s.jav; s2.chill = s.chill; } // VÒNG 10 (A3): dạng lai bắn xa: mỗi nhịp 2 viên, viên thứ hai vào hàng còn lại (2 hàng nó chiếm) // lao băng của chim cánh cụt: chậm mạnh + sương lan
@@ -1559,7 +1561,7 @@ function rangedStep(h, dt) { // CUNG THỦ: quái trong hàng còn khoảng 2 ô
     if (cl || h.back || (!inR && !far)) h.advX = 0; else if (!inR && far) { const bc = h.r !== HR(h) && h.lc != null ? h.lc : h.c; let k = 0; for (const t of [2, 1]) if (bc + t <= 9 && !advBlocked(h, bc, t)) { k = t; break; } /* không đi XUYÊN qua tướng đứng trước trong cùng hàng */ h.advX = k ? Math.min(h.hx + L.cw * k, cx(9)) : 0; } } /* VÒNG 17 (A1): tự tiến tới ô TRỐNG (2 ô, không được thì 1 ô, không thì đứng yên): không đứng lên vũ khí, chuồng, nhà tinh linh, rào */
   if (h.advX) { const bc = h.r !== HR(h) && h.lc != null ? h.lc : h.c, t = Math.round((h.advX - h.hx) / L.cw); if (t > 0 && advBlocked(h, bc, t)) h.advX = 0; } // VÒNG 17 (A1): đang đứng ở ô tự tiến mà có quân vừa đặt / vừa tới ngay đó: lui về
   const gx = h.advX ? h.advX : h.hx - h.back * L.cw, was = h.x;
-  if (walkTo(h, gx, h.x > gx + 4 && !h.back ? Math.max(spd, 2.6) : spd, dt)) h.x = gx; h.face = 1; h.bk = h.x < was - 0.01 ? 1 : 0; // VÒNG 17 (A1): rút về sau khi tự tiến thì đi nhanh (khỏi đi xuyên lâu qua tướng vừa đặt)
+  if (walkTo(h, gx, h.x > gx + 4 && !h.back ? Math.max(spd, 2.6) : spd, dt)) h.x = gx; if (h.faceT > 0) h.faceT -= dt; h.face = h.faceT > 0 ? -1 : 1; h.bk = h.x < was - 0.01 ? 1 : 0; // VÒNG 17 (A1): rút về sau khi tự tiến thì đi nhanh (khỏi đi xuyên lâu qua tướng vừa đặt)
 }
 function meleeBlockX(h) { // hoành độ xa nhất tướng cận chiến được tiến tới trong hàng: DỪNG TRƯỚC ô có công trình (rào, chuồng, tổ cối; bẫy và khối vũ khí không tính). Quét từ ô tướng ĐANG ĐỨNG (không phải ô nhà): tướng vừa bị đổi ô nhà lúc đang ở xa vẫn không đứng lấn vào công trình
   const hc = h.r !== HR(h) && h.lc != null ? h.lc : h.c /* VÒNG 17 (A1): đang tiếp viện: cột đứng là h.lc */, cur = clamp(Math.floor((h.x - L.x0) / L.cw), 0, L.cols - 1), c1 = Math.min(L.cols - 1, Math.max(hc, cur) + 4);
@@ -1633,11 +1635,12 @@ function meleeStep(h, dt) { // tướng cận chiến tự tiến lùi NGANG tro
     if (dx >= -L.cw * 0.3 && dx <= L.cw * (own ? 1.5 : 2.0) && Math.abs(dx) < rd) { rd = Math.abs(dx); reach = e; }
     const s = (D.cls === 'assassin' ? e.hp / e.max * 260 + Math.abs(dx) * 0.4 : e.x) + (own ? 0 : 5000); if (s < bs) { bs = s; t = e; } // sát thủ lao vào quái yếu máu; còn lại đón con gần thành nhất; hàng mình luôn được ưu tiên
   }
-  if (h.x < h.hx - 6 && D.cls !== 'assassin') { h.unst = 1; walkTo(h, h.hx, Math.max(D.spd * 1.6, 3.6), dt); return; } // đang ở SAU ô nhà (vừa bị kéo sang ô mới): chạy thẳng về ô nhà đã, không dừng lại đánh giữa đường (khỏi đứng lẫn vào rào, chuồng)
+  if (h.x < h.hx - 6 && D.cls !== 'assassin' && !(t && t.x < h.hx + L.cw) /* 03/12 (chủ dự án: mấy con vượt rào tiêu diệt kiểu gì): có quái đã lọt ra SAU ô nhà thì được lùi về phía thành để đánh nó */) { h.unst = 1; walkTo(h, h.hx, Math.max(D.spd * 1.6, 3.6), dt); return; } // đang ở SAU ô nhà (vừa bị kéo sang ô mới): chạy thẳng về ô nhà đã, không dừng lại đánh giữa đường (khỏi đứng lẫn vào rào, chuồng)
   { const ux = meleeUnstick(h); h.unst = ux !== null && Math.abs(ux - h.x) > 2.5 ? 1 : 0; if (h.unst) { walkTo(h, ux, Math.max(D.spd * 1.6, 3.6), dt); h.face = 1; return; } } // tách ra thì chạy nhanh (không lững thững đi xuyên qua rào, chuồng)
   if (reach && (D.cls !== 'assassin' || reach === t || h.nb > 0)) { h.mv = 0; h.face = 1; return; }
   if (t) {
     let gx = clamp(t.x - L.cw * (t.row === h.r ? 0.75 : 1.2), cx(0) - 10, xmax);
+    if (t.x < h.hx + L.cw * 0.4) { if (walkTo(h, gx, Math.max(D.spd * 1.5, 3.2), dt)) h.face = 1; return; } /* 03/12: quái đã lọt ra sau ô nhà (đang ăn vũ khí, sắp vào thành): CHẠY NHANH về phía thành, đứng chặn trước mặt nó mà đánh */
     gx = meleeStop(h, gx);
     if (walkTo(h, gx, D.spd, dt)) h.face = 1;
   } else if (walkTo(h, rearHold(h, h.hx, 1e9), D.spd * 0.8, dt)) h.face = 1;
@@ -4547,7 +4550,7 @@ function drawFusionPage(X, Y, PW, PH) { // GD VÒNG 8: SỔ TAY, trang FUSION: v
   txt('FUSION', rx, ry - 160, 38, '#ffe46a'); supRing(rx, ry - 10, 104, 30);
   txt('Tap FUSE when two', rx, ry + 148, 22, '#f0e8f8', 'center', 0); txt('3-star heroes can fuse', rx, ry + 176, 22, '#f0e8f8', 'center', 0); txt('Green link = can fuse', rx, ry + 208, 20, '#b6f7a8', 'center', 0);
   // 02/12: BÀY TOÀN BỘ DẠNG LAI: 5 cặp cùng hệ + 5 cặp hỗ trợ (tryFuse cho lai mọi cặp không khắc), đã mở (laiOk) = hình sáng, chưa mở = bóng mờ + Coming soon; 5 cặp khắc nhau: dấu X
-  const bx = X + 572, by = Y + 120, els = ['fire', 'nature', 'earth', 'ice', 'storm'], fm = [], cl = []; for (let i = 0; i < 5; i++) for (let j = i; j < 5; j++) { const a = els[i], b = els[j]; (EL[a].beats === b || EL[b].beats === a ? cl : fm).push([a, b]); }
+  const bx = X + 572, by = Y + 120, els = ['fire', 'nature', 'earth', 'ice', 'storm'], fm = [], cl = []; for (let i = 0; i < 5; i++) for (let j = i + 1 /* 03/12: bỏ cặp cùng hệ, chỉ bày 5 cặp hỗ trợ */; j < 5; j++) { const a = els[i], b = els[j]; (EL[a].beats === b || EL[b].beats === a ? cl : fm).push([a, b]); }
   fm.sort((p, q) => (laiOk(fuseKey(q[0], q[1])) ? 1 : 0) - (laiOk(fuseKey(p[0], p[1])) ? 1 : 0) || (p[0] === p[1]) - (q[0] === q[1]));
   const byEl = e => HIDS.filter(id => heroOn(id) && HERO[id].el === e), cw = 106, chh = 212;
   txt('FUSED FORMS', bx, by - 6, 26, '#ffe46a', 'left'); txt(fm.filter(p => laiOk(fuseKey(p[0], p[1]))).length + ' / ' + fm.length + ' open', bx + 560, by - 6, 20, '#d8c8e8', 'right', 0, 200);
@@ -4733,7 +4736,7 @@ function drawLoad() { // màn nạp: chờ đủ ảnh mới vào game
 function draw() {
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#120c1c'; ctx.fillRect(0, 0, cv.width, cv.height);
   if (portrait()) { drawRotate(); return; }
-  let sx = 0, sy = 0; if (shakeT > 0) { sx = (Math.random() - 0.5) * shakeA; sy = (Math.random() - 0.5) * shakeA; }
+  let sx = 0, sy = 0; if (shakeT > 0 && !(S && S.pause && scene === 'play')) { /* 03/12 (chủ dự án: bảng tạm dừng rung quá): đang tạm dừng thì không rung màn hình */ sx = (Math.random() - 0.5) * shakeA; sy = (Math.random() - 0.5) * shakeA; }
   ctx.setTransform(sc, 0, 0, sc, ox + sx * sc, oy + sy * sc);
   ctx.save(); ctx.beginPath(); ctx.rect(-EX - 1, 0, W + 2 * EX + 2, H); ctx.clip();
   if (scene === 'load') drawLoad(); else if (scene === 'menu') drawMenu(); else if (scene === 'team') drawTeam(); else if (scene === 'map') LV50.draw(); else { drawGame(); if (scene === 'end') drawEnd(); else if (S && S.rdy) { ctx.fillStyle = 'rgba(10,4,18,.55)'; ctx.fillRect(-EX, 0, W + 2 * EX, H); txt('Get ready...', W / 2, H / 2 - 20, 46, '#ffe46a', 'center', '#3a1a08'); } }
@@ -4749,8 +4752,8 @@ function cellAt(x, y) { const c = Math.floor((x - L.x0) / L.cw), r = Math.floor(
 function dropCell(cd, x, y) { // ô sẽ thả thẻ vào. Vũ khí 2x2: con trỏ là TÂM khối, sát mép thì tự dịch vào trong; trỏ lên vũ khí cùng loại thì trả về ô đó (nâng bậc)
   const c = cellAt(x, y); if (!c || cd.k !== 'tower') return c;
   const g = S.grid[c.r][c.c]; if (g && g.unit && g.k === 'tower' && g.id === cd.id) return c;
-  c.c = clamp(Math.floor((x - L.x0) / L.cw - 0.5), 0, L.cols - 2); c.r = clamp(Math.floor((y - L.y0) / L.ch - 0.5), 0, L.rows - 2);
-  if (!twFit(c.c, c.r) && twCount() < TW_MAX && twSame(cd.id) < TW_SAME) { let b = null, bd = 1e9; for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { const c2 = c.c + dc, r2 = c.r + dr; if (c2 < 0 || r2 < 0 || c2 > L.cols - 2 || r2 > L.rows - 2 || !twFit(c2, r2)) continue; const dd = Math.hypot(L.x0 + (c2 + 1) * L.cw - x, L.y0 + (r2 + 1) * L.ch - y); if (dd < bd) { bd = dd; b = { c: c2, r: r2 }; } } if (b && bd < 1.25 * L.cw) return b; } // khối 2x2 vướng một ô: tự dịch sang khối trống sát bên (trong 1 ô) thay vì báo không đặt được
+  c.c = clamp(Math.floor((x - L.x0) / L.cw - 0.5), 0, L.cols - 2); c.r = clamp(Math.floor((y - L.y0) / L.ch - 0.5), rowLo(), rowHi() - 1); /* 03/12: khối 2x2 nằm trọn trong dải hàng đang mở */
+  if (!twFit(c.c, c.r) && twCount() < TW_MAX && twSame(cd.id) < TW_SAME) { let b = null, bd = 1e9; for (let dr = -2; dr <= 2; dr++) for (let dc = -3; dc <= 3; dc++) { const c2 = c.c + dc, r2 = c.r + dr; if (c2 < 0 || r2 < rowLo() || c2 > L.cols - 2 || r2 > rowHi() - 1 || !twFit(c2, r2)) continue; const dd = Math.hypot(L.x0 + (c2 + 1) * L.cw - x, L.y0 + (r2 + 1) * L.ch - y); if (dd < bd) { bd = dd; b = { c: c2, r: r2 }; } } if (b && bd < 3.3 * L.cw) return b; } /* 03/12 (chủ dự án: sao không đặt được pháo): vướng tướng thì tự dịch sang khối trống GẦN NHẤT trong 3 ô, không báo Occupied */ // khối 2x2 vướng một ô: tự dịch sang khối trống sát bên (trong 1 ô) thay vì báo không đặt được
   return c;
 }
 function objAt(x, y) { // thứ đang nằm dưới ngón tay: ưu tiên thứ đứng trong Ô đang trỏ, rồi tới tướng / pet đang chạy ngang qua
@@ -4843,7 +4846,7 @@ function pointerEnd(ev, cancel) {
 // ================== LAI TẠO (VÒNG 8, chạy sau cờ ?lai tới khi chủ dự án duyệt hình) ==================
 // VÒNG 9: BỎ CỜ ?lai cho người chơi. Một cặp chỉ lai được khi (1) chủ dự án đã DUYỆT hình (khoá cặp nằm trong LAI_DUYET, ghi sau khi doi/0 có dòng duyệt) VÀ (2) tệp a/lai4_* đã nạp được. Cặp khác: "chưa duyệt".
 // ?lai giờ CHỈ là cờ KIỂM THỬ (chup.mjs, máy tự chơi): coi mọi cặp có trong FUSE là đã duyệt, chưa có tệp thì vẽ tạm MỘT hình 3 sao to trong quầng hai màu (không chồng hai hình). Người chơi không bao giờ thấy hình tạm.
-const LAI_DUYET = ['earth+fire', 'ice+nature', 'fire+storm', 'nature+storm', 'earth+ice', 'fire+fire', 'nature+nature', 'earth+earth', 'ice+ice', 'storm+storm'] /* 03/12: CHỦ DỰ ÁN DUYỆT CẢ 8 dạng lai đợt 2, 3 */ /* CHỦ DỰ ÁN DUYỆT 02/12: lai4_luadat, lai4_caynuoc */; // doi/0 dòng 84 (02/12): đã duyệt 2 cặp này; cặp khác thêm vào đây khi có dòng duyệt. ('earth+fire', 'ice+nature'
+const LAI_DUYET = ['earth+fire', 'ice+nature', 'fire+storm', 'nature+storm', 'earth+ice'] /* 03/12 tối (chủ dự án: "lai tạo nên cho 2 hệ HỖ TRỢ lai với nhau để tăng sức mạnh"): CHỈ 5 cặp hỗ trợ; bỏ lai cùng hệ (fire+fire, nature+nature, earth+earth, ice+ice, storm+storm) */ /* 03/12: CHỦ DỰ ÁN DUYỆT CẢ 8 dạng lai đợt 2, 3 */ /* CHỦ DỰ ÁN DUYỆT 02/12: lai4_luadat, lai4_caynuoc */; // doi/0 dòng 84 (02/12): đã duyệt 2 cặp này; cặp khác thêm vào đây khi có dòng duyệt. ('earth+fire', 'ice+nature'
 const laiOk = k => { if (LAI) { const [a, b] = k.split('+'); return !(EL[a].beats === b || EL[b].beats === a); } const F = FUSE[k]; if (!F) return false; if (LAI) return true; /* cờ kiểm thử: mọi cặp không khắc (kể cả cùng hệ) đều lai được, tên tạm */ if (!LAI_DUYET.includes(k)) return false; if (BOT_MODE) return true; /* VÒNG 10: máy tự chơi (?bot không nạp hình): cặp đã duyệt coi như có hình */ if (!IMG[F.img] && typeof lazy === 'function') { lazy(F.img); lazy(F.img + '_atk'); } return !!IMG[F.img]; }; // cặp đã duyệt: nạp ngầm hình ngay lần hỏi đầu (menu, Sổ tay, máy)
 const LAI = typeof location !== 'undefined' && /[?&]lai\b/.test(location.search), FUSE ={ 'earth+fire': { name: 'Magma Lord', img: 'lai4_luadat' }, 'ice+nature': { name: 'Mist Queen', img: 'lai4_caynuoc', fly: 1 }, 'fire+storm': { name: 'Storm Phoenix', img: 'lai4_setlua', fly: 1 }, 'nature+storm': { name: 'Thunder Doe', img: 'lai4_cayset' }, 'earth+ice': { name: 'Tidehorn', img: 'lai4_datnuoc' }, 'fire+fire': { name: 'Blaze Lion', img: 'lai4_luaLua' }, 'nature+nature': { name: 'Grove Huntress', img: 'lai4_cayCay' }, 'earth+earth': { name: 'Stone Colossus', img: 'lai4_datDat' }, 'ice+ice': { name: 'Frost Seraph', img: 'lai4_nuocNuoc', fly: 1 }, 'storm+storm': { name: 'Thunder King', img: 'lai4_setSet' } }; // cặp đã có MẪU hình (chờ duyệt); cặp khác: chưa duyệt
 const fuseKey = (a, b) => [a, b].sort().join('+');
@@ -4967,7 +4970,7 @@ const FUS_FL = 26; function drawFused(h, x, y) { // dạng lai: chiếm 2x2, r�
   const fzNb = S.sel !== h && S.heroes.some(o => o !== h && o.fused && o.r >= 0 && Math.abs(o.c - h.c) <= 2 && ((o.r > h.r && o.r - h.r <= 3) || (o.r === h.r && S.heroes.indexOf(o) < S.heroes.indexOf(h)))); /* VÒNG 14 (C2): hai dạng lai kề nhau: ẩn nhãn tên con TRÊN (đầu con dưới đè lên nhãn ở chân nó); cùng hàng thì ẩn con sau; chạm vào thì hiện */
   if (!fuseHide(h) && !fzNb) { ctx.font = font(18); const nw = ctx.measureText(F.name).width + 44; ctx.fillStyle = 'rgba(20,8,24,.82)'; rrp(ctx, bx - nw / 2, nyT - 13, nw, 26, 13); ctx.fill(); elIcon(c1, bx - nw / 2 + 12, nyT, 8); elIcon(c2, bx + nw / 2 - 12, nyT, 8); txt(F.name, bx, nyT + 1, 18, '#ffe9a0'); }
   if (!fuseHide(h)) { const ny = nyT; // 02/12 (chủ dự án chốt): DẠNG LAI LUÔN 3 SAO, không nâng thêm: vương miện vàng trên bảng tên (lai bậc cao) + 3 sao dưới chân như tướng 3 sao
-    crown(bx, Math.max(L.topH + 30, by - H - lift + 10) + Math.sin(vt * 3) * 2, 40, c1); } /* GD VÒNG 12 (C4): vương miện trên đỉnh đầu */ // 3 sao đã có ở thanh trạng thái của tướng
+    /* 03/12 (chủ dự án: icon trên đầu khá buồn cười): BỎ vương miện vẽ nổi trên đầu dạng lai; hình dạng lai đã tự có vương miện */ } /* GD VÒNG 12 (C4): vương miện trên đỉnh đầu */ // 3 sao đã có ở thanh trạng thái của tướng
   if (h.fShake > 0) h.fShake -= 1 / 60;
 }
 function drawFuseFx() { // cảnh LAI (chậm, cột sáng hai màu, tên dạng lai) và cảnh TỪ CHỐI (hai biểu tượng hệ đẩy nhau)
