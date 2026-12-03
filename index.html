@@ -1642,9 +1642,10 @@ function laneAI(h, dt) { // 03/12 TIẾP VIỆN: tướng giữ ô nhà; khi hà
     for (const e of S.enemies) if (ok(e) && e.row === h.hr && e.x < cx(L.cols >> 1)) { laneHome(h); return; } // hàng nhà có quái qua giữa sân: về giữ nhà ngay
     if (h.lc == null || !laneCellOk(h, h.lc, h.r)) { const c = laneCol(h, h.r); if (c < 0) { laneHome(h); return; } h.lc = c; h.hx = homeX(c, h.r); } // ô đứng tạm vừa bị xây lên: tìm ô khác hoặc về
   }
-  for (const e of S.enemies) if (ok(e) && rowIn(h, e.row)) return; // chỗ đang đứng còn việc
+  let ownX = 1e9; for (const e of S.enemies) if (ok(e) && rowIn(h, e.row) && e.x < ownX) ownX = e.x; // quái gần thành nhất trong các hàng mình đang giữ
   const cov = []; for (const o of S.heroes) if (o !== h && !(o.faint > 0)) for (let rr = 0; rr < L.rows; rr++) if (rowIn(o, rr)) cov[rr] = 1;
   const rows = []; for (const e of S.enemies) { if (!ok(e) || cov[e.row]) continue; const s = e.x + Math.abs(e.row - h.r) * L.cw * 0.9; rows.push([s, e.row]); } rows.sort((p, q) => p[0] - q[0]);
+  if (ownX < 1e9 && !(rows.length && rows[0][0] < ownX - L.cw * 2.5 && !(h.atkT >= 0))) return; /* 04/12 (chủ dự án: tướng thấy quái lên vẫn đứng im): hàng mình còn quái vẫn ĐI nếu một hàng KHÔNG AI GIỮ có quái đã lên sâu hơn hẳn (hơn 2,5 ô); trước đây cứ còn quái trong hàng mình là đứng yên */
   for (const [, row] of rows) { const tr = clamp(row, 0, L.rows - 1); if (tr === h.r) return; if (tr === h.hr) { laneHome(h); return; } const c = laneCol(h, tr); if (c < 0) continue; h.r = tr; h.lc = c; h.hx = homeX(c, tr); h.advX = 0; h.lnT = 0.6; S.stats.lane = (S.stats.lane || 0) + 1; return; }
   laneHome(h);
 }
@@ -1963,12 +1964,13 @@ function beep(f, d, delay, type, vol) { // (02/12) tiếng MỀM kiểu giả t�
 }
 function boom(d, vol, freq) {
   if (muted || NOFX || REH || !AC || sndN > 5) return; sndN++;
+  vol = Math.min(vol || 0.12, 0.085); /* 04/12 (chủ dự án: nhạc đang bình thường tự nhiên rầm một cái): tiếng nổ không to quá nền nhạc (nhạc 0,1); trước có tiếng tới 0,2 kèm tiếng thịch 0,28 */
   try {
     const s = AC.createBufferSource(), g = AC.createGain(), f = AC.createBiquadFilter(), t = AC.currentTime;
     s.buffer = noiseBuf; f.type = 'lowpass'; f.frequency.setValueAtTime(freq || 900, t); f.frequency.exponentialRampToValueAtTime(80, t + d);
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.12, t + 0.008); g.gain.exponentialRampToValueAtTime(0.001, t + d); // (02/12) vào êm 8 mili giây, nổ lớn có thêm tiếng thịch trầm
     s.connect(f); f.connect(g); g.connect(AC.destination); s.start(t); s.stop(t + d + 0.02);
-    if (d >= 0.3) { const o = AC.createOscillator(), h = AC.createGain(); o.frequency.setValueAtTime(95, t); o.frequency.exponentialRampToValueAtTime(38, t + 0.35); h.gain.setValueAtTime((vol || 0.12) * 1.4, t); h.gain.exponentialRampToValueAtTime(0.001, t + 0.5); o.connect(h); h.connect(AC.destination); o.start(t); o.stop(t + 0.52); }
+    if (d >= 0.3) { const o = AC.createOscillator(), h = AC.createGain(); o.frequency.setValueAtTime(95, t); o.frequency.exponentialRampToValueAtTime(38, t + 0.35); h.gain.setValueAtTime((vol || 0.12) * 0.9, t); h.gain.exponentialRampToValueAtTime(0.001, t + 0.5); o.connect(h); h.connect(AC.destination); o.start(t); o.stop(t + 0.52); }
   } catch (e) { }
 }
 
