@@ -1520,7 +1520,7 @@ function shoot(x, y, row, dmg, el, pierce, fast, cc, sz) {
   s.chill = null; s.frz = 0; s.ign = 0; s.rt = 0; s.qk = 0; S.shots.push(s); return s;
 }
 // TẦM ĐÁNH CẬN CHIẾN: 6 Ô PHÍA TRƯỚC = 2 cột ngay trước mặt x 3 hàng (hàng trên, hàng mình, hàng dưới). Mỗi nhát trúng MỌI quái trong vùng đó; vùng đi theo tướng.
-const rowIn = (h, row) => h.fused ? row >= h.r - 1 && row <= h.r + 2 : row >= h.r - 1 - (h.star >= 3 ? 1 : 0) && row <= h.r + (h.star >= 2 ? 1 : 0); /* 03/12 đêm (chủ dự án: phạm vi sát thương theo 2 hàng tướng chiếm, nâng cấp thì lan sang ô bên cạnh): 1 sao = hàng chân + hàng trên; 2 sao thêm hàng dưới; 3 sao thêm một hàng trên nữa */ // VÒNG 10 (A3): dạng lai đánh trên cả 2 hàng nó chiếm (và hàng kề hai bên)
+const rowIn = (h, row) => h.fused ? row >= h.r - 1 && row <= h.r + 2 : row >= h.r - 1 - (h.star >= 3 ? 1 : 0) && row <= h.r + (h.star >= 3 ? 1 : 0); /* 03/12 đêm (chủ dự án CHỐT): 1 sao và 2 sao đánh ĐÚNG 2 hàng tướng đang chiếm (hàng chân + hàng trên; 2 sao chỉ tăng sức mạnh); 3 sao lan sang 2 hàng kề hai bên (4 hàng) */ // VÒNG 10 (A3): dạng lai đánh trên cả 2 hàng nó chiếm (và hàng kề hai bên)
 function inCross(h, e) { const dx = e.x - h.x; return rowIn(h, e.row) && dx >= -L.cw * 0.36 && dx <= L.cw * (h.fused ? 2.65 : 2.15); }
 function findTarget(h) {
   let best = null, bx = 1e9;
