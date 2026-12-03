@@ -294,5 +294,5 @@
   window.addEventListener('pointerdown', ev => { if (ev.target === cv) tap(ev); }, true);
   window.addEventListener('pointerup', ev => { if (ev.target === cv && (G.ate || G.adOn)) { G.ate = false; ev.stopImmediatePropagation(); } }, true);
   window.addEventListener('keydown', ev => { if (G.adOn) { ev.stopImmediatePropagation(); ev.preventDefault(); } else if (G.open && ev.key === 'Escape') { G.open = null; ev.stopImmediatePropagation(); } }, true);
-  G.share = share; G.revive = revive; G.claimGift = claimGift; G.today = today; G.mAdd = mAdd; G.nearGoals = nearGoals; G.adsOk = adsOk;
+  G.ad = ad; G.adTag = adTag; /* VÒNG 17: vo-tan.js (Endless) dùng chung quảng cáo thưởng */ G.share = share; G.revive = revive; G.claimGift = claimGift; G.today = today; G.mAdd = mAdd; G.nearGoals = nearGoals; G.adsOk = adsOk;
 })();
