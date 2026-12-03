@@ -324,7 +324,7 @@ function questSet(k) { if (BOT_MODE) return; const q = load('q', {}); if (!q[k])
 const questN = () => { const q = load('q', {}); let n = 0; for (const a of QUESTS) if (questOk(q, a[0])) n++; return n; };
 let QN = BOT_MODE ? 0 : questN(); // số nhiệm vụ đã xong: mở viền thẻ đẹp dần
 const CFG = { // con số cân bằng, chỉnh bằng máy tự chơi
-  gold0: 40, hearts: 10, discard: 5, buy0: 30, buyStep: 10, buyGold: 150, lastGold: 0.85, lateGold: 0.7, goldP: 0.08, newP: 0.6,
+  gold0: 60 /* 04/12: vàng đầu trận 40 -> 60 */, hearts: 10, discard: 5, buy0: 30, buyStep: 10, buyGold: 150, lastGold: 0.85, lateGold: 0.7, goldP: 0.08, newP: 0.6,
   cw: { hero: 28, tower: 16, mortar: 6, fence: 16, trap: 10, pet: 12, spirit: 7, bait: 8 }, // tỉ lệ loại thẻ
   fenceHp: 420, twHp: 450, trapUses: [10, 20], trapDmg: 26, trapUp: 30, baitLife: 6, baitMax: 2, eat: 3, coinP: 0.35, digT: 45,
   overT: 15, biters: 3, rageHit: 14, rageHurt: 6, bossPw: 1.3, bossMax: [2.6, 2.2, 1.5], range: 4.0, sep: 72, rushX: 760, rush: 2.6, waveHp: 0.12, waveBite: 0.04, faint: 12, zMax: 90, gap: 5, wallT: 8, wallHp: 260, stormN: 3, stormK: 0.7, gateCd: 1.6, raidWarn: 7, raidSpd: 3, raidJump: 1, leash: 1.5, ultX: 6,
@@ -568,7 +568,7 @@ function startLevel(li, opt) { if (!BOT_MODE) for (const n of ['the_thuong_k0', 
   S = {
     li, LV, tut: tut ? 1 : 0, grid: [], high: [], heroes: [], enemies: [], shots: [], fwaves: [], zones: [], timers: [], baits: [],
     units: [], pets: [], walls: [], puds: [], lobs: [], bolts: [], burns: [], blz: [], coins: [], arcs: [], lastBait: 0, firstT: 0, firstNag: 8, peekA: 0, peekRoar: 0, nmShown: -1, noWait: !BOT_MODE && !tut && (prog[2] || (window.LV50 && LV50.frontier() >= 3)) ? 1 : 0 /* VÒNG 19 (A5): đã qua màn 3: đợt 1 tự chạy sau 5 giây, không bắt kéo thẻ */, nagUp: null, deckOutT: -1, lastWaveT: -1, team: null, ovT: 0, ovMax: 0, tray: Array(L.trayN).fill(null), pend: [], force: [], deck: LV.deck, cardT: 0, cid: 0, bought: 0, selCard: -1, bug: 0,
-    gold: CFG.gold0, hearts: CFG.hearts, baitId: 0, day, goldMul: day && day.gold || 1, spdMul: day && day.spd || 1, gateT: Array(L.rows).fill(0), flankZ: {}, flankSay: -1, goldF: 0, slowT: 0, evo: null, rescue: null, rescT: 0, rescLast: -99, cardN: 0, ultDim: 0,
+    gold: CFG.gold0, hearts: CFG.hearts, baitId: 0, day, goldMul: (day && day.gold || 1) * 1.35 /* 04/12 (chủ dự án: tiền có vẻ hơi ít): vàng giết quái x1,35 */, spdMul: day && day.spd || 1, gateT: Array(L.rows).fill(0), flankZ: {}, flankSay: -1, goldF: 0, slowT: 0, evo: null, rescue: null, rescT: 0, rescLast: -99, cardN: 0, ultDim: 0,
     wave: 0, waveOn: false, wt: 0, sp: 0, over: 0, gap: tut ? 8 : 5, waves: makeWaves(li, tut, LV), time: 0, wards: Array(L.rows).fill(true), wardsLost: 0,
     mode: null, sel: null, drag: null, kills: 0, breach: Array(L.rows).fill(0), breachEl: {}, idle: 0, hover: null,
     stats: { bt: {}, used: 0, disc: 0, lost: 0, bought: 0, merges: 0, baits: 0, ults: 0, crits: 0, lucky: 0, chests: 0, cards: 0, kx: 0, ups: 0, near: 0, fence: 0, tower: 0, trap: 0, pet: 0, faints: 0, twKills: 0, twDup: 0, twLost: 0, twShots: 0, evo: 0, gate: 0, mortar: 0, petUp: 0, petDead: 0, kenLost: 0, jumps: 0, blocks: 0, dead: 0, chains: 0, chainMax: 0, numbs: 0, pushes: 0, scorch: 0, heals: 0, healHp: 0, chills: 0, evoW: -1, nags: 0, nagUps: 0 }, dmgMul: 1, tstep: 0, cards: null, lucky: null, freezeAt: 0, freezeNext: 0, win: false, starsWon: 0, wid: 0, dark: 0, endT: 0, pause: 0, rerolls: 0, synTip: 0,
@@ -1780,7 +1780,7 @@ function step(dt) { fzMark(); hMark(); if (S && scene === 'play' && !S.pause && 
     if (S.sp >= WV.sp.length) S.over += dt;
     // hết đợt khi sạch quái, hoặc quá giờ thì đợt sau tràn vào luôn (bầy dồn lại ngày càng đông); đợt cuối phải diệt sạch
     if (S.sp >= WV.sp.length && (!S.enemies.length || (S.over >= CFG.overT && S.wave < S.waves.length))) {
-      S.waveOn = false; S.gap = CFG.gap + (S.LV.bossRest && S.wave === S.waves.length - 1 ? S.LV.bossRest : 0); /* VÒNG 8: trước đợt trùm màn 2 nghỉ thêm 6 giây */ if (S.wave >= S.waves.length) S.goldPre = S.gold - (S.LV.boss ? Math.floor(EN[S.LV.boss].gold * S.goldMul * CFG.lateGold) : 0); S.gold += 20 + 5 * S.wave; // goldPre: vàng còn dư trước phần thưởng cuối màn (vàng diệt trùm + thưởng qua đợt không còn chỗ tiêu) S.lucky = null; fxWaveClear();
+      S.waveOn = false; S.gap = CFG.gap + (S.LV.bossRest && S.wave === S.waves.length - 1 ? S.LV.bossRest : 0); /* VÒNG 8: trước đợt trùm màn 2 nghỉ thêm 6 giây */ if (S.wave >= S.waves.length) S.goldPre = S.gold - (S.LV.boss ? Math.floor(EN[S.LV.boss].gold * S.goldMul * CFG.lateGold) : 0); S.gold += 30 + 8 * S.wave /* 04/12: thưởng hết đợt 20+5n -> 30+8n */; // goldPre: vàng còn dư trước phần thưởng cuối màn (vàng diệt trùm + thưởng qua đợt không còn chỗ tiêu) S.lucky = null; fxWaveClear();
       if (S.wave >= S.waves.length) { endLevel(true); return; }
       if (S.wave % 2 === 0) S.rewQ = (S.rewQ || 0) + 1; /* VÒNG 10 (A5): bảng PICK A REWARD sau mỗi 2 đợt */ if (S.rewQ > 0 && !(S.drag || S.evo || S.fuseCut || !fieldClear() || S.cards || rewHold())) openRewards(); // đang kéo thẻ / kéo tướng: hoãn bảng thưởng tới khi thả tay (không huỷ thẻ đang kéo)
     }
@@ -4799,7 +4799,7 @@ function draw() {
   let sx = 0, sy = 0; if (shakeT > 0 && !(S && S.pause && scene === 'play')) { /* 03/12 (chủ dự án: bảng tạm dừng rung quá): đang tạm dừng thì không rung màn hình */ sx = (Math.random() - 0.5) * shakeA; sy = (Math.random() - 0.5) * shakeA; }
   ctx.setTransform(sc, 0, 0, sc, ox + sx * sc, oy + sy * sc);
   ctx.save(); ctx.beginPath(); ctx.rect(-EX - 1, 0, W + 2 * EX + 2, H); ctx.clip();
-  if (scene === 'load') drawLoad(); else if (scene === 'menu') { drawMenu(); ctx.globalAlpha = 0.55; txt('build 04/12 02:39', W - 8, H - 9, 13, '#d8ccec', 'right', 0); ctx.globalAlpha = 1; /* DẤU BẢN: đổi mỗi lần đẩy lên web (để chủ dự án biết đang chơi bản nào) */ } else if (scene === 'team') drawTeam(); else if (scene === 'map') LV50.draw(); else { drawGame(); if (scene === 'end') drawEnd(); else if (S && S.rdy) { ctx.fillStyle = 'rgba(10,4,18,.55)'; ctx.fillRect(-EX, 0, W + 2 * EX, H); txt('Get ready...', W / 2, H / 2 - 20, 46, '#ffe46a', 'center', '#3a1a08'); } }
+  if (scene === 'load') drawLoad(); else if (scene === 'menu') { drawMenu(); ctx.globalAlpha = 0.55; txt('build 04/12 02:41', W - 8, H - 9, 13, '#d8ccec', 'right', 0); ctx.globalAlpha = 1; /* DẤU BẢN: đổi mỗi lần đẩy lên web (để chủ dự án biết đang chơi bản nào) */ } else if (scene === 'team') drawTeam(); else if (scene === 'map') LV50.draw(); else { drawGame(); if (scene === 'end') drawEnd(); else if (S && S.rdy) { ctx.fillStyle = 'rgba(10,4,18,.55)'; ctx.fillRect(-EX, 0, W + 2 * EX, H); txt('Get ready...', W / 2, H / 2 - 20, 46, '#ffe46a', 'center', '#3a1a08'); } }
   if (codex) drawCodex();
   if (HEROV) drawHeroes(); if (SHOPV) drawShop(); if (UNLV) drawUnlock(); // KIM CƯƠNG: kho tướng, cửa hàng, hoạt cảnh mở khoá nằm trên cùng
   ctx.restore();
