@@ -1177,11 +1177,11 @@ function petStep(p, dt) {
   }
   // sói lửa (lao cắn quái yếu máu nhất phía trước trong hàng) và gấu rêu (tiến tới quái gần nhất phía trước)
   let t = null, bs = 1e9; const wolf = p.id === 'soi';
-  for (const e of en) if (!e.dead && !e.d.fly && e.row === p.row && e.x > p.x - 40 && e.x <= Math.max(lim, p.x) + (wolf ? 3 : 1.5) * L.cw) { const s = wolf ? e.hp + Math.abs(e.x - p.x) * 0.15 : Math.abs(e.x - p.x); if (s < bs) { bs = s; t = e; } }
+  for (const e of en) if (!e.dead && !e.d.fly && !e.d.chest && e.x < L.x1 + 10 && e.x < bs) { bs = e.x; t = e; } // 04/12 (chủ dự án: pet có thể chạy khắp bản đồ tìm quái chạy lên cao nhất để đánh): sói, gấu săn con quái đi bộ GẦN THÀNH NHẤT ở bất kỳ hàng nào, đổi hàng và chạy lùi được (thay luật 'pet chỉ tiến' 02/12)
   if (t) {
-    const dx = t.x - p.x; let gx = Math.min(t.x - 44, lim);
+    if (t.row !== p.row) { p.row = t.row; p.r = t.row; } const dx = t.x - p.x; let gx = Math.max(L.x0 + 16, t.x - 44);
     let sh = false; for (const h of S.heroes) if (h.r === p.row && Math.abs(gx - h.x) < L.cw * 0.5) { gx = h.x + L.cw * 0.52; sh = true; break; } // không đứng trùng chỗ tướng cùng hàng: đứng trước tướng nửa ô
-    if ((dx > 62 || sh) && gx > p.x + 2.5) walkTo(p, gx, P.spd, dt); else { p.mv = 0; p.face = dx >= -6 ? 1 : -1; if (p.cd <= 0 && dx <= 70) { p.cd = P.rate; p.atkT = 0.25; CC = 0.05; applyHit(t, P.dmg * p.m, P.el); fxPetBite(p, t); } }
+    if ((dx > 62 || dx < 12 || sh || p.y !== footY(p.r)) && Math.abs(gx - p.x) > 2.5) walkTo(p, gx, Math.abs(gx - p.x) > L.cw * 1.5 ? Math.max(P.spd * 1.8, 3.2) : P.spd, dt); else { p.mv = 0; p.face = dx >= -6 ? 1 : -1; if (p.cd <= 0 && dx <= 70 && dx >= -30 && Math.abs(p.y - footY(p.r)) < 8) { p.cd = P.rate; p.atkT = 0.25; CC = 0.05; applyHit(t, P.dmg * p.m, P.el); fxPetBite(p, t); } }
   } else { p.mv = 0; p.face = 1; }
   petNudge(p, dt);
   p.vx = p.x - x0;
