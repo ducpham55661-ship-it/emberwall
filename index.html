@@ -4779,7 +4779,7 @@ function draw() {
   let sx = 0, sy = 0; if (shakeT > 0 && !(S && S.pause && scene === 'play')) { /* 03/12 (chủ dự án: bảng tạm dừng rung quá): đang tạm dừng thì không rung màn hình */ sx = (Math.random() - 0.5) * shakeA; sy = (Math.random() - 0.5) * shakeA; }
   ctx.setTransform(sc, 0, 0, sc, ox + sx * sc, oy + sy * sc);
   ctx.save(); ctx.beginPath(); ctx.rect(-EX - 1, 0, W + 2 * EX + 2, H); ctx.clip();
-  if (scene === 'load') drawLoad(); else if (scene === 'menu') drawMenu(); else if (scene === 'team') drawTeam(); else if (scene === 'map') LV50.draw(); else { drawGame(); if (scene === 'end') drawEnd(); else if (S && S.rdy) { ctx.fillStyle = 'rgba(10,4,18,.55)'; ctx.fillRect(-EX, 0, W + 2 * EX, H); txt('Get ready...', W / 2, H / 2 - 20, 46, '#ffe46a', 'center', '#3a1a08'); } }
+  if (scene === 'load') drawLoad(); else if (scene === 'menu') { drawMenu(); ctx.globalAlpha = 0.55; txt('build 04/12 00:58', W - 8, H - 9, 13, '#d8ccec', 'right', 0); ctx.globalAlpha = 1; /* DẤU BẢN: đổi mỗi lần đẩy lên web (để chủ dự án biết đang chơi bản nào) */ } else if (scene === 'team') drawTeam(); else if (scene === 'map') LV50.draw(); else { drawGame(); if (scene === 'end') drawEnd(); else if (S && S.rdy) { ctx.fillStyle = 'rgba(10,4,18,.55)'; ctx.fillRect(-EX, 0, W + 2 * EX, H); txt('Get ready...', W / 2, H / 2 - 20, 46, '#ffe46a', 'center', '#3a1a08'); } }
   if (codex) drawCodex();
   if (HEROV) drawHeroes(); if (SHOPV) drawShop(); if (UNLV) drawUnlock(); // KIM CƯƠNG: kho tướng, cửa hàng, hoạt cảnh mở khoá nằm trên cùng
   ctx.restore();
