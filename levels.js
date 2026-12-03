@@ -316,11 +316,11 @@ window.LV50 = (function () {
   // ======== 5 THẺ VÙNG Ở MENU (thay 5 thẻ màn cũ, cùng chỗ, cùng cỡ) ========
   function menuCards() {
     init(); if (scene === 'menu') restore(); UI.lv = [];
-    for (let i = 0; i < 5; i++) { const open1 = zoneOpen(i) || (typeof DEV !== 'undefined' && DEV && QS.has('all')), w = 184, x = 44 + i * 192, y = 468, h = 122, bg = IMG['bg' + (i + 1)], mon = ZONES[i].mon, mi = IMG[(EN[mon] && EN[mon].img) || mon] || IMG.goblin;
+    for (let i = 0; i < 5; i++) { const open1 = zoneOpen(i) || (typeof DEV !== 'undefined' && DEV && QS.has('all')), w = 184, x = 44 + i * 192, y = 468, h = 122, bg = IMG['bg' + (i + 1)] || (typeof lazy === 'function' && lazy('bg' + (i + 1))) || IMG['bg' + (i + 1) + '_toi'] || null, mon = ZONES[i].mon, mi = IMG[(EN[mon] && EN[mon].img) || mon] || IMG.goblin;
       btn(x, y, w, h, open1 ? ['#e8924a', '#4aa86a', '#5a9ae8', '#e8603a', '#9a72e8'][i] : '#6a6470', open1 ? ['#8a3a1a', '#1a5a34', '#243a8a', '#7a1e10', '#3a2470'][i] : '#3a343e');
       ctx.save(); rrp(ctx, x + 5, y + 5, w - 10, h - 10, 12); ctx.clip();
-      if (bg) { const kx = bg.width / W, ky = bg.height / H; ctx.globalAlpha = open1 ? 1 : 0.45; ctx.drawImage(bg, 130 * kx, 0, 690 * kx, 368 * ky, x + 5, y + 5, w - 10, h - 10); ctx.globalAlpha = 1; }
-      { const g = ctx.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, 'rgba(14,6,20,.84)'); g.addColorStop(0.55, 'rgba(14,6,20,' + (open1 ? 0.22 : 0.62) + ')'); g.addColorStop(1, 'rgba(14,6,20,.86)'); ctx.fillStyle = g; ctx.fillRect(x, y, w, h); }
+      if (bg) { const kx = bg.width / W, ky = bg.height / H; ctx.globalAlpha = 1; if ('filter' in ctx) ctx.filter = 'brightness(1.5) saturate(1.45) contrast(1.08)'; ctx.drawImage(bg, 250 * kx, 110 * ky, 560 * kx, 360 * ky, x + 5, y + 5, w - 10, h - 10); if ('filter' in ctx) ctx.filter = 'none'; ctx.globalAlpha = 1; } /* 03/12: HIỆN RÕ ẢNH VÙNG (cả vùng khoá) */
+      { const g = ctx.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, 'rgba(14,6,20,.6)'); g.addColorStop(0.42, 'rgba(14,6,20,' + (open1 ? 0 : 0.12) + ')'); g.addColorStop(0.66, 'rgba(14,6,20,' + (open1 ? 0 : 0.12) + ')'); g.addColorStop(1, 'rgba(14,6,20,.7)'); ctx.fillStyle = g; ctx.fillRect(x, y, w, h); }
       if (mi) { const hh = 76, ww = hh * mi.width / mi.height, src = open1 ? mi : tinted((EN[mon] && EN[mon].img) || mon, '_blk', '#0c0614', 1) || mi; ctx.globalAlpha = open1 ? 1 : 0.75; ctx.drawImage(src, x + w - ww - 6, y + h - hh - 5 + (open1 ? Math.sin(vt * 3 + i) * 2 : 0), ww, hh); ctx.globalAlpha = 1; }
       ctx.restore();
       txt('ZONE ' + (i + 1), x + 14, y + 23, 20, open1 ? '#ffe46a' : '#c8c0d0', 'left'); txt(ZONES[i].name, x + 14, y + 51, 19, open1 ? '#fff' : '#c8c0d0', 'left', undefined, w - 26);
