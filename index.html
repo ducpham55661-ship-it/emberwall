@@ -871,7 +871,7 @@ function cardOk0(cd, c, r) { // thẻ này thả được vào ô (c, r) không:
   if (cd.k === 'hero') { const h = heroOf(cd.id); if (h) return h.star < 3 ? 2 : 0; return S.grid[r][c] || heroCellBad(c, r) ? 0 : 1; } /* VÒNG 15 (A1): ô ngay dưới khối lớn tô đỏ */
   if (cd.k === 'bait') return S.baits.length < CFG.baitMax ? 1 : 0;
   if (cd.k === 'spirit') { const hs = spHouse(); if (hs) return hs.lv < 3 ? 4 : 0; return S.grid[r][c] || stuckAt(c, r) || heroOnCell(c, r) || smCellBad(c, r) ? 0 : 1; } // VÒNG 8: thẻ tinh linh: đặt NHÀ 1 ô; đã có nhà thì thả đâu cũng thêm một tinh linh (hệ của thẻ)
-  if (cd.k === 'pet') { const kn = kennelOf(cd.id); if (kn) return kn.lv < 3 ? 4 : 0; return S.grid[r][c] || heroOnCell(c, r) || smCellBad(c, r) ? 0 : 1; } // thẻ pet: đặt CHUỒNG 1 ô; đã có chuồng loại đó thì thả đâu cũng nâng chuồng một bậc (4)
+  if (cd.k === 'pet') { const kn = kennelOf(cd.id); if (kn) return kn.lv < 3 ? 4 : 0; return S.grid[r][c] || heroOnCell(c, r) ? 0 : 1; /* 04/12 (chủ dự án: sao tổ chim không đặt vào được mấy ô kia): bỏ luật cấm ô sát tướng (smCellBad); chuồng pet đặt được vào mọi ô trống */ } // thẻ pet: đặt CHUỒNG 1 ô; đã có chuồng loại đó thì thả đâu cũng nâng chuồng một bậc (4)
   if (cd.k === 'mortar') { const g = S.grid[r][c]; if (g && g.unit && g.k === 'mortar' && !g.dead) return g.lv < 3 ? 3 : 0; const t = fenceTop(r); return mtCount() < MT.max && !S.grid[t][c] && !S.grid[t + 1][c] && !heroOnCell(c, t) && !heroOnCell(c, t + 1) ? 1 : 0; } // lính cối: 2 ô dọc; thả lên tổ cối đang có = nâng một bậc
   if (cd.k === 'fence') return canPlaceFence(c, r) ? 1 : 0; // VÒNG 12 (A4)
   if (cd.k === 'tower') { // vũ khí: thả lên vũ khí cùng loại = nâng một bậc miễn phí (3); còn lại cần đủ 4 ô trống của khối 2x2 (sát mép tự dịch vào trong), tối đa 5 vũ khí
@@ -3984,12 +3984,13 @@ function pill(r, icon, val, c) {
   glass3(r[0], r[1], r[2], r[3], r[3] / 2); // GIAO DIỆN HƯỚNG 3: viên kính tối
   icon(r[0] + 24, r[1] + r[3] / 2); txt3(val, r[0] + 50, r[1] + r[3] / 2 + 1, 25, c || '#fff', 'left');
 }
-function iconBait(x, y, s) { // mồi nhử vẽ bằng mã: viên pha lê cam phát sáng trên đế gỗ (không phải đồ ăn)
-  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineJoin = 'round'; ctx.strokeStyle = '#2a120a'; ctx.lineWidth = 2.5;
-  ctx.fillStyle = '#8a6238'; rrp(ctx, -10, 8, 20, 6, 2); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#ff8a3a'; ctx.beginPath(); ctx.moveTo(0, -16); ctx.lineTo(11, -4); ctx.lineTo(6, 9); ctx.lineTo(-6, 9); ctx.lineTo(-11, -4); ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#ffe2a0'; ctx.beginPath(); ctx.moveTo(0, -12); ctx.lineTo(5, -4); ctx.lineTo(0, 4); ctx.lineTo(-5, -4); ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = '#ffd86a'; ctx.lineWidth = 2.2; ctx.lineCap = 'round'; for (const a of [-2.5, -1.5708, -0.64]) { ctx.beginPath(); ctx.moveTo(Math.cos(a) * 17, Math.sin(a) * 17 - 4); ctx.lineTo(Math.cos(a) * 22, Math.sin(a) * 22 - 4); ctx.stroke(); } ctx.lineCap = 'butt';
+function iconBait(x, y, s) { // 04/12 (chủ dự án: mồi nhử nên làm icon dễ hiểu hơn): ĐÙI THỊT NƯỚNG có xương + 3 làn khói thơm (thay viên pha lê cam khó hiểu)
+  ctx.save(); ctx.translate(x, y + 2); ctx.scale(s, s); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  ctx.save(); ctx.rotate(-0.6); ctx.strokeStyle = '#2a120a'; ctx.lineWidth = 2.5;
+  ctx.fillStyle = '#f4ead6'; rrp(ctx, 4, -3.5, 15, 7, 3); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(20, -4, 4.2, 0, 7); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(20, 4, 4.2, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillRect(15, -2.4, 5, 4.8); // xương
+  ctx.fillStyle = '#b8521e'; ctx.beginPath(); ctx.ellipse(-4, 0, 13, 10.5, 0, 0, 7); ctx.fill(); ctx.stroke(); // thịt
+  ctx.fillStyle = '#e8853a'; ctx.beginPath(); ctx.ellipse(-6, -3, 7.5, 4.5, -0.3, 0, 7); ctx.fill(); ctx.fillStyle = '#ffd9a0'; ctx.beginPath(); ctx.ellipse(-9, -5, 3, 1.6, -0.4, 0, 7); ctx.fill(); ctx.restore();
+  ctx.strokeStyle = '#ffe9b0'; ctx.lineWidth = 2; for (const dx of [-9, -1, 7]) { ctx.beginPath(); ctx.moveTo(dx, -13); ctx.quadraticCurveTo(dx + 4, -16, dx, -19); ctx.quadraticCurveTo(dx - 4, -22, dx, -25); ctx.stroke(); } ctx.lineCap = 'butt'; // khói thơm
   ctx.restore();
 }
 function iconGold(x, y, s) { if (!drawImgH(ctx, 'coin', x, y + 15 * s, 30 * s)) { ctx.fillStyle = '#ffd84a'; ctx.beginPath(); ctx.arc(x, y, 12 * s, 0, 7); ctx.fill(); ctx.strokeStyle = '#a86a10'; ctx.lineWidth = 2; ctx.stroke(); } }
