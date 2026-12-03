@@ -1644,8 +1644,9 @@ function laneAI(h, dt) { // 03/12 TIẾP VIỆN: tướng giữ ô nhà; khi hà
   }
   let ownX = 1e9; for (const e of S.enemies) if (ok(e) && rowIn(h, e.row) && e.x < ownX) ownX = e.x; // quái gần thành nhất trong các hàng mình đang giữ
   const cov = []; for (const o of S.heroes) if (o !== h && !(o.faint > 0)) for (let rr = 0; rr < L.rows; rr++) if (rowIn(o, rr)) cov[rr] = 1;
-  const rows = []; for (const e of S.enemies) { if (!ok(e) || cov[e.row]) continue; const s = e.x + Math.abs(e.row - h.r) * L.cw * 0.9; rows.push([s, e.row]); } rows.sort((p, q) => p[0] - q[0]);
-  if (ownX < 1e9 && !(rows.length && rows[0][0] < ownX - L.cw * 2.5 && !(h.atkT >= 0))) return; /* 04/12 (chủ dự án: tướng thấy quái lên vẫn đứng im): hàng mình còn quái vẫn ĐI nếu một hàng KHÔNG AI GIỮ có quái đã lên sâu hơn hẳn (hơn 2,5 ô); trước đây cứ còn quái trong hàng mình là đứng yên */
+  // 04/12 (chủ dự án: xong ô của mình thì tướng CẬN CHIẾN ưu tiên quái GẦN HÀNG MÌNH nhất, tướng ĐÁNH XA ưu tiên quái GẦN THÀNH nhất): hàng mình hết quái thì đi giúp BẤT KỲ hàng nào còn quái (kể cả hàng đã có tướng khác giữ); hàng mình còn quái thì chỉ đi khi một hàng KHÔNG AI GIỮ có quái lên sâu hơn 2,5 ô
+  const mel = isMelee(h), rows = []; let unX = 1e9; for (const e of S.enemies) { if (!ok(e) || rowIn(h, e.row)) continue; if (!cov[e.row] && e.x < unX) unX = e.x; if (ownX < 1e9 && cov[e.row]) continue; rows.push([mel ? Math.abs(e.row - h.r) * 1e5 + e.x : e.x, e.row]); } rows.sort((p, q) => p[0] - q[0]);
+  if (ownX < 1e9 && !(unX < ownX - L.cw * 2.5 && !(h.atkT >= 0))) return;
   for (const [, row] of rows) { const tr = clamp(row, 0, L.rows - 1); if (tr === h.r) return; if (tr === h.hr) { laneHome(h); return; } const c = laneCol(h, tr); if (c < 0) continue; h.r = tr; h.lc = c; h.hx = homeX(c, tr); h.advX = 0; h.lnT = 0.6; S.stats.lane = (S.stats.lane || 0) + 1; return; }
   laneHome(h);
 }
