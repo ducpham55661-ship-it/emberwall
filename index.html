@@ -1526,6 +1526,7 @@ function findTarget(h) {
   let best = null, bx = 1e9;
   if (isMelee(h)) { for (const e of S.enemies) if (!e.dead && !e.d.fly && inCross(h, e)) { const s = Math.abs(e.x - h.x) + (e.row === h.r ? 0 : 60); if (s < bx) { bx = s; best = e; } } }
   else { const x1 = Math.min(L.x1 + 16, h.x + rangeOf(h)); for (const e of S.enemies) if (!e.dead && rowIn(h, e.row) && e.x >= h.x - 24 && e.x <= x1) { const s = e.x + (e.row === h.r || (h.fused && e.row === h.r + 1) ? 0 : 70); if (s < bx) { bx = s; best = e; } }
+    if (!best) for (const e of S.enemies) if (!e.dead && !e.d.chest && e.blocker && rowIn(h, e.row) && e.x > x1 && e.x <= L.x1 + 16 && e.x < bx) { bx = e.x; best = e; } /* 03/12 khuya (chủ dự án: tướng sang hàng nhưng đứng im không đánh): quái ngoài tầm đang ĐỨNG ĐÁNH rào / vũ khí / tướng thì vẫn bắn tới (không đứng nhìn) */
     if (!best) for (const e of S.enemies) if (!e.dead && !e.d.chest && rowIn(h, e.row) && e.x < h.x - 24 && e.x > L.x0 - 50 && e.x < bx) { bx = e.x; best = e; } } // tướng bắn xa: hàng mình trước, rồi hai hàng kề. 03/12 (chủ dự án: quái vượt qua, tướng không đánh): trước mặt không còn ai thì QUAY LẠI đánh quái đã lọt ra sau lưng (con gần thành nhất)
   return best;
 }
