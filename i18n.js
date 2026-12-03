@@ -231,6 +231,7 @@
 // Tên trong danh sách này thành @ khi dò khuôn câu ("Drop it on Fire Wolf" -> "Drop it on @"), rồi tự dịch nếu bảng có dòng riêng. Tên tướng giữ nguyên.
 window.I18N_NAMES = ['Goblin', 'Shroom', 'Elder Shroom', 'Elder Moss', 'Rock Golem', 'Golem', 'Fire Imp', 'Imp', 'Yeti', 'Shield Knight', 'Knight', 'Ogre Boss', 'Ogre Chief', 'Thorn Ogre', 'Frost Ogre', 'Storm Ogre', 'Ogre', 'Magma Golem', 'Thunder Bat', 'Bat', 'Gold Runner', 'Spark Brute', 'Brute', 'Tunnel Mole', 'Mole', 'Rock Lobber', 'Lobber', 'Swamp Shaman', 'Shaman', 'Bull Wrecker', 'Wrecker',
     'Boar Warlord', 'Thorn Treant', 'Yeti King', 'Horde King', 'Lava Blob', 'Blobling', 'Storm Beetle', // VÒNG 16: trùm vùng 1-3, quái mới
+    'Sand Scorpion King', 'Bog Lurker', 'Sand Mummy', // VÒNG 17: quái mới vùng 6-7, trùm vùng 7
     'Bog Toad Brute', 'Desert Raider', 'Blizzard Yeti', 'Crystal Crusher', 'Ash Warlord', 'Goblin King', 'Marsh Toad', 'Tundra Yeti', 'Quarry Titan', 'Sky Brute', 'Night Raider', 'Shadow Treant', 'Frost Giant', 'Lava Titan', 'Horde Emperor', // 20 ZONE: trùm vùng 6-20
     'Crossbow', 'Fire Cannon', 'Cannon', 'Catapult', 'Goo Gun', 'Frost Gun', 'Storm Pylon', 'Pylon', 'Mortar Squad', 'Mortar', 'Wood Fence', 'Brick Wall', 'Stone Wall', 'Iron Spikes', 'Spikes', 'Trap', 'Lure', 'Spirit House', 'Fence',
     'Fire Wolf', 'Moss Bear', 'Rock Turtle', 'Ice Falcon', 'Lucky Bug', 'Wolf', 'Bear', 'Turtle', 'Falcon', 'Bug', 'Wolf Den', 'Bear Hollow', 'Turtle Rock', 'Falcon Perch', 'Bug Mound',
