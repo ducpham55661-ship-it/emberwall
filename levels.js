@@ -154,6 +154,7 @@ window.LV50 = (function () {
     const rmk = o => { if (!o) return o; const r = {}; for (const q in o) r[f(+q)] = o[q]; return r; };
     const ch = k === 4 ? CHAL[z] : null; let cnt = CNT[k] * (ch && ch.cnt || 1);
     C.waves = []; for (let i = 0; i < n; i++) { const p = n === 1 ? Lb - 1 : i * (Lb - 1) / (n - 1), a = Math.floor(p), b = Math.min(Lb - 1, a + 1), t = p - a; C.waves.push(Math.max(3, Math.round((T.waves[a] * (1 - t) + T.waves[b] * t) * cnt))); }
+    { const QK = 0.6; C.waves = C.waves.map(q => Math.max(3, Math.round(q * QK))); C.crowd = Math.max(16, Math.round((T.crowd || 52) * QK)); C.goldK = 1 / QK; /* quái ít đi thì mỗi con rơi vàng nhiều hơn tương ứng: tổng vàng cả màn giữ nguyên */ } /* 04/12 (chủ dự án chơi tới màn 12: "quá khó", "nhiều quái quá nhìn chen chúc lên nhau, không đã lắm"): từ màn 2 trở đi số quái mỗi đợt còn 60%, máu từng con giữ nguyên => tổng máu cả màn còn 60% (dễ hơn hẳn), sân thoáng hơn, vàng cả màn giữ nguyên */
     if (T.raids) { C.raids = []; for (let i = 0; i < n; i++) C.raids.push(Math.max(0, T.raids[Math.round(i * (Lb - 1) / Math.max(1, n - 1))] - (k < 2 ? 1 : 0) + (k >= 6 && k !== 7 && i >= n - 3 ? 1 : 0))); }
     if (T.ease) { C.ease = []; for (let i = 0; i < n; i++) C.ease.push(T.ease[Math.round(i * (T.ease.length - 1) / Math.max(1, n - 1))]); }
     // quái mới của vùng mở DẦN: màn đầu vùng chỉ 1 loại mới, màn 3 hai loại, từ màn 4 đủ cả
@@ -180,9 +181,9 @@ window.LV50 = (function () {
       const ef = g => { let c = 1; if (k === 4) try { c = (CAN50[g + 1] || [1])[0] || 1; } catch (e) { } return (ADJ[g + 1] || 1) * c; };
       hp *= (k === 4 ? Math.sqrt(ef(tgi - 1) * ef(tgi + 1)) : ef(tgi)) * ZK2[z - 5] * KP2[k] * (ADJ2[gi + 1] || 1);
     }
-    C.hpMul = T.hpMul * hp; C.seedK = gi * 17;
-    if (z === 0 && k >= 3) { C.mercy = k >= 8 ? 2 : k >= 5 ? 3 : 4; C.hCap = k >= 7 && k <= 8 ? [1, n, 7, 6] : [1, n, 5, 4]; /* VÒNG 17 (thiết kế màn): màn 8, 9 trần tim mỗi đợt 6 (trần 4 làm máy lười thắng 100% dù máu quái tăng) */ C.bossMul = (T.bossMul || 0.12) + 0.025 * k; } // vùng 1 từ màn 4: bớt nương tay (màn gốc nương rất nhiều cho người mới)
-    if (k === 9) { C.boss = EN[bossOf(z)] ? bossOf(z) : T.boss; C.bossMul = BOSS_MUL[tz]; C.bossRest = Math.max(T.bossRest || 0, 5); if (z === 0) { C.bossLoss = 3; C.bossMul = 2.0; } }
+    C.hpMul = T.hpMul * hp * (gi === 9 ? 0.75 : 1) /* 04/12: màn trùm 10 đo lại chỉ thắng ~60% sau các luật mới: máu quái còn 75% */; C.seedK = gi * 17;
+    if (z === 0 && k >= 3) { C.mercy = k >= 8 ? 2 : k >= 5 ? 3 : 4; C.hCap = k >= 7 && k <= 8 ? [1, n, 7, 6] : [1, n, 5, 4]; /* VÒNG 17 (thiết kế màn): màn 8, 9 trần tim mỗi đợt 6 (trần 4 làm máy lười thắng 100% dù máu quái tăng) */ C.bossMul = (T.bossMul || 0.12) + 0.025 * k; if (k === 9) { C.bossMul *= 0.65; C.bossLoss = 2; } /* 04/12: màn trùm 10 khó lên sau khi vũ khí bị rút tầm: máu trùm còn 65%, trùm lọt chỉ mất 2 tim */ } // vùng 1 từ màn 4: bớt nương tay (màn gốc nương rất nhiều cho người mới)
+    if (k === 9) { C.boss = EN[bossOf(z)] ? bossOf(z) : T.boss; C.bossMul = BOSS_MUL[tz] * 0.8; C.bossRest = Math.max(T.bossRest || 0, 5); if (z === 0) { C.bossLoss = 3; C.bossMul = 1.1; } /* 04/12: quái ít đi thì chiêu nạp chậm hơn, trùm thành khó: máu trùm còn 80% (màn 10: 2,0 -> 1,1) */ }
     else if (z === 0) { C.boss = T.boss; } // vùng 1: ogre nhỏ cuối màn như màn 1 gốc
     else C.boss = null;
     if (ch) { if (ch.cardT) C.cardT = T.cardT * ch.cardT; if (ch.deck) C.deck = Math.round(T.deck * ch.deck); }
