@@ -436,7 +436,7 @@ window.LV50 = (function () {
   // ======== 20 ZONE: HÀNG THẺ VÙNG CUỘN NGANG Ở MENU (kéo chuột / vuốt, bánh xe, hai mũi tên; tự cuộn tới vùng đang chơi) ========
   // Thẻ i nằm ở x = 44 + i * 192 - mSc, chỉ vẽ trong khung [MCX, MCX + MCW]. Chạm (nhấn rồi thả không kéo) mới mở bản đồ vùng: index.html gọi LV50.open lúc NHẤN thì bỏ qua (mDrag), việc mở làm ở lúc THẢ (menuTap).
   let mSc = 0, mTo = null, mV = 0, mDrag = null, mSeen = -1e9;
-  const MCX = 40, MCW = 960, MG = 34, MC0 = MCX + MG + 4, MPIT = 192, mMax = () => Math.max(0, NZ * MPIT - (MCW - 2 * MG)), /* MG = rãnh mũi tên mỗi đầu; khung thẻ = [MCX + MG, MCX + MCW - MG] */ mSnap = v => clamp(Math.round(v / MPIT) * MPIT, 0, mMax()), allOpen = () => typeof DEV !== 'undefined' && DEV && QS.has('all');
+  const MCX = 40, MCW = 960, MG = 34, MC0 = MCX + MG + 4, MPIT = 178 /* 03/12: thẻ 172 + hở 6: hàng hiện ĐỦ 5 thẻ, mũi tên không cắt ngang thẻ */, mMax = () => Math.max(0, NZ * MPIT - (MCW - 2 * MG)), /* MG = rãnh mũi tên mỗi đầu; khung thẻ = [MCX + MG, MCX + MCW - MG] */ mSnap = v => clamp(Math.round(v / MPIT) * MPIT, 0, mMax()), allOpen = () => typeof DEV !== 'undefined' && DEV && QS.has('all');
   function mTick() {
     const now = performance.now(); if (now - mSeen > 500) { mSc = mSnap((Math.floor(Math.max(0, frontier()) / 10) - 1) * MPIT); mTo = null; mV = 0; mDrag = null; } /* vừa vào menu: vùng đang chơi là thẻ thứ 2 trong hàng */ mSeen = now;
     if (mDrag) return; if (mTo != null) { mSc += (mTo - mSc) * 0.22; if (Math.abs(mTo - mSc) < 1) { mSc = mTo; mTo = null; } } else if (Math.abs(mV) > 0.5) { mSc = clamp(mSc + mV, 0, mMax()); mV *= 0.92; if (Math.abs(mV) <= 0.5) mTo = mSnap(mSc); }
@@ -447,8 +447,8 @@ window.LV50 = (function () {
     const bw = 320, bx = MCX + MCW / 2 - bw / 2, by = 597, k = MCW / (NZ * MPIT), k0 = mSc / (NZ * MPIT); ctx.fillStyle = 'rgba(0,0,0,.5)'; rrp(ctx, bx, by, bw, 7, 3.5); ctx.fill(); ctx.fillStyle = '#ffd86a'; rrp(ctx, bx + bw * k0, by, Math.max(24, bw * k), 7, 3.5); ctx.fill(); // vạch cho biết đang xem đoạn nào của 20 vùng
   }
   function menuTap(x, y) {
-    for (const a of UI.lvArr || []) if (inR(a, x, y)) { mTo = mSnap((mTo != null ? mTo : mSc) + a[4] * 4 * MPIT); mV = 0; beep(480, 0.03); return; }
-    if (y < 468 || y > 590 || x < MCX + MG || x > MCX + MCW - MG) return; const u = x - MC0 + mSc, i = Math.floor(u / MPIT); if (i < 0 || i >= NZ || u - i * MPIT > 184) return;
+    for (const a of UI.lvArr || []) if (inR(a, x, y)) { mTo = mSnap((mTo != null ? mTo : mSc) + a[4] * 5 * MPIT); mV = 0; beep(480, 0.03); return; }
+    if (y < 468 || y > 590 || x < MCX + MG || x > MCX + MCW - MG) return; const u = x - MC0 + mSc, i = Math.floor(u / MPIT); if (i < 0 || i >= NZ || u - i * MPIT > 172) return;
     if (zoneOpen(i) || allOpen()) openZone(i); else { beep(200, 0.06); openMap(i * 10); } // vùng còn khoá: vẫn mở bản đồ tới vùng đó (thấy ngay cần bao nhiêu sao)
   }
   const CARDC = {};
@@ -476,7 +476,7 @@ window.LV50 = (function () {
   function zBri(bg, i) { const k = i + '|' + bg.src; if (ZBRI[k]) return ZBRI[k]; let v = 1.5; try { const c = document.createElement('canvas'); c.width = 32; c.height = 20; const g = c.getContext('2d'), kx = bg.width / W, ky = bg.height / H; g.drawImage(bg, 250 * kx, 110 * ky, 560 * kx, 360 * ky, 0, 0, 32, 20); const d = g.getImageData(0, 0, 32, 20).data; let L = 0; for (let q = 0; q < d.length; q += 4) L += 0.3 * d[q] + 0.59 * d[q + 1] + 0.11 * d[q + 2]; L /= d.length / 4; v = Math.max(0.7, Math.min(3, 128 / Math.max(20, L))); } catch (e) {} return ZBRI[k] = +v.toFixed(2); }
   function menuCards() {
     init(); late(); if (scene === 'menu') restore(); UI.lv = []; mTick(); ctx.save(); ctx.beginPath(); ctx.rect(MCX + MG, 418, MCW - 2 * MG, 176); ctx.clip(); // 20 ZONE: 20 thẻ cuộn ngang, chỉ vẽ trong khung hàng thẻ
-    for (let i = 0; i < NZ; i++) { if (MC0 + i * MPIT - mSc > MCX + MCW - MG || MC0 + i * MPIT - mSc + 184 < MCX + MG) continue; const Z = ZONES[i]; const open1 = zoneOpen(i) || (typeof DEV !== 'undefined' && DEV && QS.has('all')), w = 184, x = MC0 + i * MPIT - Math.round(mSc), y = 468, h = 122, bg = cardBg(i), mon = ZONES[i].mon, mi = IMG[(EN[mon] && EN[mon].img) || mon] || (i >= 5 && lazy((EN[mon] && EN[mon].img) || mon)) || IMG.goblin;
+    for (let i = 0; i < NZ; i++) { if (MC0 + i * MPIT - mSc > MCX + MCW - MG || MC0 + i * MPIT - mSc + 172 < MCX + MG) continue; const Z = ZONES[i]; const open1 = zoneOpen(i) || (typeof DEV !== 'undefined' && DEV && QS.has('all')), w = 172, x = MC0 + i * MPIT - Math.round(mSc), y = 468, h = 122, bg = cardBg(i), mon = ZONES[i].mon, mi = IMG[(EN[mon] && EN[mon].img) || mon] || (i >= 5 && lazy((EN[mon] && EN[mon].img) || mon)) || IMG.goblin;
       btn(x, y, w, h, open1 ? ['#e8924a', '#4aa86a', '#5a9ae8', '#e8603a', '#9a72e8'][i] || Z.col : '#6a6470', open1 ? ['#8a3a1a', '#1a5a34', '#243a8a', '#7a1e10', '#3a2470'][i] || Z.c2 : '#3a343e');
       ctx.save(); rrp(ctx, x + 5, y + 5, w - 10, h - 10, 12); ctx.clip();
       if (bg && bg.__card) { if ('filter' in ctx) ctx.filter = 'brightness(' + bg.__bri + ') saturate(1.2) contrast(1.08)'; ctx.drawImage(bg, x + 5, y + 5, w - 10, h - 10); if ('filter' in ctx) ctx.filter = 'none'; } /* 20 ZONE: vùng 6-20 ảnh đã pha màu riêng */
@@ -493,7 +493,7 @@ window.LV50 = (function () {
       { const xa = Math.max(x, MCX + MG), xb = Math.min(x + w, MCX + MCW - MG); if (open1 && xb - xa > 40) UI.lv[i] = [xa, y, xb - xa, h]; } // chỉ phần thẻ đang lộ trong khung mới nhận chạm
     }
     { // VÒNG 16: nút BẢN ĐỒ (a/bt_map) gắn trên thẻ vùng đang chơi: chạm thẻ là mở bản đồ thế giới
-      const z = Math.floor(frontier() / 10), im = IMG.bt_map || lazy('bt_map'); if (im && UI.lv[z]) { const s = 52 + 3 * Math.sin(vt * 3), cx = MC0 + z * MPIT - Math.round(mSc) + 184 - 26, cy = 468 - 21; /* VÒNG 18 (C5): nút bản đồ nằm TRÊN mép thẻ, không đè tên vùng */ ctx.globalCompositeOperation = 'lighter'; glow('gold', cx, cy, 44, 0.35); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.drawImage(im, cx - s / 2, cy - s / 2, s, s); }
+      const z = Math.floor(frontier() / 10), im = IMG.bt_map || lazy('bt_map'); if (im && UI.lv[z]) { const s = 52 + 3 * Math.sin(vt * 3), cx = MC0 + z * MPIT - Math.round(mSc) + 172 - 26, cy = 468 - 21; /* VÒNG 18 (C5): nút bản đồ nằm TRÊN mép thẻ, không đè tên vùng */ ctx.globalCompositeOperation = 'lighter'; glow('gold', cx, cy, 44, 0.35); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.drawImage(im, cx - s / 2, cy - s / 2, s, s); }
     }
     ctx.restore(); mArrows(); // 20 ZONE: hết khung cắt của hàng thẻ; mũi tên trái / phải và vạch vị trí
   }
