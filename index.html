@@ -362,7 +362,7 @@ function stageNames(li, team) { // ảnh CẦN CÓ để chơi màn li với đ�
   if (li === 1 || li === 2) out.push('bg' + (li + 1) + '_toi'); /* VÒNG 16 (tối ưu): nền vùng 2, 3 không còn trong tải đầu */
   if (li >= 3) out.push('bg' + (li + 1) + '_toi',(LEVELS[li].boss && EN[LEVELS[li].boss].pose) || 'trum' + (li + 1) + '_dap'); /* VÒNG 15 (thiết kế màn): màn không trùm / trùm biến thể */ if (li === 4) out.push('trum5_p2', 'trum5_p2_dap'); /* VÒNG 15 (A7) */ { const B = LEVELS[li].boss && EN[LEVELS[li].boss]; if (B && B.p2 && B.img2) out.push(B.img2, B.img2 + '_walk', B.pose2 || B.img2 + '_dap'); } /* VÒNG 17 (A4): nạp sẵn bộ hình pha 2 */
   if ((!team || team.includes('spirit')) && (li >= 2 || (LEVELS[li] && LEVELS[li].spirit))) out.push('nha_tl', ...TL_EL.map(e => TL_IMG[e])); // VÒNG 8: đội có thẻ tinh linh
-  for (const h of HIDS) if (heroOn(h) && (!team || team.includes('h:' + h))) out.push(...heroNames(h));
+  for (const h of HIDS) if (heroOn(h) && (!team || team.includes('h:' + h))) for (const n of heroNames(h)) { if (n === h) out.push(n); else lazy(n); } /* VÒNG 19 (tối ưu tải): chỉ CHỜ ảnh đứng của tướng; khung đánh/đi xin ngay nhưng không chặn vào trận (chưa về thì vẽ ảnh đứng: !at, moving && wk) */
   for (const t of TWS) if (!team || team.includes('t:' + t)) out.push(...vkNames(t, 1));
   return out.filter((n, i) => out.indexOf(n) === i);
 }
@@ -3181,7 +3181,7 @@ function drawUnit(u) {
     return;
   }
   // VŨ KHÍ 2x2: đế giữa khối, vũ khí xoay mọi hướng; có máu; bị áp sát thì nòng lắc + dấu gạch chéo đỏ
-  const k = born * (u.upT > 0 ? 1 + 0.18 * Math.sin(u.upT / 0.6 * 3.14) : 1), T = TW[u.id], hk = u.hp / u.max, a = u.dead ? clamp(u.gone / 0.8, 0, 1) : 1, dx = u.hurtT > 0 ? Math.sin(u.hurtT * 70) * 3 : 0;
+  const k = 0.8 /* 03/12 khuya (chủ dự án: pháo đang bị nhìn quá to): vũ khí vẽ nhỏ lại còn 80% */ * born * (u.upT > 0 ? 1 + 0.18 * Math.sin(u.upT / 0.6 * 3.14) : 1), T = TW[u.id], hk = u.hp / u.max, a = u.dead ? clamp(u.gone / 0.8, 0, 1) : 1, dx = u.hurtT > 0 ? Math.sin(u.hurtT * 70) * 3 : 0;
   ctx.globalAlpha = a; ctx.fillStyle = 'rgba(0,0,0,.4)'; ctx.beginPath(); ctx.ellipse(x + 3, y - 6, 64, 19, 0, 0, 7); ctx.fill();
   ctx.strokeStyle = T.c; ctx.lineWidth = 2.5; ctx.globalAlpha = 0.6 * a; ctx.beginPath(); ctx.ellipse(x, y - 6, 68, 21, 0, 0, 7); ctx.stroke(); ctx.globalAlpha = 1; // vòng sáng mảnh màu của loại vũ khí
   if (u.upT > 0) { ctx.globalCompositeOperation = 'lighter'; glow('gold', x, y - 60, 150, u.upT / 0.6); glow('white', x, y - 60, 70, u.upT / 0.6); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; } // vừa nâng cấp: loé sáng, hình mới nảy lên
