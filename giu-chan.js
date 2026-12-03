@@ -123,7 +123,7 @@
       if (win) { mAdd('win', 1); mAdd('star', S.starsWon || 0); if (S.starsWon >= 3) { mAdd('perf', 1); sdkCall(s => s.game.happytime()); } if (S.day) mAdd('daily', 1); }
       { const a0 = TRO.map(troAt); const kk = Math.max(0, (S.kills || 0) - (S.gcTk || 0)); S.gcTk = S.kills || 0; const fz = Math.max(0, fu - (S.gcTf || 0)); S.gcTf = fu; // VÒNG 16: số liệu huy hiệu
         tAdd({ kill: kk, fuse: fz, win: win ? 1 : 0, boss: win && S.gi != null && S.gi % 10 === 9 ? 1 : 0, perf: win && !S.revived && S.hearts >= (S.gcH0 || 99) ? 1 : 0 });
-        const up = TRO.filter((q, i) => troAt(q) > a0[i]); if (up.length) { G.troNew = up.map(q => q[0]); setTimeout(() => toast('New trophy: ' + up[0][1] + '!'), 2600); } }
+        const up = TRO.filter((q, i) => troAt(q) > a0[i]); if (up.length) { G.troNew = up.map(q => q[0]); { const tf = () => { if (typeof UNLV !== 'undefined' && UNLV) setTimeout(tf, 400); else toast('New trophy: ' + up[0][1] + '!'); }; setTimeout(tf, 2600); } /* 04/12: chờ hoạt cảnh UNLOCKED! tắt rồi mới báo cúp (khỏi đè chữ) */ } }
       if (G.playing) { G.playing = false; sdkCall(s => s.game.gameplayStop()); }
     } catch (e) { lg('end err ' + e.message); }
   };
