@@ -1525,7 +1525,8 @@ function inCross(h, e) { const dx = e.x - h.x; return rowIn(h, e.row) && dx >= -
 function findTarget(h) {
   let best = null, bx = 1e9;
   if (isMelee(h)) { for (const e of S.enemies) if (!e.dead && !e.d.fly && inCross(h, e)) { const s = Math.abs(e.x - h.x) + (e.row === h.r ? 0 : 60); if (s < bx) { bx = s; best = e; } } }
-  else { const x1 = Math.min(L.x1 + 16, h.x + rangeOf(h)); for (const e of S.enemies) if (!e.dead && rowIn(h, e.row) && e.x >= h.x - 24 && e.x <= x1) { const s = e.x + (e.row === h.r || (h.fused && e.row === h.r + 1) ? 0 : 70); if (s < bx) { bx = s; best = e; } }
+  else { for (const e of S.enemies) if (!e.dead && !e.d.chest && e.x < h.x - 24 && e.x > L.x0 - 50 && e.x < bx && (rowIn(h, e.row) || (e.d.fly && Math.abs(e.row - h.r) <= 3))) { bx = e.x; best = e; } if (best) return best; bx = 1e9; /* 03/12 khuya (chủ dự án: tướng vẫn không lùi theo để đánh): quái đã lọt ra SAU LƯNG được ưu tiên trước (con gần thành nhất); dơi bay thì đánh được trong 3 hàng quanh mình */
+    const x1 = Math.min(L.x1 + 16, h.x + rangeOf(h)); for (const e of S.enemies) if (!e.dead && rowIn(h, e.row) && e.x >= h.x - 24 && e.x <= x1) { const s = e.x + (e.row === h.r || (h.fused && e.row === h.r + 1) ? 0 : 70); if (s < bx) { bx = s; best = e; } }
     if (!best) for (const e of S.enemies) if (!e.dead && !e.d.chest && e.blocker && rowIn(h, e.row) && e.x > x1 && e.x <= L.x1 + 16 && e.x < bx) { bx = e.x; best = e; } /* 03/12 khuya (chủ dự án: tướng sang hàng nhưng đứng im không đánh): quái ngoài tầm đang ĐỨNG ĐÁNH rào / vũ khí / tướng thì vẫn bắn tới (không đứng nhìn) */
     if (!best) for (const e of S.enemies) if (!e.dead && !e.d.chest && rowIn(h, e.row) && e.x < h.x - 24 && e.x > L.x0 - 50 && e.x < bx) { bx = e.x; best = e; } } // tướng bắn xa: hàng mình trước, rồi hai hàng kề. 03/12 (chủ dự án: quái vượt qua, tướng không đánh): trước mặt không còn ai thì QUAY LẠI đánh quái đã lọt ra sau lưng (con gần thành nhất)
   return best;
@@ -1540,7 +1541,7 @@ function strike(h) {
     if (n) { h.crossT = 0.34; fxSlash(h, h.tgt && !h.tgt.dead ? h.tgt : first); fxCross(h); } h.x = sx; if (!n) return;
   } else {
     const t = h.tgt && !h.tgt.dead ? h.tgt : findTarget(h); if (!t) return;
-    if (t.x < h.x - 24) { h.face = -1; h.faceT = 0.5; ST = 1; applyHit(t, dmg, FEL); ST = 0; S.stats.backHit = (S.stats.backHit || 0) + 1; if (!NOFX) fxo('flash', t.x, t.y - 36, 0.25, 64, 0, 0, 0, FEL === 'storm' ? 'gold' : FEL); return; } /* 03/12: quái sau lưng: quay lại đánh trúng ngay (đạn chỉ bay về phía trước) */ h.face = 1;
+    if (t.x < h.x - 24) { h.face = -1; h.faceT = 0.5; ST = 1; if (t.d.fly) AIR = 1; applyHit(t, dmg, FEL); AIR = 0; ST = 0; S.stats.backHit = (S.stats.backHit || 0) + 1; if (!NOFX) fxo('flash', t.x, t.y - 36, 0.25, 64, 0, 0, 0, FEL === 'storm' ? 'gold' : FEL); return; } /* 03/12: quái sau lưng: quay lại đánh trúng ngay (đạn chỉ bay về phía trước) */ h.face = 1;
     const kk = heroH(h) / 300, bow = h.id === 'sylva', s = shoot(h.x + (bow ? 112 * kk : 30), h.y - (bow ? 158 * kk : heroH(h) * 0.55), t.row, dmg, FEL, FEL === 'nature' ? 1 : 0, 0, CC, 0.8 + h.star * 0.25); fxShoot(h);
     if (h.id === 'pyra') s.aoe = 58 + 8 * h.star; else if (h.id === 'frost' || h.id === 'talon') s.pierce = 1; if (h.id === 'talon' || h.id === 'pip') s.jav = 1; if (D.chillS) s.chill = D.chillS; if (D.ign) { s.pierce = 2; s.ign = 3; } if (D.rootS) s.rt = D.rootS; if (D.qk) s.qk = D.qk; /* VÒNG 17 (A3): lô C */
     if (h.fused) { s.pierce = 1; let t2 = null, b2 = 1e9; /* dạng lai bắn xa: đạn xuyên */ const x1 = Math.min(L.x1 + 16, h.x + rangeOf(h)); for (const e of S.enemies) if (!e.dead && e !== t && e.row !== t.row && rowIn(h, e.row) && e.x >= h.x - 24 && e.x <= x1 && e.x < b2) { b2 = e.x; t2 = e; } const s2 = shoot(h.x + 30, h.y - heroH(h) * 0.45, (t2 || t).row, dmg, FEL === D.el ? h.fused.el2 : D.el, s.pierce, 0, CC, s.sz); s2.aoe = s.aoe; s2.jav = s.jav; s2.chill = s.chill; } // VÒNG 10 (A3): dạng lai bắn xa: mỗi nhịp 2 viên, viên thứ hai vào hàng còn lại (2 hàng nó chiếm) // lao băng của chim cánh cụt: chậm mạnh + sương lan
@@ -1549,7 +1550,7 @@ function strike(h) {
 }
 const DASH = [0.2, 0.2, 0.2, 0.22], DASH_T = 0.82; // cú LAO của sát thủ: lấy đà, bay tới, chém (giữ khung ra đòn), bật về. Tổng 0,82 giây
 function dashStart(h) { // SÁT THỦ: đòn đánh là cú lao: bay tới tối đa 2 ô, chém lan 6 ô tại điểm đáp, rồi bật về đúng ô mình; ưu tiên quái yếu máu; lúc lao không bị chặn
-  if (Math.abs(h.x - h.hx) > 4 || h.y !== footY(h.r)) { h.cd = 0.08; return; }
+  if ((Math.abs(h.x - h.hx) > 4 && !h.bkCh) || h.y !== footY(h.r)) { h.cd = 0.08; return; } /* 03/12 khuya: đang chạy về chặn quái lọt (bkCh) thì được lao chém ngay tại chỗ đang đứng */
   let t = null, bs = 1e9; const x1 = Math.min(h.x + L.cw * 4.1, L.x1 + 10);
   for (const e of S.enemies) { if (e.dead || e.d.fly || !rowIn(h, e.row) || e.x < h.x - L.cw * 0.3 || e.x > x1) continue; const s = e.hp / e.max * 300 + (e.x - h.x) * 0.3 + (e.row === h.r ? 0 : 40); if (s < bs) { bs = s; t = e; } }
   if (!t) { h.cd = 0.08; h.noT = 1; return; } h.noT = 0; // 03/12: không có quái trong tầm: đánh dấu để không vẽ tư thế lấy đà (trước đây nhún 10 lần/giây, nhìn như rung)
@@ -1651,7 +1652,7 @@ function meleeStep(h, dt) { // tướng cận chiến tự tiến lùi NGANG tro
   if (!rowY(h, dt)) return; // đang chạy sang hàng mới (người chơi vừa kéo thả)
   const D = HERO[h.id], en = S.enemies, xmax = Math.min(cx(9), h.hx + CFG.leash * L.cw); let t = null, bs = 1e9, reach = null, rd = 1e9;
   if (h.goHome) { h.unst = 1; if (walkTo(h, h.hx, Math.max(D.spd * 1.8, 4), dt)) h.face = 1; return; } // vừa bị người chơi kéo sang ô khác: chạy thẳng về ô mới, không dừng đánh giữa đường
-  if (D.cls === 'assassin') { if (walkTo(h, h.hx, D.spd, dt)) h.face = 1; return; } // sát thủ không chạy bộ đón quái: đứng ở ô mình, đánh bằng cú lao // chỉ tiến tối đa vài ô trước ô nhà: trận đánh diễn ra quanh chỗ người chơi đặt tướng (giữa sân), không đuổi ra tận cổng
+  if (D.cls === 'assassin') { let bt = null; for (const e of en) if (!e.dead && !e.d.fly && !e.d.chest && rowIn(h, e.row) && e.x < h.hx - L.cw * 0.3 && e.x > L.x0 - 40 && (!bt || e.x < bt.x)) bt = e; h.bkCh = bt ? 1 : 0; if (bt) { if (bt.x - h.x > L.cw * 0.4 && bt.x - h.x < L.cw * 3.6) { h.mv = 0; h.face = 1; return; } walkTo(h, Math.max(cx(0) - 10, bt.x - L.cw * 1.5), Math.max(D.spd * 1.6, 3.4), dt); return; } /* 03/12 khuya: sát thủ cũng chạy về phía thành, đứng sau lưng quái đã lọt rồi lao vào chém */ if (walkTo(h, h.hx, D.spd, dt)) h.face = 1; return; } // sát thủ không chạy bộ đón quái: đứng ở ô mình, đánh bằng cú lao // chỉ tiến tối đa vài ô trước ô nhà: trận đánh diễn ra quanh chỗ người chơi đặt tướng (giữa sân), không đuổi ra tận cổng
   for (let i = 0; i < en.length; i++) {
     const e = en[i]; if (e.dead || !rowIn(h, e.row) || e.x > xmax + L.cw * 1.6 || e.x < L.x0 - 40) continue; const dx = e.x - h.x, own = e.row === h.r;
     if (dx >= -L.cw * 0.3 && dx <= L.cw * (own ? 1.5 : 2.0) && Math.abs(dx) < rd) { rd = Math.abs(dx); reach = e; }
@@ -4779,6 +4780,7 @@ function cellAt(x, y) { const c = Math.floor((x - L.x0) / L.cw), r = Math.floor(
 function dropCell(cd, x, y) { // ô sẽ thả thẻ vào. Vũ khí 2x2: con trỏ là TÂM khối, sát mép thì tự dịch vào trong; trỏ lên vũ khí cùng loại thì trả về ô đó (nâng bậc)
   const c = cellAt(x, y); if (!c || cd.k !== 'tower') return c;
   const g = S.grid[c.r][c.c]; if (g && g.unit && g.k === 'tower' && g.id === cd.id) return c;
+  if (twSame(cd.id) >= TW_SAME || twCount() >= TW_MAX) { let b = null; for (const u of S.units) if (!u.dead && u.k === 'tower' && u.id === cd.id && cardOk(cd, u.c, u.r) === 3 && (!b || u.lv < b.lv)) b = u; if (b) return { c: b.c, r: b.r }; } /* 03/12 khuya (chủ dự án: sao không đặt được pháo): đã đủ số vũ khí loại này thì thả ĐÂU CŨNG ĐƯỢC: thẻ tự nâng cấp khẩu cùng loại bậc thấp nhất */
   c.c = clamp(Math.floor((x - L.x0) / L.cw - 0.5), 0, L.cols - 2); c.r = clamp(Math.floor((y - L.y0) / L.ch - 0.5), Math.max(0, rowLo() - 1), Math.min(L.rows - 2, rowHi())); /* 03/12: khối 2x2 nằm trọn trong dải hàng đang mở */
   if (!twFit(c.c, c.r) && twCount() < TW_MAX && twSame(cd.id) < TW_SAME) { let b = null, bd = 1e9; for (let dr = -2; dr <= 2; dr++) for (let dc = -3; dc <= 3; dc++) { const c2 = c.c + dc, r2 = c.r + dr; if (c2 < 0 || r2 < Math.max(0, rowLo() - 1) || c2 > L.cols - 2 || r2 > Math.min(L.rows - 2, rowHi()) || !twFit(c2, r2)) continue; const dd = Math.hypot(L.x0 + (c2 + 1) * L.cw - x, L.y0 + (r2 + 1) * L.ch - y); if (dd < bd) { bd = dd; b = { c: c2, r: r2 }; } } if (b && bd < 3.3 * L.cw) return b; } /* 03/12 (chủ dự án: sao không đặt được pháo): vướng tướng thì tự dịch sang khối trống GẦN NHẤT trong 3 ô, không báo Occupied */ // khối 2x2 vướng một ô: tự dịch sang khối trống sát bên (trong 1 ô) thay vì báo không đặt được
   return c;
