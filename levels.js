@@ -163,6 +163,8 @@ window.LV50 = (function () {
     C.intro = {}; for (const q in T.intro || {}) if (!ban.includes(T.intro[q])) C.intro[f(+q)] = T.intro[q];
     if (z >= 2 && C.fly && ban.includes('bat')) C.fly = null; else if (T.fly) C.fly = [f(T.fly[0]), T.fly[1]];
     if (z >= 5 && Z.fly && k >= 3) C.fly = [f(Z.fly[0]), Z.fly[1]];
+    if (!window.__nb && z === 0 && (k === 3 || k === 7 || k === 8)) C.fly = [Math.max(1, n - (k === 3 ? 3 : 4)), k === 3 ? 5 : 4]; // VÒNG 19 (D1, thiết kế màn): DƠI ra mắt ở màn 4 (thẻ NEW, ít: 3 đợt cuối, 1/5 lính quái), màn 8-9 có lại (1/4; màn 7 có tường đổ nên bỏ dơi: đo 40 ván giỏi 30% khi có dơi)
+    if (!window.__ns && gi >= 4) C.spirit = 1; // VÒNG 19 (D1): thẻ NHÀ TINH LINH mở từ màn 5 (trước chỉ vùng mẫu 3-5); index.html đọc LEVELS[li].spirit
     if (T.main) C.main = [T.main[0], f(T.main[1]), T.main[2], f(T.main[3]), T.main[4]];
     C.press = rmk(T.press); C.burst = rmk(T.burst); C.cap = rmk(T.cap);
     if (k < 2 && C.press) { const ks = Object.keys(C.press); if (ks.length > 1) delete C.press[ks[0]]; }
@@ -204,6 +206,8 @@ window.LV50 = (function () {
       if (C.rule) { banner('CHALLENGE: ' + C.rule.name, '#e8b0ff', 4); text(W / 2, 200, C.rule.tip, '#f0dcff', 24, 6); }
       else if (c.gi % 10 === 9) banner('BOSS LEVEL', '#ff8a6a', 2.4);
       else if (C.ruins) text(W / 2, 200, 'Old walls block some tiles', '#ffe8c8', 22, 3.5);
+      if (c.gi === 3) text(W / 2, C.ruins ? 232 : 200, 'Bats fly over fences: archers hit them', '#d8ecff', 22, 4); // VÒNG 19 (D1)
+      else if (c.gi === 4) text(W / 2, 232, 'NEW card: Spirit House. Spirits hit bats too', '#e8dcff', 22, 4.5);
     }
   }
   function onEnd(win) { const c = cur(); if (!c || !S || S.day) return; if (win) { P.s[c.gi] = Math.max(starsOf(c.gi), S.starsWon || 1); saveP(); } }
@@ -216,7 +220,7 @@ window.LV50 = (function () {
     const c = cur(); if (!c) return ''; const g = c.gi + 1; if (g >= NL) return 'You beat every level!';
     if (g % 10 === 0 && !open(g)) return 'Zone ' + (g / 10 + 1) + ' opens at ' + STAR_REQ[g / 10] + ' stars (you have ' + total() + ')';
     const nm = newMons(g); if (g % 10 === 9) return 'Next: BOSS ' + (MON[cfgBoss(g)] || ['?'])[0] + '!';
-    if (g % 10 === 4) return 'Next: CHALLENGE ' + CHAL[Math.floor(g / 10)].name; if (nm.length) return 'Next: NEW monster ' + (MON[nm[0]] || [nm[0]])[0] + '!';
+    if (g === 4) return 'Next: NEW card Spirit House!'; /* VÒNG 19 (D1) */ if (g % 10 === 4) return 'Next: CHALLENGE ' + CHAL[Math.floor(g / 10)].name; if (nm.length) return 'Next: NEW monster ' + (MON[nm[0]] || [nm[0]])[0] + '!';
     return 'Next: Level ' + (g + 1) + ' ' + ZONES[Math.floor(g / 10)].titles[g % 10];
   }
   const cfgBoss = g => bossOf(Math.floor(g / 10));
@@ -275,7 +279,7 @@ window.LV50 = (function () {
     cam = clampC(cam);
     ctx.fillStyle = '#120c1c'; ctx.fillRect(-EX, 0, W + 2 * EX, H);
     ctx.save(); ctx.translate(-cam, 0);
-    const vx0 = cam - EX, vx1 = cam + W + EX, im = IMG.ban_do;
+    const vx0 = cam - EX, vx1 = cam + W + EX, im = IMG.ban_do || lazy('ban_do'); if (!IMG.ban_do_noi) lazy('ban_do_noi'); /* VÒNG 19 (A7): ảnh bản đồ tải lỗi (hết 3 lần thử) thì mỗi 5 giây tự xin tải lại */
     if (im) { if (vx0 < PGW) ctx.drawImage(im, 0, MOY, PGW, 800 * MS); } // nền một tấm, trải hết bề ngang (không còn dải đen giữa các vùng)
     else for (let z = 0; z < NZ; z++) { ctx.fillStyle = ZONES[z].c2; ctx.fillRect(z * ZWS, 0, ZWS, H); }
     if (im && IMG.ban_do_noi && vx1 > 600 * MS && vx0 < 1240 * MS) ctx.drawImage(IMG.ban_do_noi, 600 * MS, MOY, 640 * MS, 800 * MS); // VÒNG 17: dải nối rừng → tuyết (phòng hình, mép alpha mờ dần) đè đúng toạ độ ảnh (600, 0)
@@ -435,10 +439,10 @@ window.LV50 = (function () {
   }
   // ======== 20 ZONE: HÀNG THẺ VÙNG CUỘN NGANG Ở MENU (kéo chuột / vuốt, bánh xe, hai mũi tên; tự cuộn tới vùng đang chơi) ========
   // Thẻ i nằm ở x = 44 + i * 192 - mSc, chỉ vẽ trong khung [MCX, MCX + MCW]. Chạm (nhấn rồi thả không kéo) mới mở bản đồ vùng: index.html gọi LV50.open lúc NHẤN thì bỏ qua (mDrag), việc mở làm ở lúc THẢ (menuTap).
-  let mSc = 0, mTo = null, mV = 0, mDrag = null, mSeen = -1e9;
+  let mSc = 0, mTo = null, mV = 0, mDrag = null, mSeen = -1e9, mFresh = 1; /* VÒNG 19 (A1): mFresh = vừa rời menu, lần vẽ menu kế tiếp mới đặt lại mSc (không dựa vào khung > 500 ms nữa) */
   const MCX = 40, MCW = 960, MG = 34, MC0 = MCX + MG + 4, MPIT = 178 /* 03/12: thẻ 172 + hở 6: hàng hiện ĐỦ 5 thẻ, mũi tên không cắt ngang thẻ */, mMax = () => Math.max(0, NZ * MPIT - (MCW - 2 * MG)), /* MG = rãnh mũi tên mỗi đầu; khung thẻ = [MCX + MG, MCX + MCW - MG] */ mSnap = v => clamp(Math.round(v / MPIT) * MPIT, 0, mMax()), allOpen = () => typeof DEV !== 'undefined' && DEV && QS.has('all');
   function mTick() {
-    const now = performance.now(); if (now - mSeen > 500) { mSc = mSnap((Math.floor(Math.max(0, frontier()) / 10) - 1) * MPIT); mTo = null; mV = 0; mDrag = null; } /* vừa vào menu: vùng đang chơi là thẻ thứ 2 trong hàng */ mSeen = now;
+    const now = performance.now(); if (mFresh) { mFresh = 0; if (!mDrag) { mSc = mSnap((Math.floor(Math.max(0, frontier()) / 10) - 1) * MPIT); mTo = null; mV = 0; } } /* vừa vào menu: vùng đang chơi là thẻ thứ 2 trong hàng. VÒNG 19 (A1): KHÔNG xoá mDrag (lỗi: khung đầu menu dài > 500 ms xoá mDrag giữa lúc nhấn và thả, chạm đầu bị nuốt) */ mSeen = now;
     if (mDrag) return; if (mTo != null) { mSc += (mTo - mSc) * 0.22; if (Math.abs(mTo - mSc) < 1) { mSc = mTo; mTo = null; } } else if (Math.abs(mV) > 0.5) { mSc = clamp(mSc + mV, 0, mMax()); mV *= 0.92; if (Math.abs(mV) <= 0.5) mTo = mSnap(mSc); }
   }
   function mArrows() {
@@ -464,7 +468,8 @@ window.LV50 = (function () {
     const inRow = p => p.x >= MCX && p.x <= MCX + MCW && p.y >= 440 && p.y <= 606, mOk = () => scene === 'menu' && !busy() && !portrait() && !(window.GC && (GC.open || GC.adOn));
     addEventListener('pointerdown', ev => { mDrag = null; if (ev.target !== c || !mOk()) return; const p = toLogic(ev); if (!inRow(p)) return; mDrag = { x: p.x, s0: mSc, moved: false, lx: p.x }; mTo = null; mV = 0; }, true);
     addEventListener('pointermove', ev => { if (!mDrag) return; if (scene !== 'menu') { mDrag = null; return; } const p = toLogic(ev); if (!mDrag.moved && Math.abs(p.x - mDrag.x) > 12) mDrag.moved = true; if (mDrag.moved) { mV = mDrag.lx - p.x; mSc = clamp(mDrag.s0 - (p.x - mDrag.x), 0, mMax()); } mDrag.lx = p.x; }, true);
-    addEventListener('pointerup', ev => { const d = mDrag; mDrag = null; if (!d || !mOk()) return; if (d.moved) { mV = clamp(mV, -60, 60); if (Math.abs(mV) <= 0.5) mTo = mSnap(mSc); return; } const p = toLogic(ev); menuTap(p.x, p.y); }, true);
+    addEventListener('pointerup', ev => { const d = mDrag; mDrag = null; if (!mOk()) return; if (d && d.moved) { mV = clamp(mV, -60, 60); if (Math.abs(mV) <= 0.5) mTo = mSnap(mSc); return; } if (!d && ev.target !== c) return; const p = toLogic(ev); if (!d && !inRow(p)) return; menuTap(p.x, p.y); }, true); /* VÒNG 19 (A1): thả trong hàng thẻ luôn gọi menuTap */
+    (function wch() { if (scene !== 'menu') mFresh = 1; requestAnimationFrame(wch); })(); /* VÒNG 19 (A1): theo dõi rời menu */
     addEventListener('pointercancel', () => { mDrag = null; }, true);
     c.addEventListener('wheel', ev => { if (!mOk()) return; const p = toLogic(ev); if (!inRow(p)) return; ev.preventDefault(); const dv = Math.abs(ev.deltaX) > Math.abs(ev.deltaY) ? ev.deltaX : ev.deltaY; if (!dv) return; mTo = mSnap((mTo != null ? mTo : mSc) + Math.sign(dv) * MPIT); mV = 0; }, { passive: false });
   }
@@ -476,7 +481,7 @@ window.LV50 = (function () {
   function zBri(bg, i) { const k = i + '|' + bg.src; if (ZBRI[k]) return ZBRI[k]; let v = 1.5; try { const c = document.createElement('canvas'); c.width = 32; c.height = 20; const g = c.getContext('2d'), kx = bg.width / W, ky = bg.height / H; g.drawImage(bg, 250 * kx, 110 * ky, 560 * kx, 360 * ky, 0, 0, 32, 20); const d = g.getImageData(0, 0, 32, 20).data; let L = 0; for (let q = 0; q < d.length; q += 4) L += 0.3 * d[q] + 0.59 * d[q + 1] + 0.11 * d[q + 2]; L /= d.length / 4; v = Math.max(0.7, Math.min(3, 128 / Math.max(20, L))); } catch (e) {} return ZBRI[k] = +v.toFixed(2); }
   function menuCards() {
     init(); late(); if (scene === 'menu') restore(); UI.lv = []; mTick(); ctx.save(); ctx.beginPath(); ctx.rect(MCX + MG, 418, MCW - 2 * MG, 176); ctx.clip(); // 20 ZONE: 20 thẻ cuộn ngang, chỉ vẽ trong khung hàng thẻ
-    for (let i = 0; i < NZ; i++) { if (MC0 + i * MPIT - mSc > MCX + MCW - MG || MC0 + i * MPIT - mSc + 172 < MCX + MG) continue; const Z = ZONES[i]; const open1 = zoneOpen(i) || (typeof DEV !== 'undefined' && DEV && QS.has('all')), w = 172, x = MC0 + i * MPIT - Math.round(mSc), y = 468, h = 122, bg = cardBg(i), mon = ZONES[i].mon, mi = IMG[(EN[mon] && EN[mon].img) || mon] || (i >= 5 && lazy((EN[mon] && EN[mon].img) || mon)) || IMG.goblin;
+    for (let i = 0; i < NZ; i++) { if (MC0 + i * MPIT - mSc > MCX + MCW - MG || MC0 + i * MPIT - mSc + 172 < MCX + MG) continue; const Z = ZONES[i]; const open1 = zoneOpen(i) || (typeof DEV !== 'undefined' && DEV && QS.has('all')), w = 172, x = MC0 + i * MPIT - Math.round(mSc), y = 468, h = 122, bg = cardBg(i), mon = ZONES[i].mon, mi = IMG[(EN[mon] && EN[mon].img) || mon] || lazy((EN[mon] && EN[mon].img) || mon); /* VÒNG 19: thẻ vùng 2-5 xin ảnh quái chủ đạo (trước chỉ vùng 6+ nên vùng 2-5 hiện goblin); chưa nạp xong thì chưa vẽ quái, không thay bằng goblin */
       btn(x, y, w, h, open1 ? ['#e8924a', '#4aa86a', '#5a9ae8', '#e8603a', '#9a72e8'][i] || Z.col : '#6a6470', open1 ? ['#8a3a1a', '#1a5a34', '#243a8a', '#7a1e10', '#3a2470'][i] || Z.c2 : '#3a343e');
       ctx.save(); rrp(ctx, x + 5, y + 5, w - 10, h - 10, 12); ctx.clip();
       if (bg && bg.__card) { if ('filter' in ctx) ctx.filter = 'brightness(' + bg.__bri + ') saturate(1.2) contrast(1.08)'; ctx.drawImage(bg, x + 5, y + 5, w - 10, h - 10); if ('filter' in ctx) ctx.filter = 'none'; } /* 20 ZONE: vùng 6-20 ảnh đã pha màu riêng */
