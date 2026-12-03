@@ -429,7 +429,7 @@ window.LV50 = (function () {
     { const A = UI.wmArr || {}; if (A[-1] != null && x < 70 - EX && Math.abs(y - A[-1]) < 40) { stepZone(-1); return; } if (A[1] != null && x > W - 70 + EX && Math.abs(y - A[1]) < 40) { stepZone(1); return; } } // VÒNG 18: vùng chạm theo đúng chỗ mũi tên đang vẽ
     if (y > 82) { let best = -1, bd = 62; for (const [gi, nx, ny] of UI.wm || []) { const d = Math.hypot(x - nx, y - ny); if (d < bd) { bd = d; best = gi; } } if (best >= 0) { sel = best; beep(open(best) ? 620 : 200, 0.06); return; } }
   }
-  const busy = () => typeof codex !== 'undefined' && (codex || HEROV || SHOPV || UNLV);
+  const busy = () => (typeof codex !== 'undefined' && (codex || HEROV || SHOPV || UNLV)) || (window.__ovlT && performance.now() - window.__ovlT < 450);
   function hook() {
     const c = document.getElementById('c'); if (!c || c.__lv50) return; c.__lv50 = 1;
     c.addEventListener('pointerdown', ev => { if (scene !== 'map' || busy() || portrait()) return; const p = toLogic(ev); drag = { x: p.x, y: p.y, c0: cam, moved: false, lx: p.x, t: performance.now() }; camTo = null; camV = 0; snapP = false; });
