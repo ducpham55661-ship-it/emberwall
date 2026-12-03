@@ -929,7 +929,7 @@ function setCells(u, v) { // ghi / xoá các ô một công trình chiếm: vũ 
   const c1 = u.k === 'tower' ? u.c + 1 : u.c, r1 = u.k === 'tower' || u.k === 'fence' || u.k === 'mortar' ? u.r + 1 : u.r;
   for (let r = u.r; r <= r1; r++) for (let c = u.c; c <= c1; c++) if (v || S.grid[r][c] === u) S.grid[r][c] = v;
 }
-function twUp(u) { const k = u.hp / u.max; u.lv = Math.min(3, u.lv + 1); u.max = unitMax(u, u.lv); u.hp = u.max * Math.max(k, 0.6); u.upT = 0.6; if (u.k === 'tower') lazyVk(u.id, u.lv + 1); else if (u.k === 'mortar') { lazyMt(u.lv); lazyMt(u.lv + 1); } else if (u.k === 'spirit') { if (u.sp.length < u.lv) spAdd(u, u.nextEl || u.id); u.nextEl = null; } else if (u.pet && !u.pet.dead) { const p = u.pet, q = p.hp / p.max; p.m = S.LV.tw * KEN_M[u.lv - 1]; p.max = PET[p.id].hp * p.m; p.hp = p.max * q; p.big = u.lv >= 3 ? 1 : 0; } fxBuild(u.x, u.y - 50); } // nâng một bậc: đổi hẳn hình, máu đầy lại ít nhất 60%
+function twUp(u) { const k = u.hp / u.max; u.lv = Math.min(3, u.lv + 1); u.max = unitMax(u, u.lv); u.hp = u.max * Math.max(k, 0.6); u.upT = 0.6; if (u.k === 'tower') lazyVk(u.id, u.lv + 1); else if (u.k === 'mortar') { lazyMt(u.lv); lazyMt(u.lv + 1); } else if (u.k === 'spirit') { if (u.nextEl && u.sp.length) { const q = (u.lv - 1) % u.sp.length; u.els[q] = u.nextEl; if (!u.sp[q].dead) u.sp[q].el = u.nextEl; } u.nextEl = null; /* 04/12: nâng bậc: tinh linh mạnh thêm 35%/bậc, một con đổi sang hệ của thẻ mới */ } else if (u.k === 'kennel') { for (const p of (u.pl && u.pl.length ? u.pl : u.pet ? [u.pet] : [])) { if (p.dead) continue; const q = p.hp / p.max; p.m = S.LV.tw * KEN_M[u.lv - 1] * (KEN_N(p.id) > 1 ? KEN_K : 1); p.max = PET[p.id].hp * p.m; p.hp = p.max * q; p.big = u.lv >= 3 ? 1 : 0; } } fxBuild(u.x, u.y - 50); } // nâng một bậc: đổi hẳn hình, máu đầy lại ít nhất 60%
 function unitBusy(u) { // có tướng đang ĐỨNG trong các ô của công trình này không (tướng đứng tạm: tiếp viện, tự tiến, đang đón quái)
   const c1 = u.c + (u.k === 'tower' ? 1 : 0), r0 = u.row != null ? u.row : u.r, r1 = u.k === 'tower' ? u.r + 1 : u.row2 != null ? u.row2 : r0, xa = L.x0 + u.c * L.cw + L.cw * 0.12, xb = L.x0 + (c1 + 1) * L.cw - L.cw * 0.12;
   for (const h of S.heroes) if (!h.dead && !h.fused && h.r >= Math.min(r0, u.r) && h.r <= r1 && h.x > xa && h.x < xb) return true; return false; }
@@ -941,7 +941,7 @@ function addUnit(k, id, c, r, gold) {
   else if (k === 'trap') u.uses = CFG.trapUses[u.lv - 1];
   else if (k === 'mortar') { u.row2 = r + 1; u.y = L.y0 + (r + 2) * L.ch - 8; u.bw = 30; u.bl = 30; u.max = u.hp = unitMax(u, u.lv); lazyMt(u.lv); lazyMt(u.lv + 1); }
   else if (k === 'kennel') { u.y = footY(r) + 4; u.bw = 30; u.bl = 26; u.max = u.hp = unitMax(u, u.lv); u.pet = null; u.respT = 0.5; lazyKen(id); }
-  else if (k === 'spirit') { u.y = footY(r) + 4; u.bw = 30; u.bl = 26; u.max = u.hp = unitMax(u, u.lv); u.els = []; u.sp = []; for (let i = 0; i < u.lv; i++) spAdd(u, id); lazy('nha_tl'); lazy('nha_tl_gay'); } // VÒNG 8: NHÀ TINH LINH 1 ô, có máu; bậc 1/2/3 = 1/2/3 tinh linh
+  else if (k === 'spirit') { u.y = footY(r) + 4; u.bw = 30; u.bl = 26; u.max = u.hp = unitMax(u, u.lv); u.els = []; u.sp = []; for (let i = 0; i < TL_N; i++) spAdd(u, id); /* 04/12: 5 tinh linh ra cùng lúc */ lazy('nha_tl'); lazy('nha_tl_gay'); } // VÒNG 8: NHÀ TINH LINH 1 ô, có máu; bậc 1/2/3 = 1/2/3 tinh linh
   else { // vũ khí: tâm khối là giao điểm 4 ô; chắn quái ở cả 2 hàng; có máu
     u.row2 = r + 1; u.gx = c + 1; u.gy = r + 1; u.x = L.x0 + u.gx * L.cw; u.y = L.y0 + u.gy * L.ch + 44; u.bw = 74; u.bl = 80; u.max = u.hp = twMax(u.lv);
     u.dir = 0; u.face = 1; u.fl = 1; u.blind = false; lazyVk(id, u.lv); lazyVk(id, u.lv + 1);
@@ -964,14 +964,16 @@ function mortarBlast(b, e) { // đạn cối nổ ở quái đầu tiên: 3 cộ
   S.blz.push({ c: tc, r: b.r0, t: 0.45, T: 0.45, el: null, m: 1, dead: false }); if (n >= 8) fxMega(cx(tc + 1), cy(b.r0)); if (!NOFX) fxExplode(cx(tc) + L.cw, L.y0 + (b.r0 + 1) * L.ch - 10, 'fire', 92);
 }
 function spawnPet(u) { // pet chui ra từ chuồng
-  const id = u.id, P = PET[id], m = S.LV.tw * KEN_M[u.lv - 1];
+  const id = u.id, P = PET[id], m = S.LV.tw * KEN_M[u.lv - 1] * (KEN_N(id) > 1 ? KEN_K : 1);
   const p = { pet: 1, id, ken: u, c: u.c, r: u.r, row: u.r, x: u.x + 44, hx: u.x, y: footY(u.r), hp: P.hp * m, max: P.hp * m, m, big: u.lv >= 3 ? 1 : 0, cd: 0.6, nb: 0, dead: false, gone: 0, face: 1, walk: 0, mv: 0, bw: 34, atkT: 0, ph: vr() * 6, hurtT: 0, kcd: 0, digT: CFG.digT * 0.6, fly: 0, fx0: 0, fy0: 0, tgt: null, air: 0, bornT: 0.3, dy: 0, vx: 0, frz: 0, frzCd: 0, bnT: 0, bnD: 0 };
   if (id === 'ung') { p.air = 1; p.x = u.x; p.y = u.y - 60; } S.pets.push(p); if (!NOFX) fxPlace(p.x, p.y, P.el || 'earth'); return p;
 }
+const KEN_N = id => id === 'bo' ? 1 : 3, KEN_K = 0.6, TL_N = 5, TL_K = 0.5; // 04/12 (chủ dự án: nhà thú có 3 thú, nhà tinh linh có 5 tinh linh ra cùng lúc): mỗi con yếu đi (thú x0,6; tinh linh x0,5) để tổng sức không tăng quá; bọ may mắn vẫn 1 con (nó phát thẻ, vàng)
 function kennelStep(u, dt) { // chuồng: pet chết thì đếm KEN_T giây rồi sinh con mới
   if (u.upT > 0) u.upT -= dt; if (u.bornT > 0) u.bornT -= dt; if (u.hurtT > 0) u.hurtT -= dt;
-  if (u.pet && !u.pet.dead) return;
-  u.respT -= dt; if (u.respT <= 0) { u.pet = spawnPet(u); u.respT = KEN_T[u.lv - 1]; }
+  u.pl = (u.pl || []).filter(p => !p.dead); if (u.pet && !u.pet.dead && u.pl.indexOf(u.pet) < 0) u.pl.push(u.pet); if (u.pl.length) u.pet = u.pl[0]; const nmax = KEN_N(u.id);
+  if (u.pl.length >= nmax) { u.full = 1; return; }
+  u.respT -= dt; if (u.respT <= 0) { const p = spawnPet(u); p.x += u.pl.length * 20; u.pl.push(p); u.pet = u.pl[0]; u.respT = u.full ? KEN_T[u.lv - 1] : 0.7; }
 }
 // ================== TINH LINH (VÒNG 8, MỐC 3) ==================
 const spHouse = () => { for (const u of S.units) if (!u.dead && u.k === 'spirit') return u; return null; };
@@ -993,7 +995,7 @@ function tlStep(s, u, dt) { // một tinh linh: bay KHẮP sân (không bị qu�
   const ty = tlAimY(t), dist = Math.hypot(t.x - s.x, ty - s.y);
   if (t.d.fly && dist < 90) { s.hp -= t.d.dmg * S.dmgMul * (S.LV.bite || 1) * dt; s.hurtT = 0.12; if (s.hp <= 0) { s.dead = true; s.respT = TL_RESP; S.stats.tlDead = (S.stats.tlDead || 0) + 1; if (!NOFX) { banner('Spirit down! Back soon', '#e8d8ff', 1.4); /* GD VÒNG 12 (C1) */ fxo('flash', s.x, s.y, 0.3, 46, 0, 0, 0, s.el === 'storm' ? 'gold' : s.el); } return; } } // dơi cắn lại tinh linh đang đánh nó
   if (s.cd > 0 || dist > 130) return;
-  s.cd = TL_RATE; s.atkT = 0.3; s.zx = t.x; s.zy = ty; s.zT = 0.2; const dmg = TL_DMG * S.LV.tw * (t.d.fly ? 1.5 : 1);
+  s.cd = TL_RATE; s.atkT = 0.3; s.zx = t.x; s.zy = ty; s.zT = 0.2; const dmg = TL_DMG * TL_K * (1 + 0.35 * ((u && u.lv || 1) - 1)) * S.LV.tw * (t.d.fly ? 1.5 : 1);
   CC = 0.05; AIR = 1; damage(t, dmg, s.el, false); AIR = 0; S.stats.tlHits = (S.stats.tlHits || 0) + 1; if (t.d.fly) S.stats.tlBat = (S.stats.tlBat || 0) + 1;
   if (!t.dead) { if (s.el === 'fire') { t.burn = Math.max(t.burn, 2); t.burnDps = Math.max(t.burnDps, dmg * 0.25 * elMul('fire', t)); } else if (s.el === 'earth') { if (!t.d.boss) t.stun = Math.max(t.stun, 0.6); } else if (s.el === 'ice') slowE(t, 0.4, 2); } // Lửa đốt, Đất làm choáng, Nước làm chậm
   if (s.el === 'nature') { let hb = null, bk = 0.98; for (const h of S.heroes) { if (h.faint > 0) continue; const k = h.hp / maxHp(h); if (k < bk && Math.abs(h.x - s.x) < L.cw * 3.5) { bk = k; hb = h; } } if (hb) { const mh = maxHp(hb); hb.hp = Math.min(mh, hb.hp + mh * 0.07); hb.healT = 0.6; S.stats.tlHeal = (S.stats.tlHeal || 0) + 1; } } // Cây hồi máu tướng gần
@@ -3371,7 +3373,7 @@ function drawEnemy(e) {
   ctx.globalAlpha = 1;
   if (e.slowAmt > 0 || e.root > 0 || e.sh > 0 || e.stun > 0) {
     if (e.slowAmt > 0) { ctx.globalCompositeOperation = 'lighter'; glow('ice', x, y - h * 0.3, h * 0.42, 0.4); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; }
-    if (e.frz > 0 && (IMG.khoi_bang || lazy('khoi_bang'))) { const kb = IMG.khoi_bang, w = Math.max(64, h * 0.86), hh2 = Math.max(h * 1.12, w * 1.1); ctx.globalAlpha = 0.56; ctx.drawImage(kb, x - w / 2, y + 8 - hh2, w, hh2); ctx.globalAlpha = 1; } /* 04/12 (chủ dự án: hiệu ứng đóng băng khá xấu): khối băng do Codex vẽ (a/khoi_bang) trùm lên quái, thay hình ngũ giác vẽ bằng mã */
+    if (e.frz > 0 && (IMG.khoi_bang || lazy('khoi_bang'))) { iceBits(IMG.khoi_bang, x, y, h); } /* 04/12 (chủ dự án: nên làm các MẢNH BĂNG bám vào quái): không trùm cả khối, chỉ các mảnh băng nhỏ bám ở chân, vai, lưng + ánh xanh */ /* 04/12 (chủ dự án: hiệu ứng đóng băng khá xấu): khối băng do Codex vẽ (a/khoi_bang) trùm lên quái, thay hình ngũ giác vẽ bằng mã */
     else if (e.frz > 0) { const w = h * 0.62; ctx.globalAlpha = 0.5; ctx.fillStyle = '#bfeeff'; ctx.beginPath(); ctx.moveTo(x - w / 2, y + 2); ctx.lineTo(x - w * 0.42, y - h * 0.8); ctx.lineTo(x - w * 0.1, y - h * 1.02); ctx.lineTo(x + w * 0.36, y - h * 0.86); ctx.lineTo(x + w / 2, y + 2); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 0.9; ctx.strokeStyle = '#f4fdff'; ctx.lineWidth = 2.5; ctx.stroke(); ctx.globalAlpha = 1; } // đóng băng: khối băng trùm lên quái
     if (e.root > 0) { ctx.strokeStyle = '#4fae3a'; ctx.lineWidth = 4; ctx.beginPath(); for (let k = -1; k <= 1; k++) { ctx.moveTo(x + k * 14, y + 2); ctx.quadraticCurveTo(x + k * 22, y - 18, x + k * 6, y - 30); } ctx.stroke(); }
     if (e.sh > 0) { ctx.strokeStyle = 'rgba(210,225,255,.8)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x - h * 0.2, y - h * 0.45, h * 0.42, 2.2, 4.1); ctx.stroke(); }
@@ -3782,7 +3784,7 @@ function statusFx(o, x, y, hh) { // trạng thái trên quân mình: đang cháy
   if (o.bnT > 0) flameFx(x, y, hh * 0.3);
   if (o.frz > 0) {
     const w = hh * 0.62, st = o.stone;
-    if (!st && (IMG.khoi_bang || lazy('khoi_bang'))) { const kb = IMG.khoi_bang, w2 = Math.max(70, hh * 0.86), h2 = hh * 1.12; ctx.globalAlpha = 0.56; ctx.drawImage(kb, x - w2 / 2, y + 8 - h2, w2, h2); ctx.globalAlpha = 1; } /* 04/12: tướng bị đóng băng cũng dùng khối băng Codex vẽ */
+    if (!st && (IMG.khoi_bang || lazy('khoi_bang'))) { iceBits(IMG.khoi_bang, x, y, hh); } /* 04/12: tướng bị đóng băng cũng dùng khối băng Codex vẽ */
     else if (!st) { /* GD VÒNG 15 (C8): khối băng rõ là BĂNG (xanh lam, mặt cắt, lấp lánh), không còn tấm kính trắng mờ hình người */ ctx.globalCompositeOperation = 'lighter'; glow('ice', x, y - hh * 0.45, hh * 0.6, 0.35); ctx.globalCompositeOperation = 'source-over'; const gi = ctx.createLinearGradient(x - w / 2, y - hh, x + w / 2, y); gi.addColorStop(0, 'rgba(150,225,255,.62)'); gi.addColorStop(0.5, 'rgba(70,160,240,.42)'); gi.addColorStop(1, 'rgba(160,235,255,.6)'); ctx.globalAlpha = 1; ctx.fillStyle = gi; ctx.beginPath(); ctx.moveTo(x - w / 2, y + 2); ctx.lineTo(x - w * 0.46, y - hh * 0.62); ctx.lineTo(x - w * 0.18, y - hh * 0.98); ctx.lineTo(x + w * 0.22, y - hh * 0.9); ctx.lineTo(x + w * 0.48, y - hh * 0.56); ctx.lineTo(x + w / 2, y + 2); ctx.closePath(); ctx.fill(); ctx.strokeStyle = '#1e5a9a'; ctx.lineWidth = 4; ctx.stroke(); ctx.strokeStyle = '#e8fbff'; ctx.lineWidth = 2; ctx.stroke(); ctx.globalAlpha = 0.75; ctx.beginPath(); ctx.moveTo(x - w * 0.18, y - hh * 0.98); ctx.lineTo(x - w * 0.05, y - hh * 0.4); ctx.lineTo(x - w / 2, y + 2); ctx.moveTo(x - w * 0.05, y - hh * 0.4); ctx.lineTo(x + w * 0.48, y - hh * 0.56); ctx.stroke(); ctx.globalAlpha = 1; sparkStar(x - w * 0.24, y - hh * 0.7 + 3 * Math.sin(vt * 5 + x), 7, '#ffffff'); sparkStar(x + w * 0.26, y - hh * 0.3, 5, '#d8f6ff'); }
     const k = clamp(o.frz / (st ? 4 : 2), 0, 1), ry = y - hh - 14; ctx.fillStyle = 'rgba(20,10,20,.8)'; ctx.beginPath(); ctx.arc(x, ry, 11, 0, 7); ctx.fill(); ctx.strokeStyle = st ? '#d8d0c0' : '#9fe4ff'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(x, ry, 8, -1.5708, -1.5708 + 6.2832 * k); ctx.stroke(); // vòng đếm tới lúc thoát
     if (o.hero) { const sl = st ? 'STONE' : 'FROZEN'; ctx.font = font(18); const lw = ctx.measureText(sl).width + 22, ly = Math.max(L.topH + 16, ry - 28); ctx.fillStyle = st ? 'rgba(60,52,40,.92)' : 'rgba(14,44,84,.92)'; rrp(ctx, x - lw / 2, ly - 13, lw, 26, 13); ctx.fill(); ctx.strokeStyle = st ? '#d8d0c0' : '#9fe4ff'; ctx.lineWidth = 2; ctx.stroke(); txt(sl, x, ly + 1, 18, st ? '#f0e8d8' : '#dff6ff', 'center', 0); o._stLab = [x, ly, lw / 2, 13]; } /* VÒNG 20 (A6): mỗi tướng MỘT chỗ nhãn trạng thái cố định trên đầu, ghi đủ chữ; số sát thương tránh chỗ này (text) */
@@ -4004,6 +4006,7 @@ function pill(r, icon, val, c) {
   glass3(r[0], r[1], r[2], r[3], r[3] / 2); // GIAO DIỆN HƯỚNG 3: viên kính tối
   icon(r[0] + 24, r[1] + r[3] / 2); txt3(val, r[0] + 50, r[1] + r[3] / 2 + 1, 25, c || '#fff', 'left');
 }
+function iceBits(kb, x, y, h) { ctx.globalCompositeOperation = 'lighter'; glow('ice', x, y - h * 0.45, h * 0.6, 0.3); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 0.95; for (const [ox, oy, sz, fl] of [[-0.3, 0.03, 0.4, 0], [0.28, 0.05, 0.36, 1], [0, 0.07, 0.3, 0], [0.24, -0.5, 0.24, 1], [-0.26, -0.42, 0.22, 0], [0.02, -0.8, 0.18, 1]]) { const w = Math.max(14, h * sz * 0.74), hh = w * kb.height / kb.width, px = x + ox * h, py = y + oy * h; if (fl) { ctx.save(); ctx.translate(px, 0); ctx.scale(-1, 1); ctx.drawImage(kb, -w / 2, py - hh, w, hh); ctx.restore(); } else ctx.drawImage(kb, px - w / 2, py - hh, w, hh); } ctx.globalAlpha = 1; }
 function iconBait(x, y, s) { { const mi = IMG.moi_thit || lazy('moi_thit'); if (mi) { const w = 36 * s, hh = w * mi.height / mi.width; ctx.drawImage(mi, x - w / 2, y + 2 - hh / 2, w, hh); return; } } /* 04/12 (chủ dự án: icon đùi gà cũng cần vẽ lại): hình Codex vẽ a/moi_thit; chưa tải xong thì vẽ tạm bằng mã */ // 04/12 (chủ dự án: mồi nhử nên làm icon dễ hiểu hơn): ĐÙI THỊT NƯỚNG có xương + 3 làn khói thơm (thay viên pha lê cam khó hiểu)
   ctx.save(); ctx.translate(x, y + 2); ctx.scale(s, s); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
   ctx.save(); ctx.rotate(-0.6); ctx.strokeStyle = '#2a120a'; ctx.lineWidth = 2.5;
@@ -4790,7 +4793,7 @@ function draw() {
   let sx = 0, sy = 0; if (shakeT > 0 && !(S && S.pause && scene === 'play')) { /* 03/12 (chủ dự án: bảng tạm dừng rung quá): đang tạm dừng thì không rung màn hình */ sx = (Math.random() - 0.5) * shakeA; sy = (Math.random() - 0.5) * shakeA; }
   ctx.setTransform(sc, 0, 0, sc, ox + sx * sc, oy + sy * sc);
   ctx.save(); ctx.beginPath(); ctx.rect(-EX - 1, 0, W + 2 * EX + 2, H); ctx.clip();
-  if (scene === 'load') drawLoad(); else if (scene === 'menu') { drawMenu(); ctx.globalAlpha = 0.55; txt('build 04/12 01:40', W - 8, H - 9, 13, '#d8ccec', 'right', 0); ctx.globalAlpha = 1; /* DẤU BẢN: đổi mỗi lần đẩy lên web (để chủ dự án biết đang chơi bản nào) */ } else if (scene === 'team') drawTeam(); else if (scene === 'map') LV50.draw(); else { drawGame(); if (scene === 'end') drawEnd(); else if (S && S.rdy) { ctx.fillStyle = 'rgba(10,4,18,.55)'; ctx.fillRect(-EX, 0, W + 2 * EX, H); txt('Get ready...', W / 2, H / 2 - 20, 46, '#ffe46a', 'center', '#3a1a08'); } }
+  if (scene === 'load') drawLoad(); else if (scene === 'menu') { drawMenu(); ctx.globalAlpha = 0.55; txt('build 04/12 01:42', W - 8, H - 9, 13, '#d8ccec', 'right', 0); ctx.globalAlpha = 1; /* DẤU BẢN: đổi mỗi lần đẩy lên web (để chủ dự án biết đang chơi bản nào) */ } else if (scene === 'team') drawTeam(); else if (scene === 'map') LV50.draw(); else { drawGame(); if (scene === 'end') drawEnd(); else if (S && S.rdy) { ctx.fillStyle = 'rgba(10,4,18,.55)'; ctx.fillRect(-EX, 0, W + 2 * EX, H); txt('Get ready...', W / 2, H / 2 - 20, 46, '#ffe46a', 'center', '#3a1a08'); } }
   if (codex) drawCodex();
   if (HEROV) drawHeroes(); if (SHOPV) drawShop(); if (UNLV) drawUnlock(); // KIM CƯƠNG: kho tướng, cửa hàng, hoạt cảnh mở khoá nằm trên cùng
   ctx.restore();
