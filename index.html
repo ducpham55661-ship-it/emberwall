@@ -2236,7 +2236,7 @@ function evoTick(dt) { // chạy theo giờ thật (không bị làm chậm)
   if (p < 0.3 && E.t >= 0.3) { flash(0.14); shake(0.3, 6); confetti(h.x, h.y - 80); burst(h.x, h.y - 60, '#fff6c0', 50, 380, 1); burst(h.x, h.y - 60, EL[HERO[h.id].el].c, 24, 300, 0); ring(h.x, h.y - 10, 'gold', 20, 320, 0.8, 14); ring(h.x, h.y - 10, 'white', 10, 200, 0.5, 8); fxo('rune', h.x, h.y, 1.4, 260); boom(0.5, 0.16, 900); }
   if (E.t > 1.2) S.evo = null; /* VÒNG 12 (A3): EVOLVED chỉ còn dải nhỏ trên đầu tướng 1,2 giây */
 }
-function fxGate(e) { if (NOFX) return; fxo('flash', L.loseX + 10, e.y - 40, 0.25, 70, 0, 0, 0, 'gold'); ring(L.loseX + 6, e.y - 30, 'gold', 8, 70, 0.3, 6); if (!(S.danger && S.time < S.danger.until)) banner('PUSHED BACK!', '#ffe8a0', 1.2); text(e.x + 50, e.y - e.h - 6, 'SHIELD', '#bfeeff', 20, 0.8); /* VÒNG 13 (C4): vào làn, gộp, không chồng */ boom(0.12, 0.07, 700); }
+function fxGate(e) { if (NOFX) return; { const P = ATKP[e.t] || ATKP.goblin; if (BITES.length < 40) BITES.push({ x: L.loseX + 14, y: e.y - e.h * (P.m === 'slam' ? 0.12 : 0.52), t: 0, m: P.m, s: 1.2, dir: -1, c: '#bfeeff' }); } /* 04/12: quái vồ vào khiên cổng thì có vết vồ */ fxo('flash', L.loseX + 10, e.y - 40, 0.25, 70, 0, 0, 0, 'gold'); ring(L.loseX + 6, e.y - 30, 'gold', 8, 70, 0.3, 6); if (!(S.danger && S.time < S.danger.until)) banner('PUSHED BACK!', '#ffe8a0', 1.2); text(e.x + 50, e.y - e.h - 6, 'SHIELD', '#bfeeff', 20, 0.8); /* VÒNG 13 (C4): vào làn, gộp, không chồng */ boom(0.12, 0.07, 700); }
 function pressSpawn(WV, s) { // VÒNG 11 (A3): TOÁN DỒN ÉP: con đầu tiên chọn 2 hàng liền nhau đang YẾU nhất (hàng 1-6), cả bầy dồn vào đó, máu lì theo sức đội
   const PR = S.LV.press[S.wave - 1]; if (!WV.prRows || !WV.prGo) { WV.prGo = 1; if (WV.prRows) { banner('HORDE PUSH: ' + prTxt(WV, PR) + '!', '#ff7a5a', 3); S.stats.press = (S.stats.press || 0) + 1; } else pressRows(WV, PR, 0); }
   const nr = WV.prRows.length, i = WV.prI++, e = spawnEnemy(s.type, mapRow(WV.prRows[i % nr]), L.spawnX + Math.floor(i / nr) * 38 + rnd() * 10); if (e) { e.hp = e.max = e.max * PR.hp * clamp(teamPw() / (S.LV.ref * (S.LV.raidRef || 1.2)), 1, 3); e.press = 1; if (PR.run) e.raid = 1; } }
@@ -2332,7 +2332,7 @@ function fxDeath(e) {
   if (e.d.boss) { shake(0.6, 10); flash(0.25); boom(0.7, 0.2, 700); musCue('c-trum-ha', 0.3); banner(bossNm(e).toUpperCase() + ' DEFEATED!'); }
   else if (vt - deathSnd > 0.07) { deathSnd = vt; beep(160 + vr() * 60, 0.07, 0, 'square', 0.025); }
 }
-function fxBreach(e) { redA = 1; shake(0.3, 7); text(170, e.y - 70, '-' + e.d.loss, '#ff5a6a', 34, 1.1); beep(140, 0.2, 0, 'sawtooth', 0.07); }
+function fxBreach(e) { { const P = ATKP[e.t] || ATKP.goblin; if (BITES.length < 40) BITES.push({ x: L.loseX + 10, y: e.y - e.h * (P.m === 'slam' ? 0.12 : 0.52), t: 0, m: P.m, s: e.d.boss ? 2.2 : 1.5, dir: -1, c: '#ff8a8a' }); fxo('flash', L.loseX + 6, e.y - 40, 0.3, 90, 0, 0, 0, 'red'); } /* 04/12: quái đập vào thành: vết vuốt / cắn to + loé đỏ ở cổng */ redA = 1; shake(0.3, 7); text(170, e.y - 70, '-' + e.d.loss, '#ff5a6a', 34, 1.1); beep(140, 0.2, 0, 'sawtooth', 0.07); }
 function fxWard(row) {
   const y = footY(row) - 40; fxo('beam', L.wardX, y, 0.6, L.wardX, 1290, 0, 0, 'violet'); shake(0.3, 6); flash(0.12, '200,160,255');
   for (let i = 0; i < 26; i++) part(L.x0 + vr() * (L.x1 - L.x0), y + (vr() - 0.5) * 50, 200 + vr() * 300, (vr() - 0.5) * 80, 0.5 + vr() * 0.4, 2 + vr() * 3, '#d6b0ff', 0, 1);
@@ -2413,6 +2413,7 @@ function fxRaid(row) { text(1130, footY(row) - 60, 'RAID!', '#ff6a5a', 30, 1.4);
 const ATKP = { // VÒNG 7: nhịp ra đòn từng loại quái (px): b = lùi lấy đà, l = chồm tới, up = nhấc người lúc lấy đà, top = ngả đầu, sh = rung trước khi vồ, m = kiểu vết: bite (răng), claw (3 vết vuốt), slam (vòng nện đất)
   goblin: { b: 9, l: 18, up: 0, top: 0.05, m: 'claw' }, shroom: { b: 7, l: 20, up: 12, top: 0.08, m: 'bite' }, golem: { b: 8, l: 16, up: 14, top: 0.04, sh: 1, m: 'slam' }, imp: { b: 8, l: 20, up: 4, top: 0.08, m: 'claw' }, yeti: { b: 14, l: 24, up: 8, top: 0.12, sh: 1, m: 'bite' },
   shield: { b: 12, l: 22, up: 0, top: 0.03, m: 'slam' }, ogre: { b: 18, l: 34, up: 10, top: 0.1, sh: 1, m: 'claw' }, spark: { b: 10, l: 20, up: 4, top: 0.08, m: 'claw' }, moss: { b: 10, l: 20, up: 8, top: 0.08, m: 'bite' }, chest: { b: 0, l: 0, up: 0, top: 0, m: 'bite' } };
+for (const q in ATKP) { const P = ATKP[q]; P.b = Math.round(P.b * 1.6); P.l = Math.round(P.l * 1.7); P.up = Math.round((P.up || 0) * 1.4); P.top = (P.top || 0) * 1.5; } /* 04/12 (chủ dự án: quái cũng không thấy hành động đánh hoặc tung chiêu nào): cú vồ của quái rõ hơn: lùi lấy đà x1,6, chồm tới x1,7 */
 const BITES = []; // vết cắn / vuốt / nện đất ở chỗ quái vồ trúng, sống 0,32 giây
 function fxBite(e) { if (NOFX) return; const P = ATKP[e.t] || ATKP.goblin, dir = e.lure && e.lure.x > e.x ? 1 : -1, big = e.d.boss ? 1.9 : 1; if (BITES.length < 40) BITES.push({ x: e.x + dir * (e.d.boss ? 62 : 30) + (e.sprd || 0), y: e.y - e.h * (P.m === 'slam' ? 0.12 : 0.52), t: 0, m: P.m, s: big, dir, c: e.d.el ? EL[e.d.el].c2 : '#ffffff' }); part(e.x + dir * 26, e.y - e.h * 0.55, dir * 60, -40, 0.25, 3, '#ffffff', 200, 2); part(e.x + dir * 30, e.y - e.h * 0.45, dir * 70, 20, 0.25, 2.5, '#ffd0d0', 200, 2); if (e.d.boss) shake(0.14, 5); }
 function drawBites(dt) { // vết vồ: răng cắn (hai cung răng khép lại), vuốt (3 vạch chéo loé rồi mờ), nện (vòng bụi toả ra); trùm to gần gấp đôi
@@ -2489,10 +2490,16 @@ function tinted(n, key, col, a, mode) { // bản tô màu của một ảnh, là
   c.src = im; return TINT[k] = c;
 }
 function starPath(g, x, y, r) { g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i & 1 ? r * 0.45 : r; g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } g.closePath(); }
-function padlock(x, y, k) { // ổ khoá (slot đội hình chưa mở): hình the_khoa của phòng hình nếu đã có trong khung.json, không thì hình lock sẵn có, không nữa thì vẽ bằng mã
-  if (KH.the_khoa && !IMG.the_khoa) lazy('the_khoa'); if (drawImgH(ctx, IMG.the_khoa ? 'the_khoa' : 'lock', x, y + 20 * k, 40 * k)) return;
-  ctx.strokeStyle = '#cfc3da'; ctx.lineWidth = 5 * k; ctx.beginPath(); ctx.arc(x, y - 6 * k, 9 * k, 3.1416, 0); ctx.lineTo(x + 9 * k, y); ctx.moveTo(x - 9 * k, y - 6 * k); ctx.lineTo(x - 9 * k, y); ctx.stroke();
-  ctx.fillStyle = '#f0b83a'; rrp(ctx, x - 15 * k, y - 2 * k, 30 * k, 22 * k, 5 * k); ctx.fill(); ctx.strokeStyle = '#5a3208'; ctx.lineWidth = 2.5; ctx.stroke(); ctx.fillStyle = '#5a3208'; ctx.beginPath(); ctx.arc(x, y + 7 * k, 3.4 * k, 0, 7); ctx.fill(); ctx.fillRect(x - 1.5 * k, y + 8 * k, 3 * k, 7 * k);
+function padlock(x, y, k) { // 04/12 (chủ dự án: icon khoá bị xấu): ổ khoá vẽ bằng mã cho sạch nét: đế tròn tối, quai bạc dày, thân vàng có bóng, lỗ khoá rõ; ảnh cũ chỉ dùng khi vẽ thật to (cảnh mở khoá)
+  if (k >= 1.6) { if (KH.the_khoa && !IMG.the_khoa) lazy('the_khoa'); if (drawImgH(ctx, IMG.the_khoa ? 'the_khoa' : 'lock', x, y + 20 * k, 40 * k)) return; }
+  ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  if (k < 1.2) { ctx.fillStyle = 'rgba(12,8,22,.82)'; ctx.beginPath(); ctx.arc(0, 2, 23, 0, 7); ctx.fill(); ctx.strokeStyle = 'rgba(255,220,120,.85)'; ctx.lineWidth = 2.2 / k; ctx.stroke(); }
+  ctx.strokeStyle = '#3a2a3e'; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(-8, 0); ctx.lineTo(-8, -7); ctx.arc(0, -7, 8, 3.1416, 0); ctx.lineTo(8, 0); ctx.stroke();
+  ctx.strokeStyle = '#e8e4f0'; ctx.lineWidth = 5; ctx.stroke();
+  const g = ctx.createLinearGradient(0, -2, 0, 18); g.addColorStop(0, '#ffe07a'); g.addColorStop(1, '#e09a1c'); ctx.fillStyle = g; rrp(ctx, -13, -2, 26, 19, 5); ctx.fill(); ctx.strokeStyle = '#5a3208'; ctx.lineWidth = 2.4; ctx.stroke();
+  ctx.fillStyle = 'rgba(255,255,255,.55)'; rrp(ctx, -10, 0, 20, 4, 2); ctx.fill();
+  ctx.fillStyle = '#4a2606'; ctx.beginPath(); ctx.arc(0, 6, 3.2, 0, 7); ctx.fill(); ctx.beginPath(); ctx.moveTo(-1.8, 7); ctx.lineTo(1.8, 7); ctx.lineTo(1.2, 13); ctx.lineTo(-1.2, 13); ctx.closePath(); ctx.fill();
+  ctx.restore();
 }
 function stars(x, y, n, r, dim) { for (let i = 0; i < n; i++) { const sx = x + (i - (n - 1) / 2) * r * 2.1; starPath(ctx, sx, y, r); ctx.fillStyle = dim ? '#5a4a52' : '#ffd93a'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#3a1c10'; ctx.stroke(); } }
 function heart(x, y, r, c) { ctx.beginPath(); ctx.moveTo(x, y + r * 0.9); ctx.bezierCurveTo(x - r * 1.5, y - r * 0.1, x - r * 0.8, y - r * 1.2, x, y - r * 0.35); ctx.bezierCurveTo(x + r * 0.8, y - r * 1.2, x + r * 1.5, y - r * 0.1, x, y + r * 0.9); ctx.fillStyle = c; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#3a0c18'; ctx.stroke(); }
@@ -4799,7 +4806,7 @@ function draw() {
   let sx = 0, sy = 0; if (shakeT > 0 && !(S && S.pause && scene === 'play')) { /* 03/12 (chủ dự án: bảng tạm dừng rung quá): đang tạm dừng thì không rung màn hình */ sx = (Math.random() - 0.5) * shakeA; sy = (Math.random() - 0.5) * shakeA; }
   ctx.setTransform(sc, 0, 0, sc, ox + sx * sc, oy + sy * sc);
   ctx.save(); ctx.beginPath(); ctx.rect(-EX - 1, 0, W + 2 * EX + 2, H); ctx.clip();
-  if (scene === 'load') drawLoad(); else if (scene === 'menu') { drawMenu(); ctx.globalAlpha = 0.55; txt('build 04/12 02:43', W - 8, H - 9, 13, '#d8ccec', 'right', 0); ctx.globalAlpha = 1; /* DẤU BẢN: đổi mỗi lần đẩy lên web (để chủ dự án biết đang chơi bản nào) */ } else if (scene === 'team') drawTeam(); else if (scene === 'map') LV50.draw(); else { drawGame(); if (scene === 'end') drawEnd(); else if (S && S.rdy) { ctx.fillStyle = 'rgba(10,4,18,.55)'; ctx.fillRect(-EX, 0, W + 2 * EX, H); txt('Get ready...', W / 2, H / 2 - 20, 46, '#ffe46a', 'center', '#3a1a08'); } }
+  if (scene === 'load') drawLoad(); else if (scene === 'menu') { drawMenu(); ctx.globalAlpha = 0.55; txt('build 04/12 02:46', W - 8, H - 9, 13, '#d8ccec', 'right', 0); ctx.globalAlpha = 1; /* DẤU BẢN: đổi mỗi lần đẩy lên web (để chủ dự án biết đang chơi bản nào) */ } else if (scene === 'team') drawTeam(); else if (scene === 'map') LV50.draw(); else { drawGame(); if (scene === 'end') drawEnd(); else if (S && S.rdy) { ctx.fillStyle = 'rgba(10,4,18,.55)'; ctx.fillRect(-EX, 0, W + 2 * EX, H); txt('Get ready...', W / 2, H / 2 - 20, 46, '#ffe46a', 'center', '#3a1a08'); } }
   if (codex) drawCodex();
   if (HEROV) drawHeroes(); if (SHOPV) drawShop(); if (UNLV) drawUnlock(); // KIM CƯƠNG: kho tướng, cửa hàng, hoạt cảnh mở khoá nằm trên cùng
   ctx.restore();
