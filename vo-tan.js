@@ -49,20 +49,15 @@
     const x = 78, y = 152, w = 206, h = 58, on = unlocked(), v = st();
     if (on) solid3(x, y, w, h, 22, '#b06aff', '#5a2aa8'); else solid3(x, y, w, h, 22, '#7a7090', '#3a3448');
     inf(x + 36, y + h / 2, 1, on ? '#ffe46a' : '#c8c0d8');
-    txt3('ENDLESS', x + 126, y + (on && v.best ? 22 : h / 2), 23, on ? '#fff' : '#d8d0e8', 'center', 140);
+    txt3('ENDLESS', on ? x + 126 : x + 110, y + (on && v.best ? 22 : h / 2), on ? 23 : 21, on ? '#fff' : '#d8d0e8', 'center', on ? 140 : 96); /* GD VÒNG 18 (C5): đang khoá thì chữ dời trái, ổ khoá đứng riêng ở mép phải nút (không đè chữ) */
     if (on && v.best) txt3('Best: wave ' + v.best, x + 126, y + 44, 16, '#ffe8a0', 'center', 140);
-    if (!on) lock(x + w - 18, y + 12);
+    if (!on) lock(x + w - 22, y + h / 2 + 3);
     E.ui.btn = [x - 4, y - 4, w + 8, h + 8];
   }
-  function drawRes() {
-    const R = S.vt; if (!R) return; R.t += 1 / 60; const a = Math.min(1, R.t * 3), x = W / 2 - 260, y = 8, w = 520, h = 62, dbl = R.gems > 0 && !R.dbl && window.GC && GC.ad && GC.adsOk && GC.adsOk(), mw = w - (dbl ? 196 : 80);
-    ctx.globalAlpha = a; ctx.fillStyle = 'rgba(30,10,50,.92)'; rrp(ctx, x, y, w, h, 18); ctx.fill(); ctx.strokeStyle = R.nb ? '#ffd86a' : '#b06aff'; ctx.lineWidth = 3; ctx.stroke();
-    inf(x + 34, y + h / 2, 0.9, '#ffe46a');
-    txt3((R.nb ? 'NEW RECORD! ' : '') + 'Wave ' + R.cl + '   Best ' + R.best, x + 64, y + 22, 21, R.nb ? '#ffe46a' : '#fff', 'left', mw);
-    // VÒNG 17: quảng cáo thưởng tự nguyện x2 kim cương Endless (ngoài CrazyGames tự ẩn)
-    txt3(R.gems > 0 ? '+' + R.gems + ' gems' + (R.dbl ? ' x2!' : '  (every ' + STEP + ' waves: +' + GEM + ')') : 'Clear ' + STEP + ' waves for +' + GEM + ' gems', x + 64, y + 45, 16, '#cfe8ff', 'left', mw);
-    if (dbl) { const bx = x + w - 124, by = y + 11; solid3(bx, by, 112, 40, 16, '#7dea6a', '#2f9a3a'); txt3('x2 gems', bx + 42, by + 21, 18, '#fff', 'center', 66); try { GC.adTag(bx + 92, by + 6); } catch (e) { } E.ui.dbl = [bx - 4, by - 4, 116, 48]; } else E.ui.dbl = null;
-    ctx.globalAlpha = 1;
+  function drawRes() { // GD VÒNG 18 (C4): tiêu đề WAVE N REACHED, dòng kỷ lục và ô kim cương tổng do index.html vẽ (không còn bảng đè lên HUD); ở đây chỉ còn nút x2 kim cương (quảng cáo thưởng tự nguyện) cạnh ô kim cương
+    const R = S.vt; if (!R) return; R.t += 1 / 60; const a = Math.min(1, R.t * 3), dbl = R.gems > 0 && !R.dbl && window.GC && GC.ad && GC.adsOk && GC.adsOk();
+    if (!dbl) { E.ui.dbl = null; return; }
+    ctx.globalAlpha = a; const bx = W / 2 + 226, by = 420; solid3(bx, by, 120, 42, 16, '#7dea6a', '#2f9a3a'); txt3('x2 gems', bx + 46, by + 22, 19, '#fff', 'center', 74); try { GC.adTag(bx + 100, by + 6); } catch (e) { } E.ui.dbl = [bx - 4, by - 4, 128, 50]; ctx.globalAlpha = 1;
   }
   const _draw = window.draw;
   window.draw = function () {
