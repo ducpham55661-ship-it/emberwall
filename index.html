@@ -211,6 +211,7 @@ if (window.LV50 && LV50.ZONES) { const Z = LV50.ZONES, ad = (z, t, w) => { if (Z
   nb('z9boss', { img: 'trum9', pose: 'trum9_dap', el: 'earth', p2: 1, p2skin: 1, h: 196 }, ['Crystal Crusher', 'Boss (Earth): use Nature. Angry at half health: crystal skin, only counters and crits hit hard']); }
 // VÒNG 18 (nội dung, D1): MỖI VÙNG 11-20 MỘT QUÁI CHỦ ĐẠO RIÊNG (hình sẵn có pha màu riêng + cơ chế riêng + lời giải riêng, Sổ tay, thẻ NEW) và TRÙM NHIỀU PHA vùng 8, 10-20 (pha 2 mỗi trùm một nét riêng, trùm vùng 20 thêm pha 3 FINAL FURY). Cờ zm: quái có cơ chế vòng 18 (zTick / zPre / zHit / zDraw)
 const ZMON = { // khoá: [chỉ số vùng, EN, MON, Sổ tay [làm gì, mạnh trước gì, hệ, sợ gì, hệ], add [đợt ra, trọng số]]
+  gremlin: [7, { hp: 70, spd: 0.48, el: 'ice', dmg: 8, gold: 2, h: 88, loss: 1, img: 'yeti', tint: ['#7ad8ff', 0.5], fburst: 1 }, ['Frost Gremlin', 'Bursts into ice when beaten: Fire melts it safely'], ['Beaten: freezes heroes right next to it', 'Fighters in the front row', null, 'Fire heroes, archers from far away', 'fire'], [1, 0.5]], // VÒNG 19 (nội dung, D2): quái chủ đạo vùng 8 Blizzard Pass
   drummer: [10, { hp: 90, spd: 0.42, el: null, dmg: 8, gold: 3, h: 96, loss: 1, img: 'goblin', tint: ['#ff3a2a', 0.5], drum: 1 }, ['Goblin Drummer', 'Its drum speeds up the pack: hit it first'], ['Drums: monsters near it run faster', 'Slow teams, lone shooters', null, 'Archers first, stuns stop the drum', null], [1, 0.6]],
   sporer: [11, { hp: 70, spd: 0.5, el: 'nature', dmg: 7, gold: 2, h: 90, loss: 1, img: 'shroom', tint: ['#20d8c8', 0.6], spore: 1 }, ['Spore Puff', 'Heals the pack when beaten: Water freezes spores'], ['Beaten: spores heal monsters near it', 'Earth heroes, slow single hits', 'earth', 'Fire heroes; Water freezes spores', 'fire'], [1, 0.6]],
   shellbk: [12, { hp: 150, spd: 0.32, el: 'ice', dmg: 12, gold: 4, h: 92, loss: 2, img: 'quai_bo', tint: ['#9ad8ff', 0.6], ishell: 0.5 }, ['Frost Shellback', 'Ice shell: crack it with Fire, then use Storm'], ['Ice shell soaks up hits', 'Weak hits, Fire on its body', 'fire', 'Fire cracks the shell, then Storm', 'fire'], [1, 0.6]],
@@ -224,17 +225,17 @@ const ZMON = { // khoá: [chỉ số vùng, EN, MON, Sổ tay [làm gì, mạnh 
 };
 const ZBP = { // TRÙM NHIỀU PHA: [thêm vào EN, nét pha 2 (lời), Sổ tay [làm gì, mạnh trước gì]]
   z8boss: [{ p2frz: 1 }, 'freezes 2 heroes', ['Boss: freezes 2 heroes when angry', 'Your strongest heroes']],
-  z10boss: [{ p2call: 'sapper' }, 'calls Blast Sappers', ['Boss: calls Blast Sappers when angry', 'Fences, weapons']],
-  z11boss: [{ p2call: 'drummer' }, 'calls Drummers', ['Boss: calls Goblin Drummers when angry', 'Slow teams']],
+  z10boss: [{ p2call: 'sapper' }, 'calls Rust Gnawers', ['Boss: calls Rust Gnawers when angry', 'Fences, weapons']],
+  z11boss: [{ p2call: 'drummer' }, 'calls War Hounds', ['Boss: calls War Hounds when angry', 'Slow teams']],
   z12boss: [{}, 'calls Bog Lurkers', ['Boss: calls Bog Lurkers when angry', 'Heroes standing alone']],
   z13boss: [{ p2shell: 0.25 }, 'grows an ice shell', ['Boss: grows an ice shell when angry', 'Weak hits']],
   z14boss: [{ p2harden: 1 }, 'hardens, Water cools it', ['Boss: hardens with every hit when angry', 'Many small hits']],
-  z15boss: [{ p2call: 'rod' }, 'calls Volt Eaters', ['Boss: calls Volt Eaters when angry', 'Storm heroes']],
+  z15boss: [{ p2call: 'rod' }, 'calls Thunder Rams', ['Boss: calls Thunder Rams when angry', 'Storm heroes']],
   z16boss: [{ p2ghost: 1 }, 'turns into a ghost', ['Boss: turns into a ghost when angry', 'Crossbow, traps, pets']],
   z17boss: [{ p2regrow: 1 }, 'regrows, keep it burning', ['Boss: regrows when angry', 'Teams that hit and stop']],
-  z18boss: [{ p2frz: 1, p2call: 'hopper' }, 'freezes 2 heroes, calls Hoppers', ['Boss: freezes 2 heroes, calls Hoppers', 'Your strongest heroes']],
-  z19boss: [{ p2call: 'obsid' }, 'calls Obsidian Brutes', ['Boss: calls Obsidian Brutes when angry', 'Many small hits']],
-  z20boss: [{ p2call: 'banner', p3: 'drummer' }, 'calls Bannermen, then FINAL FURY', ['Boss: 3 phases, Final Fury at 30%', 'Every kind of team']],
+  z18boss: [{ p2frz: 1, p2call: 'hopper' }, 'freezes 2 heroes, calls Aurora Walruses', ['Boss: freezes 2 heroes, calls Aurora Walruses', 'Your strongest heroes']],
+  z19boss: [{ p2call: 'obsid' }, 'calls Magma Slugs', ['Boss: calls Magma Slugs when angry', 'Many small hits']],
+  z20boss: [{ p2call: 'banner', p3: 'drummer' }, 'calls Horde Trolls, then FINAL FURY', ['Boss: 3 phases, Final Fury at 30%', 'Every kind of team']],
 };
 const ZCX = {}, ZCXL = [];
 { const ctrOf = el => { for (const k in EL) if (EL[k].beats === el) return k; return null; };
@@ -242,10 +243,30 @@ const ZCX = {}, ZCXL = [];
     if (window.LV50 && LV50.ZONES && LV50.ZONES[z] && !(typeof location !== 'undefined' && /noz18/.test(location.search)) /* so A/B: TUNE=noz18 tắt quái vòng 18 */) { const Z = LV50.ZONES[z]; Z.add = Object.assign({}, Z.add, { [k]: add }); if (!/noznw/.test(location.search)) Z.nw = k; } }
   for (const k in ZBP) { if (!EN[k]) continue; const [o, s, cx] = ZBP[k], el = EN[k].el, c = el && ctrOf(el); EN[k] = Object.assign({}, EN[k], { p2: 1, zm: 1 }, o);
     const nm = (MON[k] || [k])[0]; MON[k] = [nm, (c ? 'Use ' + EL[c].name + '. ' : '') + 'Angry: ' + s]; ZCX[k] = [cx[0], cx[1], null, c ? EL[c].name + ' heroes, stuns while it casts' : 'Stuns while it casts', c || null]; ZCXL.push(k); } }
+// VÒNG 19 (nội dung, D2): quái chủ đạo vùng 8, 11-20 có HÌNH RIÊNG (quai_zN, đứng + 4 khung đi, phòng hình tự duyệt vòng 19 / 19b). Giữ cơ chế vòng 18, đổi tên + lời cho khớp hình;
+// hình riêng chưa nạp xong thì vẫn vẽ bản pha màu cũ (enKey / own). Thẻ vùng trên menu dùng quai_zN đứng. [khoá, ảnh, hOwn, tkOwn, tên, mẹo, Sổ tay "làm gì" (null = giữ), nhãn riêng]
+const ZOWN = [
+  ['gremlin', 'quai_z8', 92, 0.92, 'Frost Gremlin', 'Bursts into ice when beaten: Fire melts it safely', null, null, 7],
+  ['drummer', 'quai_z11', 86, 0.8, 'War Hound', 'Its howl speeds up the pack: hit it first', 'Howls: monsters near it run faster', { tagD: 'HOWL!' }, 10],
+  ['sporer', 'quai_z12', 94, 0.92, 'Mire Crawler', 'Heals the pack when beaten: Water freezes its spores', null, null, 11],
+  ['shellbk', 'quai_z13', 92, 0.8, 'Tundra Howler', 'Ice coat: crack it with Fire, then use Storm', 'Ice coat soaks up hits', null, 12],
+  ['sapper', 'quai_z14', 94, 0.92, 'Rust Gnawer', 'Lights a blast fuse, then explodes: Water stops it', null, null, 13],
+  ['rod', 'quai_z15', 92, 0.82, 'Thunder Ram', 'Storm hits heal it: use Earth', null, null, 14],
+  ['wraith', 'quai_z16', 100, 0.94, 'Ruin Gargoyle', 'Stone skin: plain hits do half damage', 'Stone skin: plain hits do half damage', { gTag: 'STONE', solid: 1 }, 15],
+  ['bramble', 'quai_z17', 120, 0.72, 'Gloom Spider', 'Regrows when left alone: keep it burning', null, null, 16],
+  ['hopper', 'quai_z18', 100, 0.94, 'Aurora Walrus', 'Belly-flops over two blockers: guard the back', 'Flops over two blockers', null, 17],
+  ['obsid', 'quai_z19', 118, 0.68, 'Magma Slug', 'Hardens with every hit: Water cools it', null, null, 18],
+  ['banner', 'quai_z20', 104, 0.94, 'Horde Troll', 'Its roar shields the pack: beat it first', null, { halo: 'gold' }, 19],
+];
+for (const [k, im, ho, tk, nm, tip, cx0, ex, z] of ZOWN) { if (!EN[k]) continue; EN[k] = Object.assign({}, EN[k], { own: im, hOwn: ho, tkOwn: tk }, ex || {}); MON[k] = [nm, tip]; if (cx0 && ZCX[k]) ZCX[k] = [cx0].concat(ZCX[k].slice(1));
+  if (window.LV50 && LV50.ZONES && LV50.ZONES[z]) LV50.ZONES[z].mon = im; }
+function zFburst(e) { if (e.lastEl === 'fire' || e.burn > 0) { fxTag(e, 'MELTED', '#ffb04a'); S.stats.fbMelt = (S.stats.fbMelt || 0) + 1; return; } // VÒNG 19 (nội dung): Frost Gremlin ngã thì nổ băng, đóng băng tướng ĐỨNG SÁT nó (cùng hàng, dưới 1,1 ô) 1,5 giây; đòn cuối là Lửa (hoặc đang cháy) thì tan, không nổ
+  let n = 0; for (const h of S.heroes) if (h.faint <= 0 && h.r === e.row && !(h.frz > 0) && !(h.frzCd > 0) && Math.abs(h.x - e.x) < L.cw * 1.1) { freezeHero(h, 1.5, 0); n++; }
+  fxTag(e, 'ICE BURST!', '#bfeeff'); if (!NOFX) ring(e.x, e.y - 30, 'ice', 10, 1.1 * L.cw, 0.4); S.stats.fburst = (S.stats.fburst || 0) + 1; S.stats.fbFrz = (S.stats.fbFrz || 0) + n; }
 function zTick(e, dt) { const d = e.d, T = S.time; // hành vi quái vòng 18; trả true = khung này đứng yên
   if (d.ishell && e.shell == null) e.shell = e.max * d.ishell; // vỏ băng thấy ngay từ lúc vào sân
   if (d.p3 && e.p2 && !e.p3 && e.hp < e.max * 0.3) { e.p3 = 1; if (EN[d.p3]) for (let i = 0; i < 3; i++) { if (S.enemies.length >= CFG.zMax) break; const o = spawnEnemy(d.p3, clamp(e.row + i - 1, 0, L.rows - 1), Math.min(L.spawnX + 40, e.x + 140 + i * 40)); o.rec = 0.4; } zFrz(2, 2.5); e.d = Object.assign({}, e.d, { spd: e.d.spd * 1.15 }); if (!NOFX) { banner('FINAL FURY!', '#ff6a5a', 2.4); flash(0.18, '255,90,60'); shake(0.4, 8); fxTag(e, 'FINAL FURY', '#ff6a5a'); } S.stats.p3 = (S.stats.p3 || 0) + 1; }
-  if (d.drum && e.x < L.x1 && !(e.root > 0)) { e.drT = (e.drT == null ? 1.5 : e.drT) - dt; if (e.drT <= 0) { e.drT = 5; let n = 0; for (const o of S.enemies) if (!o.dead && !o.d.boss && Math.abs(o.row - e.row) <= 1 && Math.abs(o.x - e.x) < 2.2 * L.cw) { o.drU = T + 2.5; n++; } fxTag(e, 'DRUM!', '#ffb04a'); if (!NOFX) ring(e.x, e.y - 40, 'fire', 8, 2.2 * L.cw, 0.4); S.stats.drum = (S.stats.drum || 0) + n; } }
+  if (d.drum && e.x < L.x1 && !(e.root > 0)) { e.drT = (e.drT == null ? 1.5 : e.drT) - dt; if (e.drT <= 0) { e.drT = 5; let n = 0; for (const o of S.enemies) if (!o.dead && !o.d.boss && Math.abs(o.row - e.row) <= 1 && Math.abs(o.x - e.x) < 2.2 * L.cw) { o.drU = T + 2.5; n++; } fxTag(e, d.tagD || 'DRUM!', '#ffb04a'); if (!NOFX) ring(e.x, e.y - 40, 'fire', 8, 2.2 * L.cw, 0.4); S.stats.drum = (S.stats.drum || 0) + n; } }
   if (d.rally && e.x < L.x1) { e.raT = (e.raT || 0) - dt; if (e.raT <= 0) { e.raT = 1; let n = 0; for (const o of S.enemies) if (!o.dead && o !== e && Math.abs(o.row - e.row) <= 1 && Math.abs(o.x - e.x) < 2.2 * L.cw) { o.ralU = T + 1.3; n++; } if (n) S.stats.rally = (S.stats.rally || 0) + 1; } }
   if (d.regrow && !(e.burn > 0) && e.hp > 0 && e.hp < e.max && T - (e.lastHit || 0) > 1.5) { e.hp = Math.min(e.max, e.hp + e.max * (d.boss ? 0.012 : 0.05) * dt); e.rgT = (e.rgT || 0) - dt; if (e.rgT <= 0) { e.rgT = 3; fxTag(e, 'REGROW', '#8aff6a'); S.stats.regrow = (S.stats.regrow || 0) + 1; } }
   if (d.jump2 && e.jumped && !(e.jT > 0) && !e.jn) { e.jn = 1; e.jumped = 0; } // nhảy được hai lần
@@ -256,7 +277,7 @@ function zPre(e, raw, el) { const d = e.d; // trả true = đòn không gây sá
   if (d.absorb && el === d.absorb) { e.hp = Math.min(e.max, e.hp + raw * 0.1); e.hitT = 0.08; fxTag(e, 'ABSORB!', '#ffe46a'); S.stats.absorb = (S.stats.absorb || 0) + 1; return true; }
   return false; }
 function zHit(e, v, el) { const q = e.d; e.lastHit = S.time; e.lastEl = el;
-  if (q.ghost && !el) { v *= q.boss ? 0.4 : 0.5; fxTag(e, 'PHASE', '#b8c8ff'); S.stats.phase = (S.stats.phase || 0) + 1; } // hồn ma: đòn không hệ chỉ còn một nửa (trùm 40%)
+  if (q.ghost && !el) { v *= q.boss ? 0.4 : 0.5; fxTag(e, q.gTag || 'PHASE', '#b8c8ff'); S.stats.phase = (S.stats.phase || 0) + 1; } // hồn ma: đòn không hệ chỉ còn một nửa (trùm 40%)
   if (e.ralU > S.time && !q.boss && !q.rally) { v *= 0.7; fxTag(e, 'RALLY', '#ff9a6a'); }
   if (q.harden) { if (el === 'ice') { if (e.hd > 0.2) fxTag(e, 'COOLED!', '#bfe6ff'); e.hd = 0; } else { v *= 1 - (e.hd || 0); e.hd = Math.min(q.boss ? 0.5 : 0.6, (e.hd || 0) + (q.boss ? 0.02 : 0.06)); if (e.hd >= 0.3) fxTag(e, 'HARDEN', '#ffb070'); } }
   if (q.ishell && e.shell == null) e.shell = e.max * q.ishell;
@@ -626,7 +647,7 @@ function drawSupRings() { // CHỦ DỰ ÁN 02/12 "thêm vòng tròn hỗ trợ"
     flowLine(X, Y, h.x, h.y - 6, good ? '93,255,106' : '255,206,40', good ? 1 : 1.6, h.ph, bad ? 1 : 0); }
 }
 function drawLaneWarn() { drawClosedRows(); // 03/12: hàng có quái đã qua giữa sân mà không tướng nào giữ: mép thành của hàng đó nháy ĐỎ, có dấu chấm than
-  if (!S || !S.enemies || !S.enemies.length) return; const cov = []; for (const o of S.heroes) if (!(o.faint > 0)) { for (let d = -1; d <= (o.fused ? 2 : 1); d++) cov[o.r + d] = 1; }
+  if (!S || !S.enemies || !S.enemies.length) return; const cov = []; for (const o of S.heroes) if (!(o.faint > 0)) { for (let rr = 0; rr < L.rows; rr++) if (rowIn(o, rr)) cov[rr] = 1; }
   const hot = []; for (const e of S.enemies) if (!e.dead && !e.d.chest && !e.d.fly && e.x < cx(7) && !cov[e.row]) hot[e.row] = 1;
   const pu = 0.5 + 0.5 * Math.sin(vt * 7);
   for (let r = 0; r < L.rows; r++) if (hot[r]) { const y = L.y0 + r * L.ch, x = L.x0; const gr = ctx.createLinearGradient(x, 0, x + L.cw * 1.6, 0); gr.addColorStop(0, 'rgba(255,50,50,' + (0.32 + 0.25 * pu) + ')'); gr.addColorStop(1, 'rgba(255,50,50,0)'); ctx.fillStyle = gr; ctx.fillRect(x, y + 2, L.cw * 1.6, L.ch - 4);
@@ -649,7 +670,7 @@ function newHero(id, star) {
   const h = { hero: 1, id, star, sh: 0, lv: 1, hp: 0, cd: 0.3, rage: 0, faint: 0, nb: 0, c: -1, r: -1, atkT: -1, tgt: null, ph: vr() * 6, hurtT: 0, chill: 0, ultT: 0, ultWait: 0, x: 0, y: 0, hx: 0, spin: 0, face: 1, walk: 0, mv: 0, crossT: 0, revT: 0, starT: 0, bw: 40, back: 0, bk: 0, dash: -1, dx1: 0, ox: 0, oy: 0, dy: 0, frz: 0, frzCd: 0, stone: 0, bnT: 0, bnD: 0, crossX: 0 };
   h.hp = maxHp(h); return h;
 }
-const homeX = (c, r) => cx(c) + (r & 1 ? 21 : -21); // hàng chẵn lệch trái, hàng lẻ lệch phải: hai tướng cùng cột ở hai hàng liền nhau không che kín nhau
+const homeX = (c, r) => cx(c); /* 03/12 đêm (chủ dự án: tướng đứng lệch ô, không đúng giữa ô): tướng đứng ĐÚNG GIỮA Ô, bỏ so le */ // hàng chẵn lệch trái, hàng lẻ lệch phải: hai tướng cùng cột ở hai hàng liền nhau không che kín nhau
 function homeFix() { // CHỖ ĐỨNG trong ô: hai tướng cùng cột ở hai hàng kề so le nhau (52 px; có tướng 3 sao thì so le rộng hơn: 68 px), tướng 3 sao đứng lệch khỏi chuồng / vũ khí / rào / tổ cối ở ô sát bên. Tính lại mỗi nửa giây, tướng tự bước sang chỗ mới
   const g = S.grid, bd = (c, r) => { const o = c >= 0 && c < L.cols ? g[r][c] : null; return o && o.unit && !o.dead && o.k !== 'trap' ? 1 : 0; };
   for (const h of S.heroes) { const hc = h.r !== HR(h) && h.lc != null ? h.lc : h.c; // VÒNG 17 (A1): đang TIẾP VIỆN hàng khác: đứng ở ô trống đã chọn trong hàng đó (h.lc), không đứng theo cột nhà
@@ -661,7 +682,7 @@ function homeFix() { // CHỖ ĐỨNG trong ô: hai tướng cùng cột ở hai
     if (!h.fused) { const fzN = c2 => { const o = c2 >= 0 && c2 < L.cols ? g[h.r][c2] : null; return !!(o && (o.fzr || (o.hero && o.fused))); }; if (fzN(hc + 1)) off = Math.min(off, -6); if (fzN(hc - 1)) off = Math.max(off, 6); } /* VÒNG 12 (A1): tướng đứng sát khối dạng lai (hoặc 2 ô cấm trên khối) dạt ra xa khối */
     if (!h.fused && h.r >= 0) { const kept = h.offC === hc && h.offR === h.r ? h.offK : null; if (kept != null && spotOv(h, cx(hc) + kept, h.r) <= 0.24) off = kept; /* GIỮ chỗ lệch đã chọn khi còn tốt (không lắc qua lại giữa hai tướng hàng kề: Magnus đi tới đi lui sát Opal 35 giây) */ else if (spotOv(h, cx(hc) + off, h.r) > 0.24) { let bo = off, bv = 9; for (const o2 of [off, 0, -21, 21, -32, 32, -44, 44]) { const v = spotOv(h, cx(hc) + o2, h.r) + Math.abs(o2 - off) * 0.0005; if (v < bv) { bv = v; bo = o2; } } off = bo; h.offK = off; h.offC = hc; h.offR = h.r; } else h.offK = null; } /* VÒNG 18 (A2): lệch trong ô (so le, dạt khỏi tướng 3 sao) mà làm hình tướng đè vũ khí 2x2 / chuồng / nhà tinh linh thì chọn chỗ lệch khác ít đè nhất (lỗi Sylva (2,3) đè nỏ (2,1) 37%: ô hợp lệ nhưng so le 44 px kéo thân vào khối) */
     if (!h.fused && h.r >= 0) for (const d of [-1, 1]) { const o = g[h.r + d] && g[h.r + d][hc]; if (o && o.hero && o !== h && !o.fused && o.r === h.r + d && o.hx != null) { const dx = cx(hc) + off - o.hx, need = L.cw * 0.55; if (Math.abs(dx) < need) { const o2 = clamp(off + (dx === 0 ? (h.r & 1 ? 1 : -1) : Math.sign(dx)) * (need - Math.abs(dx)), -46, 46); if (standOv(h, cx(hc) + o2, h.r) <= 0.2) off = o2; } } } /* VÒNG 19 (A2): hai tướng cùng cột ở hai hàng kề lệch x ít nhất 0,55 ô (Opal / Magnus 34%) */
-    const nx = cx(hc) + off; if (!isMelee(h) && !h.back && h.frz <= 0 && h.faint <= 0 && Math.abs(h.x - h.hx) < 1 && nx !== h.hx) h.bk = 0; h.hx = nx;
+    off = 0; /* 03/12 đêm (chủ dự án): luôn đứng giữa ô, không lệch */ const nx = cx(hc) + off; if (!isMelee(h) && !h.back && h.frz <= 0 && h.faint <= 0 && Math.abs(h.x - h.hx) < 1 && nx !== h.hx) h.bk = 0; h.hx = nx;
   }
 }
 function slideOff(h, dt) { // tướng cận chiến bị ĐÓNG BĂNG / HOÁ ĐÁ / GỤC lúc đang đứng lấn vào rào hay trùng chỗ quân khác: trượt chậm ra chỗ trống (khỏi chồng hình suốt mấy giây)
@@ -841,7 +862,7 @@ function stuckAt(c, r) { for (const h of S.heroes) if (h.r === r && (h.faint > 0
 function bigWhy(u) { return !u ? 'Tile is taken' : u.hero ? 'Too close to the fused hero' : u.k === 'tower' ? 'Too close: it would hide the weapon' : u.k === 'spirit' ? 'Too close to Spirit house' : u.k === 'kennel' ? 'Too close to pet home' : 'Tile is taken'; } // VÒNG 16 (A1/C4): lý do ngắn cho ô cấm
 function dropWhy(cd, c, r) { if (c < 0 || r < 0 || c >= L.cols || r >= L.rows) return 'Drop it on the field'; if (r < rowLo() || r > rowHi()) return 'This row opens in a later stage'; if (S.lava && lavaBlocks(cd, c, r) && !S.grid[r][c]) return 'Burning tile: build elsewhere'; return fzOf(cd) ? 'Drop it on ' + fzOf(cd).fused.name : cd.k === 'hero' && heroOf(cd.id) ? 'Already 3 stars' : cd.k === 'bait' ? 'Max ' + CFG.baitMax + ' baits' : cd.k === 'fence' ? (S.grid[fenceTop(clamp(r, 0, L.rows - 1))] && !S.grid[fenceTop(clamp(r, 0, L.rows - 1))][clamp(c, 0, L.cols - 1)] && !S.grid[fenceTop(clamp(r, 0, L.rows - 1)) + 1][clamp(c, 0, L.cols - 1)] ? 'A hero is resting there' : 'Needs 2 free tiles') : cd.k === 'pet' ? (kennelOf(cd.id) ? 'Home is max level' : 'Tile is taken') : cd.k === 'mortar' ? (S.grid[r] && S.grid[r][c] && S.grid[r][c].k === 'mortar' ? 'Already max level' : mtCount() >= MT.max ? 'Max ' + MT.max + ' mortar squads' : 'Needs 2 free tiles') : cd.k === 'tower' ? (S.grid[r] && S.grid[r][c] && S.grid[r][c].k === 'tower' && S.grid[r][c].id === cd.id ? 'Already max level' : twCount() >= TW_MAX ? 'Max ' + TW_MAX + ' weapons' : twSame(cd.id) >= TW_SAME ? 'Max ' + TW_SAME + ' of a kind: drop it on one to upgrade' : twHero(c, r) ? 'Occupied: a hero stands there' : S.grid[clamp(r, 0, L.rows - 2)] && bigCellBad(twBoxAt(clamp(c, 0, L.cols - 2), clamp(r, 0, L.rows - 2))) ? 'Too close to a hero below' : 'Needs 2x2 free tiles') : cd.k === 'hero' && S.grid[r] && !S.grid[r][c] && heroCellBad(c, r) ? bigWhy(heroCellBad(c, r)) : (cd.k === 'pet' || cd.k === 'spirit') && S.grid[r] && !S.grid[r][c] ? 'Too close to a hero' : S.grid[r] && !S.grid[r][c] && heroOnCell(c, r) ? 'A hero stands there' : 'Tile is taken'; } // VÒNG 16 (A1): lý do thả trượt (một chỗ, dùng cho chữ lúc thả và chữ lúc kéo)
 function canPlace(cd, c, r) { const ok = cardOk(cd, c, r); return { ok, why: ok ? '' : dropWhy(cd, c, r) }; } // VÒNG 16 (A1): MỘT LUẬT THẢ THẺ cho người (thả, ô xanh / đỏ), máy (botPlace) và gợi ý: trả về mã (0 không, 1 đặt, 2 lên sao, 3 nâng vũ khí, 4 nâng chuồng / nhà, 5 thẻ nộ) và lý do
-function cardOk(cd, c, r) { const v = cardOk0(cd, c, r); return v === 1 && (r < rowLo() || r > rowHi() || (cd.k === 'tower' && r + 1 > rowHi())) ? 0 : v; } // 03/12: hàng chưa mở thì không ĐẶT MỚI được (lên sao, nâng cấp vẫn được)
+function cardOk(cd, c, r) { let v = cardOk0(cd, c, r); if (v === 1) { const g = S.grid[r] && S.grid[r][c]; if (g && g.hup) v = 0; /* ô thân của tướng đứng hàng dưới */ else if (cd.k === 'hero' && r > 0) { const up = S.grid[r - 1][c]; if (up && !up.res && (up.hero || (up.unit && up.k !== 'trap'))) v = 0; } /* thân tướng mới sẽ đè thứ đang ở ô trên */ } return v === 1 && (cd.k === 'tower' ? (r + 1 < rowLo() || r > rowHi()) /* 03/12 đêm (chủ dự án: pháo đặt lệch lên trên cũng không được): khối 2x2 được lấn MỘT hàng sang phần chưa mở */ : (r < rowLo() || r > rowHi())) ? 0 : v; } // 03/12: hàng chưa mở thì không ĐẶT MỚI được (lên sao, nâng cấp vẫn được)
 function cardOk0(cd, c, r) { // thẻ này thả được vào ô (c, r) không: 0 không, 1 đặt, 2 lên sao cho tướng đang có
   if (c < 0 || r < 0 || c >= L.cols || r >= L.rows) return 0;
   { const fz = fzOf(cd); if (fz) return S.grid[r][c] === fz ? 5 : 0; } // VÒNG 9: THẺ NỘ: thả lên dạng lai
@@ -1281,7 +1302,7 @@ function kill(e, quiet) {
   if (e.d.chest) openChest(e);
   if (S.bug && e.d.gold > 0 && S.coins.length < 14 && rnd() < CFG.coinP) S.coins.push({ x: e.x, y: e.y, v: e.d.gold, t: 9, dead: false }); // có bọ vàng: quái rơi thêm vàng cho bọ nhặt
   if (e.d.boss) S.bossSk = null;
-  if (e.d.spore && !quiet) zSpore(e); /* VÒNG 18 (nội dung) */ if (e.d.split && !quiet && EN.blobling) { for (const s of [-1, 1]) { if (S.enemies.length >= CFG.zMax) break; const o = spawnEnemy('blobling', e.row, Math.max(L.loseX + 30, e.x + s * 26)); o.rec = 0.4; } if (!NOFX) { fxTag(e, 'SPLIT!', '#ffb04a'); fxo('flash', e.x, e.y - 30, 0.25, 60, 0, 0, 0, 'fire'); } S.stats.split = (S.stats.split || 0) + 1; } // VÒNG 16 (nội dung): LAVA BLOB chết thì tách đôi
+  if (e.d.spore && !quiet) zSpore(e); if (e.d.fburst && !quiet) zFburst(e); /* VÒNG 19 (nội dung) */ /* VÒNG 18 (nội dung) */ if (e.d.split && !quiet && EN.blobling) { for (const s of [-1, 1]) { if (S.enemies.length >= CFG.zMax) break; const o = spawnEnemy('blobling', e.row, Math.max(L.loseX + 30, e.x + s * 26)); o.rec = 0.4; } if (!NOFX) { fxTag(e, 'SPLIT!', '#ffb04a'); fxo('flash', e.x, e.y - 30, 0.25, 60, 0, 0, 0, 'fire'); } S.stats.split = (S.stats.split || 0) + 1; } // VÒNG 16 (nội dung): LAVA BLOB chết thì tách đôi
   if (e.d.boom && !quiet) { // QUÁI LỬA: chết thì NỔ, đốt tướng, pet, rào (rào gỗ cháy mạnh nhất), chuồng, vũ khí ở các ô xung quanh
     const bd = e.d.boom * S.dmgMul, near = o => Math.abs(o.x - e.x) < L.cw * 1.2;
     for (const h of S.heroes) if (h.faint <= 0 && Math.abs(h.r - e.row) <= 1 && near(h)) hurtHero(h, bd, null);
@@ -1499,7 +1520,7 @@ function shoot(x, y, row, dmg, el, pierce, fast, cc, sz) {
   s.chill = null; s.frz = 0; s.ign = 0; s.rt = 0; s.qk = 0; S.shots.push(s); return s;
 }
 // TẦM ĐÁNH CẬN CHIẾN: 6 Ô PHÍA TRƯỚC = 2 cột ngay trước mặt x 3 hàng (hàng trên, hàng mình, hàng dưới). Mỗi nhát trúng MỌI quái trong vùng đó; vùng đi theo tướng.
-const rowIn = (h, row) => h.fused ? row >= h.r - 1 && row <= h.r + 2 : Math.abs(row - h.r) <= 1; // VÒNG 10 (A3): dạng lai đánh trên cả 2 hàng nó chiếm (và hàng kề hai bên)
+const rowIn = (h, row) => h.fused ? row >= h.r - 1 && row <= h.r + 2 : row >= h.r - 1 - (h.star >= 3 ? 1 : 0) && row <= h.r + (h.star >= 2 ? 1 : 0); /* 03/12 đêm (chủ dự án: phạm vi sát thương theo 2 hàng tướng chiếm, nâng cấp thì lan sang ô bên cạnh): 1 sao = hàng chân + hàng trên; 2 sao thêm hàng dưới; 3 sao thêm một hàng trên nữa */ // VÒNG 10 (A3): dạng lai đánh trên cả 2 hàng nó chiếm (và hàng kề hai bên)
 function inCross(h, e) { const dx = e.x - h.x; return rowIn(h, e.row) && dx >= -L.cw * 0.36 && dx <= L.cw * (h.fused ? 2.65 : 2.15); }
 function findTarget(h) {
   let best = null, bx = 1e9;
@@ -1529,7 +1550,7 @@ const DASH = [0.2, 0.2, 0.2, 0.22], DASH_T = 0.82; // cú LAO của sát thủ: 
 function dashStart(h) { // SÁT THỦ: đòn đánh là cú lao: bay tới tối đa 2 ô, chém lan 6 ô tại điểm đáp, rồi bật về đúng ô mình; ưu tiên quái yếu máu; lúc lao không bị chặn
   if (Math.abs(h.x - h.hx) > 4 || h.y !== footY(h.r)) { h.cd = 0.08; return; }
   let t = null, bs = 1e9; const x1 = Math.min(h.x + L.cw * 4.1, L.x1 + 10);
-  for (const e of S.enemies) { if (e.dead || e.d.fly || Math.abs(e.row - h.r) > 1 || e.x < h.x - L.cw * 0.3 || e.x > x1) continue; const s = e.hp / e.max * 300 + (e.x - h.x) * 0.3 + (e.row === h.r ? 0 : 40); if (s < bs) { bs = s; t = e; } }
+  for (const e of S.enemies) { if (e.dead || e.d.fly || !rowIn(h, e.row) || e.x < h.x - L.cw * 0.3 || e.x > x1) continue; const s = e.hp / e.max * 300 + (e.x - h.x) * 0.3 + (e.row === h.r ? 0 : 40); if (s < bs) { bs = s; t = e; } }
   if (!t) { h.cd = 0.08; h.noT = 1; return; } h.noT = 0; // 03/12: không có quái trong tầm: đánh dấu để không vẽ tư thế lấy đà (trước đây nhún 10 lần/giây, nhìn như rung)
   h.cd = Math.max(HERO[h.id].rate, DASH_T + 0.2); h.tgt = t; h.dash = 0; h.atkT = 0; h.mv = 0; h.face = 1; h.dx1 = clamp(t.x - L.cw * 0.3 - h.x, 0, Math.min(L.cw * 2, cx(10) - h.x)); // đáp xuống ngay trước mặt quái bị nhắm, xa nhất 2 ô
 }
@@ -1616,8 +1637,8 @@ function laneAI(h, dt) { // 03/12 TIẾP VIỆN: tướng giữ ô nhà; khi hà
     for (const e of S.enemies) if (ok(e) && e.row === h.hr && e.x < cx(L.cols >> 1)) { laneHome(h); return; } // hàng nhà có quái qua giữa sân: về giữ nhà ngay
     if (h.lc == null || !laneCellOk(h, h.lc, h.r)) { const c = laneCol(h, h.r); if (c < 0) { laneHome(h); return; } h.lc = c; h.hx = homeX(c, h.r); } // ô đứng tạm vừa bị xây lên: tìm ô khác hoặc về
   }
-  for (const e of S.enemies) if (ok(e) && Math.abs(e.row - h.r) <= 1) return; // chỗ đang đứng còn việc
-  const cov = []; for (const o of S.heroes) if (o !== h && !(o.faint > 0)) for (let d = -1; d <= (o.fused ? 2 : 1); d++) cov[o.r + d] = 1;
+  for (const e of S.enemies) if (ok(e) && rowIn(h, e.row)) return; // chỗ đang đứng còn việc
+  const cov = []; for (const o of S.heroes) if (o !== h && !(o.faint > 0)) for (let rr = 0; rr < L.rows; rr++) if (rowIn(o, rr)) cov[rr] = 1;
   const rows = []; for (const e of S.enemies) { if (!ok(e) || cov[e.row]) continue; const s = e.x + Math.abs(e.row - h.r) * L.cw * 0.9; rows.push([s, e.row]); } rows.sort((p, q) => p[0] - q[0]);
   for (const [, row] of rows) { const tr = clamp(row, 0, L.rows - 1); if (tr === h.r) return; if (tr === h.hr) { laneHome(h); return; } const c = laneCol(h, tr); if (c < 0) continue; h.r = tr; h.lc = c; h.hx = homeX(c, tr); h.advX = 0; h.lnT = 0.6; S.stats.lane = (S.stats.lane || 0) + 1; return; }
   laneHome(h);
@@ -1631,7 +1652,7 @@ function meleeStep(h, dt) { // tướng cận chiến tự tiến lùi NGANG tro
   if (h.goHome) { h.unst = 1; if (walkTo(h, h.hx, Math.max(D.spd * 1.8, 4), dt)) h.face = 1; return; } // vừa bị người chơi kéo sang ô khác: chạy thẳng về ô mới, không dừng đánh giữa đường
   if (D.cls === 'assassin') { if (walkTo(h, h.hx, D.spd, dt)) h.face = 1; return; } // sát thủ không chạy bộ đón quái: đứng ở ô mình, đánh bằng cú lao // chỉ tiến tối đa vài ô trước ô nhà: trận đánh diễn ra quanh chỗ người chơi đặt tướng (giữa sân), không đuổi ra tận cổng
   for (let i = 0; i < en.length; i++) {
-    const e = en[i]; if (e.dead || Math.abs(e.row - h.r) > 1 || e.x > xmax + L.cw * 1.6 || e.x < L.x0 - 40) continue; const dx = e.x - h.x, own = e.row === h.r;
+    const e = en[i]; if (e.dead || !rowIn(h, e.row) || e.x > xmax + L.cw * 1.6 || e.x < L.x0 - 40) continue; const dx = e.x - h.x, own = e.row === h.r;
     if (dx >= -L.cw * 0.3 && dx <= L.cw * (own ? 1.5 : 2.0) && Math.abs(dx) < rd) { rd = Math.abs(dx); reach = e; }
     const s = (D.cls === 'assassin' ? e.hp / e.max * 260 + Math.abs(dx) * 0.4 : e.x) + (own ? 0 : 5000); if (s < bs) { bs = s; t = e; } // sát thủ lao vào quái yếu máu; còn lại đón con gần thành nhất; hàng mình luôn được ưu tiên
   }
@@ -1701,7 +1722,10 @@ function rewHold() { /* VÒNG 14 (A6): PICK A REWARD không cướp lượt đ�
 function openRewards() { if (S.drag || !fieldClear()) S.stats.rewBad = (S.stats.rewBad || 0) + 1; S.stats.rewN = (S.stats.rewN || 0) + 1; if (S.drag) S.stats.rewDrag = (S.stats.rewDrag || 0) + 1; S.rewWait = 0; S.rewQ = Math.max(0, (S.rewQ || 0) - 1); S.cards = { opts: rollCards(), t: 0, pick: -1, rt: 0, flip: 0 }; S.drag = null; S.mode = null; S.sel = null; S.selKeep = S.selCard >= 0 && S.tray[S.selCard] ? S.tray[S.selCard] : null; S.selCard = -1; } /* VÒNG 14 (A6): nhớ thẻ đang chọn, đóng bảng thì chọn lại */ // ba lá thưởng, trận dừng
 function fzMark() { // VÒNG 12 (A1): 2 ô NGAY TRÊN khối dạng lai (hình nhô lên) là ô cấm suốt trận: giữ dấu {res, fzr} trong lưới, không đặt quân, không kéo, không đẩy vào
   if (!S || !S.heroes || scene !== 'play') return; for (const h of S.heroes) { if (!h.fused || h.r <= 0) continue; for (const p of [h.c, h.c + 1]) if (!S.grid[h.r - 1][p]) S.grid[h.r - 1][p] = { res: 1, fzr: 1, own: h, x: -999 }; } }
-function step(dt) { fzMark(); if (S && scene === 'play' && !S.pause && !S.cards) bossWaveTick(dt);
+// 03/12 đêm (chủ dự án: "để cho dễ, tướng sẽ chiếm 2 ô, cho vừa với thân tướng"): mỗi tướng chiếm Ô CHÂN và Ô NGAY TRÊN (thân nhô lên). Ô trên giữ dấu {res, hup} trong lưới: không đặt tướng, rào, vũ khí, pet vào đó. Dấu tính lại mỗi nhịp theo ô nhà.
+function hMark() { if (!S || !S.heroes || !S.grid || scene !== 'play') return; const G = S.grid; for (let r = 0; r < L.rows; r++) for (let c = 0; c < L.cols; c++) { const g = G[r][c]; if (g && g.hup) G[r][c] = null; }
+  for (const h of S.heroes) { if (h.fused || h.hr == null || h.hr <= 0 || h.c == null || h.c < 0 || h.c >= L.cols || G[h.hr][h.c] !== h) continue; if (!G[h.hr - 1][h.c]) G[h.hr - 1][h.c] = { res: 1, hup: 1, own: h, x: -999 }; } }
+function step(dt) { fzMark(); hMark(); if (S && scene === 'play' && !S.pause && !S.cards) bossWaveTick(dt);
   if (scene !== 'play' || S.pause) return;
   if (S.fuseCut && BOT_MODE) fuseCutTick(dt); /* VÒNG 10: máy tự chơi không vẽ: cảnh lai đếm giờ theo bước */ fuseHintTick(dt); if (S.rocks3) rocksTick(dt); if ((S.rewWait || S.rewQ > 0) && !S.cards && !S.drag && !S.evo && !S.fuseCut && fieldClear() && !rewHold()) openRewards(); // VÒNG 9: thưởng của các đợt kết thúc lúc còn quái được XẾP HÀNG, mở lần lượt khi sân sạch // bảng thưởng chờ thả tay và chờ cảnh EVOLVED chạy xong
   if (NM && S.waveOn && S.wt > 0.6) NM = null; // thẻ NEW MONSTER không bao giờ nằm đè lúc đang đánh
@@ -3296,13 +3320,14 @@ function rocksTick(dt) { if (!S.rocks3 || !S.rocks3.length) return; for (const r
 function drawRocks3() { if (!S || !S.rocks3) return; for (const r of S.rocks3) { const g = r.tg, k = Math.min(1, r.t / r.T), x1 = g.x, y1 = g.y - 40, x = r.x0 + (x1 - r.x0) * k, y = r.y0 + (y1 - r.y0) * k - Math.sin(k * Math.PI) * 150; ctx.fillStyle = '#8a7a6a'; ctx.strokeStyle = '#1e140c'; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.arc(x, y, 12, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#b8a890'; ctx.beginPath(); ctx.arc(x - 4, y - 4, 4, 0, 7); ctx.fill(); } }
 function drawPose3(e) { const n = e.poseK, im = n && IMG[n]; if (!im) { if (n) lazy(n); return false; } const K = KH[n] || {}, fh = K.fh || im.height, fw = K.fw || im.width, fig = K.figH || fh, sc = e.h / fig, w = fw * sc, hh = fh * sc, x = e.x + (e.sprd || 0); shadow(x, e.y, e.h * 0.3); ctx.save(); ctx.translate(x, e.y + (K.chanCachDay || 5) * sc); ctx.scale(-1, 1); ctx.drawImage(im, 0, 0, fw, fh, -w / 2, -hh, w, hh); ctx.restore(); return true; } // ảnh tư thế (trồi lên, ném, phép, đập): hướng mặt phải nên lật sang trái
 function drawEnemy(e) {
-  if ((e.dive > 0 || e.down > 0 || e.d.zm) && !e._dv) { e._dv = 1; ctx.save(); if (e.down > 0) { ctx.translate(e.x, e.y); ctx.scale(1, 0.3); ctx.translate(-e.x, -e.y); } else if (e.dive > 0) ctx.globalAlpha = 0.3; else if (e.d.ghost) ctx.globalAlpha = 0.72; try { drawEnemy(e); } finally { ctx.restore(); e._dv = 0; } if (e.dive > 0 || e.down > 0) dvFx(e); if (e.d.zm) zDraw(e); return; } /* VÒNG 18 (nội dung): quái vòng 18 vẽ thêm vỏ băng / ngòi nổ, hồn ma mờ */ /* VÒNG 17 (nội dung) */
+  if ((e.dive > 0 || e.down > 0 || e.d.zm) && !e._dv) { e._dv = 1; ctx.save(); if (e.down > 0) { ctx.translate(e.x, e.y); ctx.scale(1, 0.3); ctx.translate(-e.x, -e.y); } else if (e.dive > 0) ctx.globalAlpha = 0.3; else if (e.d.ghost && !e.d.solid) ctx.globalAlpha = 0.72; /* VÒNG 19: Ruin Gargoyle (solid) không mờ */ try { drawEnemy(e); } finally { ctx.restore(); e._dv = 0; } if (e.dive > 0 || e.down > 0) dvFx(e); if (e.d.zm) zDraw(e); return; } /* VÒNG 18 (nội dung): quái vòng 18 vẽ thêm vỏ băng / ngòi nổ, hồn ma mờ */ /* VÒNG 17 (nội dung) */
   if (e.poseT > 0 && e.d.pose && drawPose3(e)) return; /* VÒNG 14 (A8) */
   if (e.d.fly) { drawBat(e); return; }
   const d = e.d, h = e.h, key = e.p2 && d.img2 && IMG[d.img2] && IMG[d.img2 + '_walk'] ? d.img2 : (e.p2 && d.img2 && (lazy(d.img2), lazy(d.img2 + '_walk')), enKey(e.t)), tn0 = enTint(e.t), bk = e._back && !d.chest, im0 = d.chest ? tinted(key, 'g', '#ffc21a', 0.62, 'color') : tn0 ? tinted(key, 't', tn0[0], tn0[1], 'color') : IMG[key], wk0 = d.chest ? tinted(key + '_walk', 'g', '#ffc21a', 0.62, 'color') : tn0 ? tinted(key + '_walk', 't', tn0[0], tn0[1], 'color') : IMG[key + '_walk'], im = bk ? darkOf(im0) : im0, wk = bk ? darkOf(wk0) : wk0, many = S.enemies.length > 40, crowd = S.enemies.length > 22, N = d.boss ? 22 : many ? 8 : 12;
   const fl = !(e.lure && e.lure.x > e.x), x = e.x + (e.sprd || 0), y = e.y; // VÒNG 7: sprd = giãn ra quanh tướng gục / bị vây (chỉ phần hình)
   shadow(x, y, h * (d.boss ? 0.34 : 0.3));
   if (d.el) { ctx.strokeStyle = EL[d.el].c; ctx.lineWidth = 3; ctx.globalAlpha = 0.75; ctx.beginPath(); ctx.ellipse(x, y, h * 0.32, h * 0.1, 0, 0, 7); ctx.stroke(); ctx.globalAlpha = 1; }
+  if (d.halo && !NOFX && enKey(e.t) === d.own) { ctx.globalCompositeOperation = 'lighter'; glow(d.halo, x, y - h * 0.5, h * 0.72, 0.55 + 0.08 * Math.sin(vt * 3 + e.ph)); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; } /* VÒNG 19 (nội dung): Horde Troll đỏ thẫm trên nền đỏ vùng 20: quầng vàng nhạt sau lưng cho nổi hình */
   if (e.raid) { ctx.globalCompositeOperation = 'lighter'; glow('red', x, y - h * 0.4, h * 0.7, 0.55 + 0.2 * Math.sin(vt * 10 + e.ph)); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; }
   if (d.chest) { ctx.globalCompositeOperation = 'lighter'; glow('gold', x, y - h * 0.5, h * (0.8 + 0.1 * Math.sin(vt * 8)), 0.8); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; }
   wpReset(); WP.flip = fl;
@@ -4752,8 +4777,8 @@ function cellAt(x, y) { const c = Math.floor((x - L.x0) / L.cw), r = Math.floor(
 function dropCell(cd, x, y) { // ô sẽ thả thẻ vào. Vũ khí 2x2: con trỏ là TÂM khối, sát mép thì tự dịch vào trong; trỏ lên vũ khí cùng loại thì trả về ô đó (nâng bậc)
   const c = cellAt(x, y); if (!c || cd.k !== 'tower') return c;
   const g = S.grid[c.r][c.c]; if (g && g.unit && g.k === 'tower' && g.id === cd.id) return c;
-  c.c = clamp(Math.floor((x - L.x0) / L.cw - 0.5), 0, L.cols - 2); c.r = clamp(Math.floor((y - L.y0) / L.ch - 0.5), rowLo(), rowHi() - 1); /* 03/12: khối 2x2 nằm trọn trong dải hàng đang mở */
-  if (!twFit(c.c, c.r) && twCount() < TW_MAX && twSame(cd.id) < TW_SAME) { let b = null, bd = 1e9; for (let dr = -2; dr <= 2; dr++) for (let dc = -3; dc <= 3; dc++) { const c2 = c.c + dc, r2 = c.r + dr; if (c2 < 0 || r2 < rowLo() || c2 > L.cols - 2 || r2 > rowHi() - 1 || !twFit(c2, r2)) continue; const dd = Math.hypot(L.x0 + (c2 + 1) * L.cw - x, L.y0 + (r2 + 1) * L.ch - y); if (dd < bd) { bd = dd; b = { c: c2, r: r2 }; } } if (b && bd < 3.3 * L.cw) return b; } /* 03/12 (chủ dự án: sao không đặt được pháo): vướng tướng thì tự dịch sang khối trống GẦN NHẤT trong 3 ô, không báo Occupied */ // khối 2x2 vướng một ô: tự dịch sang khối trống sát bên (trong 1 ô) thay vì báo không đặt được
+  c.c = clamp(Math.floor((x - L.x0) / L.cw - 0.5), 0, L.cols - 2); c.r = clamp(Math.floor((y - L.y0) / L.ch - 0.5), Math.max(0, rowLo() - 1), Math.min(L.rows - 2, rowHi())); /* 03/12: khối 2x2 nằm trọn trong dải hàng đang mở */
+  if (!twFit(c.c, c.r) && twCount() < TW_MAX && twSame(cd.id) < TW_SAME) { let b = null, bd = 1e9; for (let dr = -2; dr <= 2; dr++) for (let dc = -3; dc <= 3; dc++) { const c2 = c.c + dc, r2 = c.r + dr; if (c2 < 0 || r2 < Math.max(0, rowLo() - 1) || c2 > L.cols - 2 || r2 > Math.min(L.rows - 2, rowHi()) || !twFit(c2, r2)) continue; const dd = Math.hypot(L.x0 + (c2 + 1) * L.cw - x, L.y0 + (r2 + 1) * L.ch - y); if (dd < bd) { bd = dd; b = { c: c2, r: r2 }; } } if (b && bd < 3.3 * L.cw) return b; } /* 03/12 (chủ dự án: sao không đặt được pháo): vướng tướng thì tự dịch sang khối trống GẦN NHẤT trong 3 ô, không báo Occupied */ // khối 2x2 vướng một ô: tự dịch sang khối trống sát bên (trong 1 ô) thay vì báo không đặt được
   return c;
 }
 function objAt(x, y) { // thứ đang nằm dưới ngón tay: ưu tiên thứ đứng trong Ô đang trỏ, rồi tới tướng / pet đang chạy ngang qua
