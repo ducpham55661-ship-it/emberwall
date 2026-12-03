@@ -1524,7 +1524,7 @@ function shoot(x, y, row, dmg, el, pierce, fast, cc, sz) {
 }
 // TẦM ĐÁNH CẬN CHIẾN: 6 Ô PHÍA TRƯỚC = 2 cột ngay trước mặt x 3 hàng (hàng trên, hàng mình, hàng dưới). Mỗi nhát trúng MỌI quái trong vùng đó; vùng đi theo tướng.
 const rowIn = (h, row) => h.fused ? row >= h.r - 1 && row <= h.r + 2 : row >= h.r - 1 - (h.star >= 3 ? 1 : 0) && row <= h.r + (h.star >= 3 ? 1 : 0); /* 03/12 đêm (chủ dự án CHỐT): 1 sao và 2 sao đánh ĐÚNG 2 hàng tướng đang chiếm (hàng chân + hàng trên; 2 sao chỉ tăng sức mạnh); 3 sao lan sang 2 hàng kề hai bên (4 hàng) */ // VÒNG 10 (A3): dạng lai đánh trên cả 2 hàng nó chiếm (và hàng kề hai bên)
-function inCross(h, e) { const dx = e.x - h.x; return rowIn(h, e.row) && dx >= -L.cw * 0.36 && dx <= L.cw * (h.fused ? 2.65 : 2.15); }
+function inCross(h, e) { const dx = (h.bkF ? -1 : 1) * (e.x - h.x); /* 04/12: bkF = tướng cận chiến đang QUAY LƯNG đánh quái đã vượt qua mình: vùng 6 ô lật về phía sau */ return rowIn(h, e.row) && dx >= -L.cw * 0.36 && dx <= L.cw * (h.fused ? 2.65 : 2.15); }
 function findTarget(h) {
   let best = null, bx = 1e9;
   if (isMelee(h)) { for (const e of S.enemies) if (!e.dead && !e.d.fly && inCross(h, e)) { const s = Math.abs(e.x - h.x) + (e.row === h.r ? 0 : 60); if (s < bx) { bx = s; best = e; } } }
@@ -1658,16 +1658,17 @@ function meleeStep(h, dt) { // tướng cận chiến tự tiến lùi NGANG tro
   if (h.goHome) { h.unst = 1; if (walkTo(h, h.hx, Math.max(D.spd * 1.8, 4), dt)) h.face = 1; return; } // vừa bị người chơi kéo sang ô khác: chạy thẳng về ô mới, không dừng đánh giữa đường
   if (D.cls === 'assassin') { let bt = null; for (const e of en) if (!e.dead && !e.d.fly && !e.d.chest && rowIn(h, e.row) && e.x < h.hx - L.cw * 0.3 && e.x > L.x0 - 40 && (!bt || e.x < bt.x)) bt = e; h.bkCh = bt ? 1 : 0; if (bt) { if (bt.x - h.x > L.cw * 0.4 && bt.x - h.x < L.cw * 3.6) { h.mv = 0; h.face = 1; return; } walkTo(h, Math.max(cx(0) - 10, bt.x - L.cw * 1.5), Math.max(D.spd * 1.6, 3.4), dt); return; } /* 03/12 khuya: sát thủ cũng chạy về phía thành, đứng sau lưng quái đã lọt rồi lao vào chém */ if (walkTo(h, h.hx, D.spd, dt)) h.face = 1; return; } // sát thủ không chạy bộ đón quái: đứng ở ô mình, đánh bằng cú lao // chỉ tiến tối đa vài ô trước ô nhà: trận đánh diễn ra quanh chỗ người chơi đặt tướng (giữa sân), không đuổi ra tận cổng
   for (let i = 0; i < en.length; i++) {
-    const e = en[i]; if (e.dead || !rowIn(h, e.row) || e.x > xmax + L.cw * 1.6 || e.x < L.x0 - 40) continue; const dx = e.x - h.x, own = e.row === h.r;
+    const e = en[i]; if (e.dead || e.d.fly /* 04/12 (chủ dự án: quái bay qua, tướng đuổi theo rồi đơ, không xuất chiêu được): tướng cận chiến KHÔNG đuổi quái bay (không chém tới được) */ || !rowIn(h, e.row) || e.x > xmax + L.cw * 1.6 || e.x < L.x0 - 40) continue; const dx = (h.bkF ? -1 : 1) * (e.x - h.x), own = e.row === h.r;
     if (dx >= -L.cw * 0.3 && dx <= L.cw * (own ? 1.5 : 2.0) && Math.abs(dx) < rd) { rd = Math.abs(dx); reach = e; }
     const s = (D.cls === 'assassin' ? e.hp / e.max * 260 + Math.abs(dx) * 0.4 : e.x) + (own ? 0 : 5000); if (s < bs) { bs = s; t = e; } // sát thủ lao vào quái yếu máu; còn lại đón con gần thành nhất; hàng mình luôn được ưu tiên
   }
+  { const nb = t && t.x < h.x - L.cw * 0.3 ? 1 : 0; if (nb !== (h.bkF || 0)) { h.bkF = nb; reach = null; } } /* 04/12 (chủ dự án: quái vượt qua tướng thì tướng quay lưng lại đánh từ đằng sau) */
   if (h.x < h.hx - 6 && D.cls !== 'assassin' && !(t && t.x < h.hx + L.cw) /* 03/12 (chủ dự án: mấy con vượt rào tiêu diệt kiểu gì): có quái đã lọt ra SAU ô nhà thì được lùi về phía thành để đánh nó */) { h.unst = 1; walkTo(h, h.hx, Math.max(D.spd * 1.6, 3.6), dt); return; } // đang ở SAU ô nhà (vừa bị kéo sang ô mới): chạy thẳng về ô nhà đã, không dừng lại đánh giữa đường (khỏi đứng lẫn vào rào, chuồng)
   { const ux = meleeUnstick(h); h.unst = ux !== null && Math.abs(ux - h.x) > 2.5 ? 1 : 0; if (h.unst) { walkTo(h, ux, Math.max(D.spd * 1.6, 3.6), dt); h.face = 1; return; } } // tách ra thì chạy nhanh (không lững thững đi xuyên qua rào, chuồng)
-  if (reach && (D.cls !== 'assassin' || reach === t || h.nb > 0)) { h.mv = 0; h.face = 1; return; }
+  if (reach && (D.cls !== 'assassin' || reach === t || h.nb > 0)) { h.mv = 0; h.face = h.bkF ? -1 : 1; return; }
   if (t) {
     let gx = clamp(t.x - L.cw * (t.row === h.r ? 0.75 : 1.2), cx(0) - 10, xmax);
-    if (t.x < h.hx + L.cw * 0.4) { if (walkTo(h, gx, Math.max(D.spd * 1.5, 3.2), dt)) h.face = 1; return; } /* 03/12: quái đã lọt ra sau ô nhà (đang ăn vũ khí, sắp vào thành): CHẠY NHANH về phía thành, đứng chặn trước mặt nó mà đánh */
+    if (h.bkF) { const g2 = Math.max(cx(0) - 10, Math.min(h.x, t.x + L.cw * 0.8)); if (walkTo(h, g2, Math.max(D.spd * 1.5, 3.2), dt)) h.face = -1; return; } /* 04/12 (chủ dự án): quái đã vượt qua: tướng QUAY LƯNG, đuổi theo và đánh từ ĐẰNG SAU (không chạy vòng lên chặn trước mặt nữa) */
     gx = meleeStop(h, gx);
     if (walkTo(h, gx, D.spd, dt)) h.face = 1;
   } else if (walkTo(h, rearHold(h, h.hx, 1e9), D.spd * 0.8, dt)) h.face = 1;
@@ -1866,7 +1867,7 @@ function step(dt) { fzMark(); hMark(); if (S && scene === 'play' && !S.pause && 
     if (h.rage >= 100) { h.ultWait += dt; if (h.ultWait > (S.tut ? 6 : 1.6) && ultReady(h) && !S.fuseCut) castUlt(h); } // VÒNG 10: không tự tung chiêu giữa cảnh lai // chiêu đầy: chạm tướng để tung, để lâu thì tự tung
     if (h.hasteT > 0) h.hasteT -= dt; h.cd -= dt * (h.hasteT > 0 ? 1.3 : 1) * (h.chill > 0 ? 0.7 : 1) * (isLucky(h) ? 1.5 : 1) * (S.syn.all ? SYN.allRate : 1) * (S.syn.archer && HERO[h.id].cls === 'archer' ? SYN.archer : 1);
     if (h.cd <= 0 && h.atkT < 0 && HERO[h.id].cls === 'assassin' && !h.fused) dashStart(h);
-    else if (h.cd <= 0 && h.atkT < 0 && !h.unst) { const t = findTarget(h); if (t) { h.cd = HERO[h.id].rate; h.atkT = 0; h.tgt = t; h.mv = 0; if (isMelee(h)) h.face = 1; else if (t.x < h.x - 24) { h.face = -1; h.faceT = HERO[h.id].rate + ATK_T + 0.3; /* giữ mặt quay ra sau tới đòn kế tiếp, không lật qua lật lại */ } else { h.face = 1; h.faceT = 0; } /* 04/12 (chủ dự án báo lỗi hình Pyra): quay mặt về phía quái NGAY LÚC bắt đầu ra đòn và giữ suốt đòn (trước: giơ gậy sang phải rồi mới lật sang trái, nháy hình) */ } else h.cd = 0.08; }
+    else if (h.cd <= 0 && h.atkT < 0 && !h.unst) { const t = findTarget(h); if (t) { h.cd = HERO[h.id].rate; h.atkT = 0; h.tgt = t; h.mv = 0; if (isMelee(h)) h.face = h.bkF ? -1 : 1; else if (t.x < h.x - 24) { h.face = -1; h.faceT = HERO[h.id].rate + ATK_T + 0.3; /* giữ mặt quay ra sau tới đòn kế tiếp, không lật qua lật lại */ } else { h.face = 1; h.faceT = 0; } /* 04/12 (chủ dự án báo lỗi hình Pyra): quay mặt về phía quái NGAY LÚC bắt đầu ra đòn và giữ suốt đòn (trước: giơ gậy sang phải rồi mới lật sang trái, nháy hình) */ } else h.cd = 0.08; }
   }
   // trụ, bẫy chông, pet
   for (const u of S.units) { if (u.dead) { if (u.k === 'spirit' && !u.spGone) { u.spGone = 1; for (const s of u.sp) if (!s.dead) { s.dead = true; s.respT = 1e9; if (!NOFX) { text(s.x, s.y - 30, 'POOF', '#e8d8ff', 18, 0.8); fxo('flash', s.x, s.y, 0.3, 40, 0, 0, 0, s.el); } } } u.gone -= dt; continue; } /* mất nhà: tinh linh tan, không sinh lại */ if (u.bnT > 0) fireTick(u, dt); if (u.dead) continue; if (u.wait) { if (u.bornT > 0) u.bornT -= dt; continue; } if (u.k === 'tower') towerStep(u, dt); else if (u.k === 'trap') trapStep(u, dt); else if (u.k === 'mortar') mortarStep(u, dt); else if (u.k === 'kennel') kennelStep(u, dt); else if (u.k === 'spirit') spiritStep(u, dt); else { if (u.hurtT > 0) u.hurtT -= dt; if (u.bornT > 0) u.bornT -= dt; } }
@@ -3463,7 +3464,7 @@ function rangeZone(k, id, c, r, a) { // vùng tác dụng của thứ sắp đ�
 }
 function drawGridHint() { // lưới chỉ hiện rõ khi đang kéo thẻ / kéo tướng
   const th = TH[S.li], cw = L.cw, ch = L.ch, d = S.drag && S.drag.moved ? S.drag : null, hc = d ? (d.card ? dropCell(d.card, d.x, d.y) : cellAt(d.x, d.y)) : null;
-  for (const h of S.heroes) if (h.crossT > 0 && h.faint <= 0) crossZone(h.crossX || h.x, h.r, ELRGB[HERO[h.id].el], 0.34 * h.crossT / 0.34, true, h.fused ? 9 : h.star); // mỗi nhát đánh lan: vùng 6 ô phía trước loé sáng
+  for (const h of S.heroes) if (h.crossT > 0 && h.faint <= 0) crossZone((h.crossX || h.x) - (h.bkF ? L.cw * 2.28 : 0), h.r, ELRGB[HERO[h.id].el], 0.34 * h.crossT / 0.34, true, h.fused ? 9 : h.star); // mỗi nhát đánh lan: vùng 6 ô phía trước loé sáng
   if (d && d.card) {
     const cd = d.card, fz0 = fzOf(cd), dupH = fz0 || (cd.k === 'hero' ? heroOf(cd.id) : null);
     if (dupH) { // thẻ tướng trùng: chính tướng đó sáng lên, thả đâu trên sân cũng lên sao
