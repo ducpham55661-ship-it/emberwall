@@ -656,7 +656,11 @@ function drawSupRings() { // CHỦ DỰ ÁN 02/12 "thêm vòng tròn hỗ trợ"
 function drawHomeCells() { // 04/12 (chủ dự án: các ô tướng đã đặt luôn hiện mờ trên sân): hai ô nhà của mỗi tướng (ô chân + ô trên) tô mờ màu hệ; tướng rời ô thì ô rõ hơn một chút để biết chỗ của nó
   if (!S || !S.heroes) return; ctx.save(); for (const h of S.heroes) { if (h.fused || h.c == null || h.hr == null || h.r < 0) continue; const br = h.hr, x = L.x0 + h.c * L.cw + 5, y0 = L.y0 + Math.max(0, br - 1) * L.ch + 5, hh = L.y0 + (br + 1) * L.ch - 5 - y0, away = h.r !== h.hr || Math.abs(h.x - cx(h.c)) > L.cw * 0.6, rgb = ELRGB[HERO[h.id].el] || '255,255,255';
     ctx.fillStyle = 'rgba(' + rgb + ',' + (away ? 0.16 : 0.08) + ')'; rrp(ctx, x, y0, L.cw - 10, hh, 10); ctx.fill(); ctx.strokeStyle = 'rgba(' + rgb + ',' + (away ? 0.6 : 0.3) + ')'; ctx.lineWidth = 2; if (away) { ctx.setLineDash([8, 6]); } ctx.stroke(); ctx.setLineDash([]); } ctx.restore(); }
-function drawLaneWarn() { drawClosedRows(); drawHomeCells(); // 03/12: hàng có quái đã qua giữa sân mà không tướng nào giữ: mép thành của hàng đó nháy ĐỎ, có dấu chấm than
+function drawGateShield() { // 04/12 (chủ dự án: sao quái cứ lao vào thành bật ra, không thấy thành mất máu): lúc cổng của một hàng đang TỰ ĐỠ (gateT > 0: quái tới sẽ bị hất ra, không mất tim) thì vẽ tấm KHIÊN SÁNG ở mép thành của hàng đó, mờ dần theo thời gian còn lại
+  if (!S || !S.gateT) return; ctx.save(); for (let r = 0; r < L.rows; r++) { const t = S.gateT[r]; if (!(t > 0)) continue; const a = Math.min(1, t / 0.6), cy0 = L.y0 + (r + 0.5) * L.ch, x = L.x0 + 4, pu = 0.75 + 0.25 * Math.sin(vt * 9 + r);
+    ctx.globalCompositeOperation = 'lighter'; glow('ice', x + 6, cy0, L.ch * 0.7, 0.35 * a * pu); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+    ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(20,40,90,' + 0.7 * a + ')'; ctx.lineWidth = 9; ctx.beginPath(); ctx.ellipse(x - 6, cy0, 20, L.ch * 0.46, 0, -1.25, 1.25); ctx.stroke(); ctx.strokeStyle = 'rgba(150,225,255,' + a * pu + ')'; ctx.lineWidth = 5; ctx.stroke(); ctx.strokeStyle = 'rgba(255,255,255,' + 0.9 * a + ')'; ctx.lineWidth = 1.6; ctx.stroke(); ctx.lineCap = 'butt'; } ctx.restore(); }
+function drawLaneWarn() { drawClosedRows(); drawHomeCells(); drawGateShield(); // 03/12: hàng có quái đã qua giữa sân mà không tướng nào giữ: mép thành của hàng đó nháy ĐỎ, có dấu chấm than
   if (!S || !S.enemies || !S.enemies.length) return; const cov = []; for (const o of S.heroes) if (!(o.faint > 0)) { for (let rr = 0; rr < L.rows; rr++) if (rowIn(o, rr)) cov[rr] = 1; }
   const hot = []; for (const e of S.enemies) if (!e.dead && !e.d.chest && !e.d.fly && e.x < cx(7) && !cov[e.row]) hot[e.row] = 1;
   const pu = 0.5 + 0.5 * Math.sin(vt * 7);
@@ -1633,18 +1637,13 @@ function meleeUnstick(h) { // đang đứng lấn vào ô công trình (vừa c�
 function fzCross(h) { // VÒNG 12 (A1): đường đi (dọc rồi ngang) từ chỗ đứng tới ô nhà có cắt hình dạng lai nào không
   const ty = footY(h.r); for (const F of S.heroes) { if (!F.fused || F === h) continue; const fx = L.x0 + (F.c + 1) * L.cw, fb = footY(F.r + 1), top = fb - HERO_H[2] * 1.25, hw = L.cw * 0.95; for (let i = 0; i <= 12; i++) { const u = i / 12, x = u < 0.5 ? h.x : h.x + (h.hx - h.x) * (u - 0.5) * 2, y = u < 0.5 ? h.y + (ty - h.y) * u * 2 : ty; if (Math.abs(x - fx) < hw && y > top + 6 && y < fb) return true; } } return false; }
 const HR = h => h.hr != null ? h.hr : h.r; // 03/12: hàng NHÀ (người chơi đặt); tương trợ, tương khắc tính theo hàng nhà
-function laneCellOk(h, c, r) { // VÒNG 17 (A1): ô (c, r) đứng tạm được khi tiếp viện: ô trống trong lưới, không ô cháy, hình tướng không đè vũ khí 2x2 / chuồng / nhà tinh linh / dạng lai (heroCellBad), không trùng chỗ tướng khác (ô nhà, chỗ đang đứng, chỗ định tiến tới), đường đi ngang tới đó và đường về không xuyên qua tướng khác
-  if (c < 0 || c >= L.cols || r < 0 || r >= L.rows) return false; const g = S.grid[r][c]; if (g && g !== h) return false; if (lavaAt(c, r) || heroCellBad(c, r)) return false;
-  const x = cx(c), hx0 = cx(h.c), lo = Math.min(x, hx0) - L.cw * 0.45, hi = Math.max(x, hx0) + L.cw * 0.45;
-  for (const o of S.heroes) if (o !== h && !o.dead) { if (o.r === r && (Math.abs(o.hx - x) < L.cw * 0.8 || Math.abs(o.x - x) < L.cw * 0.8 || (o.advX && Math.abs(o.advX - x) < L.cw * 0.8) || o.lc === c)) return false; if (c !== h.c && (o.r === r || o.r === h.hr) && o.x > lo && o.x < hi) return false; }
-  if (S.grid[r][c] && S.grid[r][c].res) return false;
-  if (c !== h.c || r !== HR(h)) { const tx = homeX(c, r); if (standBad(h, tx, r)) return false; /* VÒNG 18 (A2): chỗ đứng thật không đè khối lớn */
-    for (const o of S.heroes) if (o !== h && !o.dead && o.r >= 0 && Math.abs(o.r - r) === 1 && (Math.abs(o.x - tx) < L.cw * 0.8 || Math.abs(o.hx - tx) < L.cw * 0.8)) return false; /* VÒNG 18 (A2): hàng kề: cách tướng khác từ 0,8 ô theo x */
-    const lo2 = Math.min(h.r, r), hi2 = Math.max(h.r, r), hc2 = clamp(Math.floor((h.x - L.x0) / L.cw), 0, L.cols - 1); for (let rr = lo2 + 1; rr < hi2; rr++) { for (const o of S.heroes) if (o !== h && !o.dead && o.r === rr && Math.abs(o.x - h.x) < L.cw * 0.75) return false; const g2 = S.grid[rr][hc2]; if (g2 && g2.unit && !g2.dead && g2.k !== 'trap') return false; } } /* VÒNG 18 (A2): đường đi DỌC sang hàng mới không xuyên qua tướng / công trình ở các hàng giữa */
+function laneCellOk(h, c, r) { // 04/12 (chủ dự án: tướng đứng im không thấy đi đánh): NỚI luật chỗ đứng khi tiếp viện. Trước đây cấm rất nhiều (hàng kề có tướng, đường đi cắt tướng khác, sát khối lớn...) nên thường không tìm được ô và tướng đứng im. Nay chỉ cần: trong sân, hàng đang mở, ô không có công trình / tướng khác (ô thân của tướng khác thì đứng tạm được), không cháy, không trùng chỗ một tướng đang đứng trong hàng đó
+  if (c < 0 || c >= L.cols || r < 0 || r >= L.rows || r < rowLo() || r > rowHi()) return false; const g = S.grid[r][c]; if (g && g !== h && !g.hup && !(g.res && !g.fzr)) return false; if (lavaAt(c, r)) return false;
+  const x = cx(c); for (const o of S.heroes) if (o !== h && !o.dead && o.r === r && (Math.abs(o.x - x) < L.cw * 0.6 || o.lc === c)) return false;
   return true;
 }
 function laneCol(h, r) { // ô trống gần cột nhà nhất trong hàng r (xa nhất 2 ô); không có thì -1
-  for (const d of [0, -1, 1, -2, 2]) { const c = h.c + d; if (laneCellOk(h, c, r)) return c; } return -1;
+  for (const d of [0, -1, 1, -2, 2, -3, 3, -4, 4]) { const c = h.c + d; if (laneCellOk(h, c, r)) return c; } return -1;
 }
 function laneEvict(c, r, me) { for (const o of S.heroes) if (o !== me && o.hr != null && o.r === r && o.r !== o.hr && Math.abs(o.hx - cx(c)) < L.cw * 0.8) { laneHome(o); if (o.faint > 0 || o.frz > 0) { o.x = o.hx; o.y = footY(o.r); } } } // VÒNG 17 (A1): có quân vừa đặt vào ô mà tướng TIẾP VIỆN đang đứng tạm: tướng đó về nhà ngay (gục / đóng băng thì loé về)
 function laneHome(h) { if (h.r === h.hr) return; h.r = h.hr; h.lc = null; h.hx = homeX(h.c, h.r); h.advX = 0; h.lnT = 0.6; } // về ô nhà (homeFix chỉnh lại chỗ đứng trong ô sau nửa giây)
@@ -2237,7 +2236,7 @@ function evoTick(dt) { // chạy theo giờ thật (không bị làm chậm)
   if (p < 0.3 && E.t >= 0.3) { flash(0.14); shake(0.3, 6); confetti(h.x, h.y - 80); burst(h.x, h.y - 60, '#fff6c0', 50, 380, 1); burst(h.x, h.y - 60, EL[HERO[h.id].el].c, 24, 300, 0); ring(h.x, h.y - 10, 'gold', 20, 320, 0.8, 14); ring(h.x, h.y - 10, 'white', 10, 200, 0.5, 8); fxo('rune', h.x, h.y, 1.4, 260); boom(0.5, 0.16, 900); }
   if (E.t > 1.2) S.evo = null; /* VÒNG 12 (A3): EVOLVED chỉ còn dải nhỏ trên đầu tướng 1,2 giây */
 }
-function fxGate(e) { if (NOFX) return; fxo('flash', L.loseX + 10, e.y - 40, 0.25, 70, 0, 0, 0, 'gold'); ring(L.loseX + 6, e.y - 30, 'gold', 8, 70, 0.3, 6); if (!(S.danger && S.time < S.danger.until)) banner('PUSHED BACK!', '#ffe8a0', 1.2); /* VÒNG 13 (C4): vào làn, gộp, không chồng */ boom(0.12, 0.07, 700); }
+function fxGate(e) { if (NOFX) return; fxo('flash', L.loseX + 10, e.y - 40, 0.25, 70, 0, 0, 0, 'gold'); ring(L.loseX + 6, e.y - 30, 'gold', 8, 70, 0.3, 6); if (!(S.danger && S.time < S.danger.until)) banner('PUSHED BACK!', '#ffe8a0', 1.2); text(e.x + 50, e.y - e.h - 6, 'SHIELD', '#bfeeff', 20, 0.8); /* VÒNG 13 (C4): vào làn, gộp, không chồng */ boom(0.12, 0.07, 700); }
 function pressSpawn(WV, s) { // VÒNG 11 (A3): TOÁN DỒN ÉP: con đầu tiên chọn 2 hàng liền nhau đang YẾU nhất (hàng 1-6), cả bầy dồn vào đó, máu lì theo sức đội
   const PR = S.LV.press[S.wave - 1]; if (!WV.prRows || !WV.prGo) { WV.prGo = 1; if (WV.prRows) { banner('HORDE PUSH: ' + prTxt(WV, PR) + '!', '#ff7a5a', 3); S.stats.press = (S.stats.press || 0) + 1; } else pressRows(WV, PR, 0); }
   const nr = WV.prRows.length, i = WV.prI++, e = spawnEnemy(s.type, mapRow(WV.prRows[i % nr]), L.spawnX + Math.floor(i / nr) * 38 + rnd() * 10); if (e) { e.hp = e.max = e.max * PR.hp * clamp(teamPw() / (S.LV.ref * (S.LV.raidRef || 1.2)), 1, 3); e.press = 1; if (PR.run) e.raid = 1; } }
@@ -4800,7 +4799,7 @@ function draw() {
   let sx = 0, sy = 0; if (shakeT > 0 && !(S && S.pause && scene === 'play')) { /* 03/12 (chủ dự án: bảng tạm dừng rung quá): đang tạm dừng thì không rung màn hình */ sx = (Math.random() - 0.5) * shakeA; sy = (Math.random() - 0.5) * shakeA; }
   ctx.setTransform(sc, 0, 0, sc, ox + sx * sc, oy + sy * sc);
   ctx.save(); ctx.beginPath(); ctx.rect(-EX - 1, 0, W + 2 * EX + 2, H); ctx.clip();
-  if (scene === 'load') drawLoad(); else if (scene === 'menu') { drawMenu(); ctx.globalAlpha = 0.55; txt('build 04/12 02:32', W - 8, H - 9, 13, '#d8ccec', 'right', 0); ctx.globalAlpha = 1; /* DẤU BẢN: đổi mỗi lần đẩy lên web (để chủ dự án biết đang chơi bản nào) */ } else if (scene === 'team') drawTeam(); else if (scene === 'map') LV50.draw(); else { drawGame(); if (scene === 'end') drawEnd(); else if (S && S.rdy) { ctx.fillStyle = 'rgba(10,4,18,.55)'; ctx.fillRect(-EX, 0, W + 2 * EX, H); txt('Get ready...', W / 2, H / 2 - 20, 46, '#ffe46a', 'center', '#3a1a08'); } }
+  if (scene === 'load') drawLoad(); else if (scene === 'menu') { drawMenu(); ctx.globalAlpha = 0.55; txt('build 04/12 02:39', W - 8, H - 9, 13, '#d8ccec', 'right', 0); ctx.globalAlpha = 1; /* DẤU BẢN: đổi mỗi lần đẩy lên web (để chủ dự án biết đang chơi bản nào) */ } else if (scene === 'team') drawTeam(); else if (scene === 'map') LV50.draw(); else { drawGame(); if (scene === 'end') drawEnd(); else if (S && S.rdy) { ctx.fillStyle = 'rgba(10,4,18,.55)'; ctx.fillRect(-EX, 0, W + 2 * EX, H); txt('Get ready...', W / 2, H / 2 - 20, 46, '#ffe46a', 'center', '#3a1a08'); } }
   if (codex) drawCodex();
   if (HEROV) drawHeroes(); if (SHOPV) drawShop(); if (UNLV) drawUnlock(); // KIM CƯƠNG: kho tướng, cửa hàng, hoạt cảnh mở khoá nằm trên cùng
   ctx.restore();

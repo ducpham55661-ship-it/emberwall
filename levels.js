@@ -181,7 +181,7 @@ window.LV50 = (function () {
       const ef = g => { let c = 1; if (k === 4) try { c = (CAN50[g + 1] || [1])[0] || 1; } catch (e) { } return (ADJ[g + 1] || 1) * c; };
       hp *= (k === 4 ? Math.sqrt(ef(tgi - 1) * ef(tgi + 1)) : ef(tgi)) * ZK2[z - 5] * KP2[k] * (ADJ2[gi + 1] || 1);
     }
-    C.hpMul = T.hpMul * hp * (gi === 9 ? 0.75 : 1) /* 04/12: màn trùm 10 đo lại chỉ thắng ~60% sau các luật mới: máu quái còn 75% */; C.seedK = gi * 17;
+    C.hpMul = T.hpMul * hp * 0.82 /* 04/12 (chủ dự án lần 2: game đang khó quá): máu quái mọi màn từ màn 2 còn 82% */ * (gi === 9 ? 0.75 : 1) /* 04/12: màn trùm 10 đo lại chỉ thắng ~60% sau các luật mới: máu quái còn 75% */; C.seedK = gi * 17;
     if (z === 0 && k >= 3) { C.mercy = k >= 8 ? 2 : k >= 5 ? 3 : 4; C.hCap = k >= 7 && k <= 8 ? [1, n, 7, 6] : [1, n, 5, 4]; /* VÒNG 17 (thiết kế màn): màn 8, 9 trần tim mỗi đợt 6 (trần 4 làm máy lười thắng 100% dù máu quái tăng) */ C.bossMul = (T.bossMul || 0.12) + 0.025 * k; if (k === 9) { C.bossMul *= 0.65; C.bossLoss = 2; } /* 04/12: màn trùm 10 khó lên sau khi vũ khí bị rút tầm: máu trùm còn 65%, trùm lọt chỉ mất 2 tim */ } // vùng 1 từ màn 4: bớt nương tay (màn gốc nương rất nhiều cho người mới)
     if (k === 9) { C.boss = EN[bossOf(z)] ? bossOf(z) : T.boss; C.bossMul = BOSS_MUL[tz] * 0.8; C.bossRest = Math.max(T.bossRest || 0, 5); if (z === 0) { C.bossLoss = 3; C.bossMul = 1.1; } /* 04/12: quái ít đi thì chiêu nạp chậm hơn, trùm thành khó: máu trùm còn 80% (màn 10: 2,0 -> 1,1) */ }
     else if (z === 0) { C.boss = T.boss; } // vùng 1: ogre nhỏ cuối màn như màn 1 gốc
