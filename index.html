@@ -5270,7 +5270,7 @@ function draw() {
   let sx = 0, sy = 0; if (shakeT > 0 && !(S && S.pause && scene === 'play')) { /* 03/12 (chủ dự án: bảng tạm dừng rung quá): đang tạm dừng thì không rung màn hình */ sx = (Math.random() - 0.5) * shakeA; sy = (Math.random() - 0.5) * shakeA; }
   ctx.setTransform(sc, 0, 0, sc, ox + sx * sc, oy + sy * sc);
   ctx.save(); ctx.beginPath(); ctx.rect(-EX - 1, 0, W + 2 * EX + 2, H); ctx.clip();
-  if (scene === 'load') drawLoad(); else if (scene === 'menu') { drawMenu(); ctx.globalAlpha = 0.55; txt('build 04/12 13:16', W - 8, H - 9, 13, '#d8ccec', 'right', 0); ctx.globalAlpha = 1; /* DẤU BẢN: đổi mỗi lần đẩy lên web (để chủ dự án biết đang chơi bản nào) */ } else if (scene === 'team') drawTeam(); else if (scene === 'map') LV50.draw(); else { drawGame(); if (scene === 'end') drawEnd(); else if (S && S.rdy && !S.bossIn && !(S.waveOn && S.enemies.some(e => !e.dead))) { /* GD VÒNG 22 (C6): còn quái trên sân thì không phủ 'Get ready...' giữa đợt */ /* GD VÒNG 21 (C5): băng tên trùm đang hiện thì không có 'Get ready...' (băng hiện riêng 1,5 giây) */ ctx.fillStyle = 'rgba(10,4,18,.55)'; ctx.fillRect(-EX, 0, W + 2 * EX, H); txt('Get ready...', W / 2, H / 2 - 20, 46, '#ffe46a', 'center', '#3a1a08'); } }
+  if (scene === 'load') drawLoad(); else if (scene === 'menu') { drawMenu(); ctx.globalAlpha = 0.55; txt('build 04/12 13:23', W - 8, H - 9, 13, '#d8ccec', 'right', 0); ctx.globalAlpha = 1; /* DẤU BẢN: đổi mỗi lần đẩy lên web (để chủ dự án biết đang chơi bản nào) */ } else if (scene === 'team') drawTeam(); else if (scene === 'map') LV50.draw(); else { drawGame(); if (scene === 'end') drawEnd(); else if (S && S.rdy && !S.bossIn && !(S.waveOn && S.enemies.some(e => !e.dead))) { /* GD VÒNG 22 (C6): còn quái trên sân thì không phủ 'Get ready...' giữa đợt */ /* GD VÒNG 21 (C5): băng tên trùm đang hiện thì không có 'Get ready...' (băng hiện riêng 1,5 giây) */ ctx.fillStyle = 'rgba(10,4,18,.55)'; ctx.fillRect(-EX, 0, W + 2 * EX, H); txt('Get ready...', W / 2, H / 2 - 20, 46, '#ffe46a', 'center', '#3a1a08'); } }
   if (codex) drawCodex();
   if (HEROV) drawHeroes(); if (SHOPV) drawShop(); if (UNLV) drawUnlock(); // KIM CƯƠNG: kho tướng, cửa hàng, hoạt cảnh mở khoá nằm trên cùng
   ctx.restore();
@@ -5670,7 +5670,8 @@ let BOT_BASE = 0; const heroLocked = id => winGate(id) ? true : BOT_BASE ? !(BAS
 function heroShard(id) { const need = SHARD_NEED[TIER[id] || 0], v = SHARDS[id] || 0; return heroLocked(id) ? [Math.min(v, need), need] : [need, need]; }
 const heroReady = id => !winGate(id) && heroLocked(id) && (SHARDS[id] || 0) >= SHARD_NEED[TIER[id] || 0]; // đủ mảnh, chờ bấm UNLOCK!
 const heroExtra = id => heroLocked(id) ? Math.max(0, (SHARDS[id] || 0) - SHARD_NEED[TIER[id] || 0]) : SHARDS[id] || 0; // mảnh thừa: chỉ lưu và hiện "+N"
-function gemsAdd(n) { GEMS = Math.max(0, Math.min(999999, GEMS + n)); if (!BOT_MODE) save('gems', GEMS); }
+function gemsAdd(n) { GEMS = Math.max(0, Math.min(999999, GEMS + n)); if (!BOT_MODE) save('gems', GEMS); if (GEMS > 0 && !GEM_SEEN) { GEM_SEEN = 1; if (!BOT_MODE) save('gemSeen', 1); } }
+let GEM_SEEN = 0; try { GEM_SEEN = load('gemSeen', 0) ? 1 : 0; } catch (e) { } const gemOn = () => GEM_SEEN || GEMS > 0; /* 04/12 (chủ dự án: kim cương chỉ hiện khi người chơi đã có kim cương đầu tiên): chưa từng có kim cương thì ẩn mọi ô số kim cương */
 function shardsAdd(id, n) { SHARDS[id] = Math.min(9999, (SHARDS[id] || 0) + n); if (!BOT_MODE) save('shards', SHARDS); }
 const HZONE = { cinder: 2, rowan: 3, bjorn: 4, opal: 5, sable: 6, thorn: 7 /* VÒNG 20 (D1): lô D */ }; // VÒNG 17 (A3): LÔ C MỞ THEO VÙNG: tới vùng này mới rơi mảnh / bày ở cửa hàng; trước đó thẻ ghi 'Reach Zone N'
 const zoneNow = () => { try { return window.LV50 && LV50.frontier ? Math.floor(Math.max(0, LV50.frontier()) / 10) + 1 : 1; } catch (e) { return 1; } };
@@ -5702,8 +5703,8 @@ function shopBtn(x, y, w, h) { // ô kính CỬA HÀNG: số kim cương + chữ
   const rdy = HIDS.some(heroReady), p = 0.5 + 0.5 * Math.sin(vt * 5);
   if (rdy) { ctx.globalCompositeOperation = 'lighter'; glow('gold', x + w / 2, y + h / 2, w * 0.7 + 8 * p, 0.3 + 0.2 * p); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; }
   glass3(x, y, w, h, Math.min(18, h / 2), 0.84, '#7fe0ff'); const k = h / 74;
-  ctx.font = font(Math.round(24 * k)); const s = '' + GEMS, tw = ctx.measureText(s).width + 30 * k, gx = x + w / 2 - tw / 2; gemIcon(gx + 12 * k, y + h * 0.36, 1.05 * k); txt3(s, gx + 28 * k, y + h * 0.36 + 1, Math.round(24 * k), '#c8f6ff', 'left', w - 40);
-  txt3('SHOP', x + w / 2, y + h * 0.74, Math.round(20 * k), '#ffe46a', 'center', w - 10);
+  ctx.font = font(Math.round(24 * k)); const s = '' + GEMS, tw = ctx.measureText(s).width + 30 * k, gx = x + w / 2 - tw / 2; if (gemOn()) { gemIcon(gx + 12 * k, y + h * 0.36, 1.05 * k); txt3(s, gx + 28 * k, y + h * 0.36 + 1, Math.round(24 * k), '#c8f6ff', 'left', w - 40); }
+  txt3('SHOP', x + w / 2, gemOn() ? y + h * 0.74 : y + h / 2 + 1, Math.round((gemOn() ? 20 : 24) * k), '#ffe46a', 'center', w - 10);
   if (rdy) { const bx = x + w - 8, by = y + 8, r = 12 + 1.5 * p; ctx.fillStyle = '#e8343a'; ctx.beginPath(); ctx.arc(bx, by, r, 0, 7); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5; ctx.stroke(); txt3('!', bx, by + 1, 18, '#fff'); }
 }
 function shopGen(d, n) { // 4 ô mảnh: ô 1 = tướng khoá gần mở nhất; 3 ô còn lại là tướng khoá khác (ngẫu nhiên), hết tướng khoá thì tướng đã mở (mảnh thừa), không trùng
@@ -5795,7 +5796,7 @@ function drawShop() { // CỬA HÀNG MẢNH: 4 ô mảnh của ngày + làm mớ
   const PX = 96, PY = 14, PW = 1088, PH = 692; U.panel = [PX, PY, PW, PH]; glass3(PX, PY, PW, PH, 24, 0.95, '#7fe0ff');
   ctx.save(); rrp(ctx, PX, PY, PW, PH, 24); ctx.clip(); const hg = ctx.createLinearGradient(0, PY, 0, PY + 110); hg.addColorStop(0, 'rgba(80,200,255,.22)'); hg.addColorStop(1, 'rgba(80,200,255,0)'); ctx.fillStyle = hg; ctx.fillRect(PX, PY, PW, 110); ctx.restore();
   gemIcon(PX + 46, PY + 42, 1.7); txt3('HERO SHOP', PX + 80, PY + 42, 38, '#bff4ff', 'left'); txt3('Collect shards to unlock new heroes', PX + 82, PY + 80, 18, '#a8c8e0', 'left', 460);
-  { const bx = PX + PW - 300, bw = 196; glass3(bx, PY + 18, bw, 50, 25, 0.9, '#7fe0ff'); gemIcon(bx + 28, PY + 43, 1.3); txt3('' + GEMS, bx + 50, PY + 44, 28, '#fff', 'left', bw - 60); }
+  if (gemOn()) { const bx = PX + PW - 300, bw = 196; glass3(bx, PY + 18, bw, 50, 25, 0.9, '#7fe0ff'); gemIcon(bx + 28, PY + 43, 1.3); txt3('' + GEMS, bx + 50, PY + 44, 28, '#fff', 'left', bw - 60); }
   { const hx = PX + PW - 470, hw = 156; solid3(hx, PY + 18, hw, 50, 25, '#8a7cff', '#5040c0'); txt3('HEROES', hx + hw / 2, PY + 44, 24, '#fff', 'center', hw - 16); if (HIDS.some(heroReady)) { const p = 0.5 + 0.5 * Math.sin(vt * 5); ctx.fillStyle = '#e8343a'; ctx.beginPath(); ctx.arc(hx + hw - 6, PY + 20, 11 + 1.5 * p, 0, 7); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5; ctx.stroke(); txt3('!', hx + hw - 6, PY + 21, 18, '#fff'); } U.heroes = [hx - 4, PY + 10, hw + 8, 66]; } // sang KHO TƯỚNG
   { const cx0 = PX + PW - 56, cy0 = PY + 43; glass3(cx0 - 34, cy0 - 30, 68, 60, 20, 0.85, '#f2eaff'); ctx.strokeStyle = '#fff'; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(cx0 - 12, cy0 - 12); ctx.lineTo(cx0 + 12, cy0 + 12); ctx.moveTo(cx0 + 12, cy0 - 12); ctx.lineTo(cx0 - 12, cy0 + 12); ctx.stroke(); ctx.lineCap = 'butt'; U.close = [cx0 - 46, cy0 - 40, 92, 80]; }
   const CW = 236, CH = 352, GX = 20, x0 = PX + (PW - (4 * CW + 3 * GX)) / 2, y0 = PY + 108, IH = 168, rk = V.rrT > 0 ? V.rrT / 0.5 : 0;
@@ -5911,7 +5912,7 @@ function drawHeroes() { const V = HEROV, U = V.ui = { unl: [], cards: [] }, dtm 
   ctx.globalAlpha = Math.min(1, V.t * 5); ctx.fillStyle = 'rgba(4,6,14,.86)'; ctx.fillRect(-EX, 0, W + 2 * EX, H); ctx.globalAlpha = 1;
   const PX = 96, PY = 14, PW = 1088, PH = 692; U.panel = [PX, PY, PW, PH]; glass3(PX, PY, PW, PH, 24, 0.95, '#c4b6ff');
   const nU = HIDS.filter(id => !heroLocked(id)).length; txt3('HEROES', PX + 30, PY + 42, 38, '#e0d6ff', 'left'); txt3('Win stages and visit the Shop for shards', PX + 32, PY + 80, 18, '#b8b0d8', 'left', 560);
-  { const bx = PX + PW - 300, bw = 196; glass3(bx, PY + 18, bw, 50, 25, 0.9, '#7fe0ff'); gemIcon(bx + 28, PY + 43, 1.3); txt3('' + GEMS, bx + 50, PY + 44, 28, '#fff', 'left', bw - 60); }
+  if (gemOn()) { const bx = PX + PW - 300, bw = 196; glass3(bx, PY + 18, bw, 50, 25, 0.9, '#7fe0ff'); gemIcon(bx + 28, PY + 43, 1.3); txt3('' + GEMS, bx + 50, PY + 44, 28, '#fff', 'left', bw - 60); }
   { const cx0 = PX + PW - 56, cy0 = PY + 43; glass3(cx0 - 34, cy0 - 30, 68, 60, 20, 0.85, '#f2eaff'); ctx.strokeStyle = '#fff'; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(cx0 - 12, cy0 - 12); ctx.lineTo(cx0 + 12, cy0 + 12); ctx.moveTo(cx0 + 12, cy0 - 12); ctx.lineTo(cx0 - 12, cy0 + 12); ctx.stroke(); ctx.lineCap = 'butt'; U.close = [cx0 - 46, cy0 - 40, 92, 80]; }
   // 02/12 chủ dự án: "owned là gì? sao nhiều thông tin vậy?" -> RÚT GỌN: hai nhóm YOUR HEROES / LOCKED; tướng đã mở chỉ ảnh + tên (độ hiếm bằng màu viền, mảnh thừa là chip +N nhỏ); tướng khoá: ảnh tối, ổ khoá nhỏ, thanh x/y hoặc nút UNLOCK!
   const own = HIDS.filter(id => !heroLocked(id)).sort((a, b) => (TIER[a] || 0) - (TIER[b] || 0)), lock = HIDS.filter(heroLocked).sort((a, b) => (heroReady(b) ? 1 : 0) - (heroReady(a) ? 1 : 0) || (winGate(a) || 99) - (winGate(b) || 99) || (TIER[a] || 0) - (TIER[b] || 0)), groups = [['YOUR HEROES', own, '#b6f7a8'], ['LOCKED', lock, '#cbbbd8']].filter(g => g[1].length);
