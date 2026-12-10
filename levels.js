@@ -523,5 +523,5 @@ window.LV50 = (function () {
     }
     ctx.restore(); mArrows(); // 20 ZONE: hết khung cắt của hàng thẻ; mũi tên trái / phải và vạch vị trí
   }
-  return { init, enter, restore, cfg, cur, onStart, onEnd, won: isWon, hasNext, again, pick, tease, open: z => z == null ? openMap() : mDrag ? null /* 20 ZONE: đang nhấn trên hàng thẻ cuộn: thả tay mới mở (menuTap) */ : openZone(z), openMap, NZ, NL, bgFor, bossOf, slot, get mSc() { return mSc; }, mScroll: v => { mTo = mSnap(v); }, mJump: v => { mSc = clamp(v, 0, mMax()); mTo = null; mV = 0; }, draw, menuCards, newMons, monsOf, total, frontier, levelOpen: open, ZONES, CHAL, STAR_REQ, get P() { return P; }, setP: p => { P = p; }, get cam() { return cam; } };
+  return { go, init, enter, restore, cfg, cur, onStart, onEnd, won: isWon, hasNext, again, pick, tease, open: z => z == null ? openMap() : mDrag ? null /* 20 ZONE: đang nhấn trên hàng thẻ cuộn: thả tay mới mở (menuTap) */ : openZone(z), openMap, NZ, NL, bgFor, bossOf, slot, get mSc() { return mSc; }, mScroll: v => { mTo = mSnap(v); }, mJump: v => { mSc = clamp(v, 0, mMax()); mTo = null; mV = 0; }, draw, menuCards, newMons, monsOf, total, frontier, levelOpen: open, ZONES, CHAL, STAR_REQ, get P() { return P; }, setP: p => { P = p; }, get cam() { return cam; } };
 })();

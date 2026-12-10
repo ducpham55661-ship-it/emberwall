@@ -23,24 +23,25 @@
   // ================= SDK =================
   function sdkCall(f) { try { if (G.sdk) f(G.sdk); } catch (e) { lg('sdk err ' + (e && e.message)); } }
   if (ON_CG && !TEST) {
+    G.dataWait = 1; /* 10/12: index.html chờ bản lưu CrazyGames trước khi coi là người mới */
     const sc = document.createElement('script'); sc.src = 'https://sdk.crazygames.com/crazygames-sdk-v3.js'; sc.async = true;
     sc.onload = async () => {
       try {
-        const SDK = window.CrazyGames && window.CrazyGames.SDK; if (!SDK) return; await SDK.init();
-        if (SDK.environment !== 'crazygames' && SDK.environment !== 'local') { lg('sdk env ' + SDK.environment); return; }
+        const SDK = window.CrazyGames && window.CrazyGames.SDK; if (!SDK) { G.dataWait = 0; return; } await SDK.init();
+        if (SDK.environment !== 'crazygames' && SDK.environment !== 'local') { lg('sdk env ' + SDK.environment); G.dataWait = 0; return; }
         G.sdk = SDK; G.env = SDK.environment; lg('sdk ok ' + G.env);
         const applyMute = () => { let m = false; try { m = !!(SDK.game.settings && SDK.game.settings.muteAudio); } catch (e) { } if (m && !G.cgMute) { G.mutePrev = muted; muted = true; } else if (!m && G.cgMute) { muted = G.mutePrev == null ? muted : G.mutePrev; } G.cgMute = m; };
         applyMute(); try { SDK.game.addSettingsChangeListener(applyMute); } catch (e) { }
         try { /* 04/12: LƯU TIẾN TRÌNH qua Data Module của CrazyGames (yêu cầu khi nộp): toàn bộ khoá emw_* gộp thành một gói 'emw_all'. Mở game trên máy mới: có gói trên CrazyGames mà máy chưa có tiến trình thì chép về rồi tải lại trang. Sau đó mỗi 3 giây gói lại nếu có thay đổi */
           const D = SDK.data; if (D && D.getItem) { const snap = () => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf('emw_') === 0) o[k] = localStorage.getItem(k); } return JSON.stringify(o); };
             let cloud = null; try { cloud = D.getItem('emw_all'); } catch (e) { }
-            const localHas = (() => { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf('emw_') === 0 && k !== 'emw_cgSync') return true; } return false; })();
+            const has = g => { try { const a = JSON.parse(g('emw_prog') || '{}') || {}, b = JSON.parse(g('emw_w50') || '{}') || {}; return Object.keys(a).some(k => a[k] > 0) || (b.s || []).some(v => v > 0); } catch (e) { return false; } }, localHas = has(k => localStorage.getItem(k)); /* 10/12: game tự ghi emw_w50 rỗng ngay lúc mở, nên phải xét ĐÃ THẮNG MÀN NÀO CHƯA, không xét 'có khoá nào không' (trước: bản lưu không bao giờ được chép về) */
             if (cloud && !localHas && !sessionStorage.getItem('emw_cgRestored')) { try { const o = JSON.parse(cloud); for (const k in o) localStorage.setItem(k, o[k]); sessionStorage.setItem('emw_cgRestored', '1'); location.reload(); return; } catch (e) { } }
-            let last = ''; setInterval(() => { try { const v = snap(); if (v !== last) { last = v; D.setItem('emw_all', v); } } catch (e) { } }, 3000); lg('sdk data ok'); } } catch (e) { lg('sdk data fail'); }
+            let last = ''; setInterval(() => { try { const v = snap(); if (v !== last) { last = v; D.setItem('emw_all', v); } } catch (e) { } }, 3000); lg('sdk data ok'); } G.dataWait = 0; } catch (e) { lg('sdk data fail'); G.dataWait = 0; }
         if (scene === 'load') { sdkCall(s => s.game.loadingStart()); G.loading = true; }
-      } catch (e) { lg('sdk init fail ' + (e && e.message)); G.sdk = null; G.env = 'none'; }
+      } catch (e) { lg('sdk init fail ' + (e && e.message)); G.sdk = null; G.env = 'none'; G.dataWait = 0; }
     };
-    sc.onerror = () => lg('sdk load fail'); document.head.appendChild(sc);
+    sc.onerror = () => { lg('sdk load fail'); G.dataWait = 0; }; document.head.appendChild(sc);
   }
   const adsOk = () => G.env === 'test' || (G.sdk && G.env === 'crazygames');
   function audioOff() { try { if (AC && AC.state === 'running') AC.suspend(); } catch (e) { } }
