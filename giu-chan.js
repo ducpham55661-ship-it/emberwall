@@ -179,6 +179,25 @@
       if (tc) redDot(tx + tw - 6, ty + 4); U.tro = [tx - 4, ty - 4, tw + 8, th + 8]; }
     const g = nearGoals()[0]; if (g) { const gy = y + h + 14, gw = 290; ctx.fillStyle = 'rgba(16,6,18,.78)'; rrp(ctx, x, gy, gw, 40, 20); ctx.fill(); ctx.strokeStyle = 'rgba(255,216,106,.5)'; ctx.lineWidth = 2; ctx.stroke(); if (g[2] === 'star') { starPath(ctx, x + 22, gy + 20, 11); ctx.fillStyle = '#ffd93a'; ctx.fill(); } else if (g[2] === 'shard') shardIcon(x + 22, gy + 20, 11); else if (g[2] === 'tro') { const mi = IMG['huy_' + g[3]] || lazy('huy_' + g[3]); if (mi) ctx.drawImage(mi, x + 4, gy + 2, 36, 36); } else giftIcon(x + 22, gy + 22, 0.7); G.goalTro = g[2] === 'tro'; txt3(g[1], x + 42, gy + 21, 17, '#ffe8c8', 'left', gw - 52); U.goal = [x, gy, gw, 40]; }
   }
+  function drawDG() { // 13/12 GIỮ CHÂN NGÀY SAU: thắng trận ĐẦU TIÊN trong ngày -> bảng QUÀ NGÀY hiện ngay trên màn thắng (người mới chưa từng mở menu vẫn thấy): nhận quà hôm nay, thấy rõ quà NGÀY MAI
+    const U = ui(), D = G.dg, k = Math.min(1, (D.t += 1 / 60) * 4), cur = giftIdx(), nx = (cur + 1) % 7;
+    ctx.globalAlpha = k * 0.86; ctx.fillStyle = '#04060e'; ctx.fillRect(-EX, 0, W + 2 * EX, H); ctx.globalAlpha = k;
+    const PW = 680, PH = 476, PX = W / 2 - PW / 2, PY = 118 + (1 - k) * 30; glass3(PX, PY, PW, PH, 26, 0.96, '#ffb06a');
+    ctx.globalCompositeOperation = 'lighter'; glow('gold', W / 2, PY + 112, 150 + 10 * Math.sin(vt * 4), 0.4); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = k;
+    txt3('DAILY GIFT!', W / 2, PY + 40, 40, '#ffe46a', 'center', 560);
+    if (!chestImg(W / 2, PY + 166, 112 + 4 * Math.sin(vt * 6), 0)) giftIcon(W / 2, PY + 118, 2);
+    { const s1 = '+' + GIFT[cur] + ' gems today'; ctx.font = font(Math.max(30, MINZ || 0)); const tw = Math.min(300, ctx.measureText(window.LT ? LT(s1) : s1).width); gemIcon(W / 2 + 18 - tw / 2 - 26, PY + 196, 1.3); txt3(s1, W / 2 + 18, PY + 198, 30, '#c8f6ff', 'center', 300); }
+    const TW2 = 82, TG = 8, tx0 = W / 2 - (7 * TW2 + 6 * TG) / 2, ty = PY + 230, TH = 96;
+    for (let i = 0; i < 7; i++) { const x = tx0 + i * (TW2 + TG), now = i === cur, tm = i === nx, got = i < cur;
+      if (tm) { ctx.globalCompositeOperation = 'lighter'; glow('nature', x + TW2 / 2, ty + TH / 2, 70 + 6 * Math.sin(vt * 5), 0.35); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = k; }
+      glass3(x, ty, TW2, TH, 14, now || tm ? 0.95 : 0.7, now ? '#ffe46a' : tm ? '#7dea6a' : i === 6 ? '#c89aff' : 'rgba(255,255,255,.3)');
+      txt3(now ? 'Today' : tm ? 'Tomorrow' : 'Day ' + (i + 1), x + TW2 / 2, ty + 17, now || tm ? 15 : 16, now ? '#ffe46a' : tm ? '#b8ffa8' : '#d8c8e8', 'center', TW2 - 6);
+      if (i === 6) { if (!chestImg(x + TW2 / 2, ty + 70, 54, 0)) giftIcon(x + TW2 / 2, ty + 48, 0.8); } else gemIcon(x + TW2 / 2, ty + 50, 0.85);
+      txt3('+' + GIFT[i], x + TW2 / 2, ty + 80, 19, '#c8f6ff', 'center', TW2 - 8);
+      if (got) { ctx.fillStyle = '#2fae3e'; ctx.beginPath(); ctx.arc(x + TW2 - 14, ty + 14, 10, 0, 7); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x + TW2 - 19, ty + 14); ctx.lineTo(x + TW2 - 15, ty + 18); ctx.lineTo(x + TW2 - 9, ty + 10); ctx.stroke(); ctx.lineCap = 'butt'; } }
+    txt3('Come back tomorrow: +' + GIFT[nx] + ' gems' + (nx === 6 ? ' and a hero chest!' : '!'), W / 2, ty + TH + 30, 22, '#b8ffa8', 'center', PW - 40);
+    const bx = W / 2 - 140, by = PY + PH - 82, p = 0.5 + 0.5 * Math.sin(vt * 5); btn(bx, by - p * 3, 280, 66, '#7dea6a', '#2f9a3a'); txt('COLLECT', bx + 140, by + 33 - p * 3, 32); U.dgB = [bx, by - 6, 280, 72]; ctx.globalAlpha = 1;
+  }
   function drawPanel() {
     const U = ui(); U.p = {}; const P = U.p, k = Math.min(1, (G.open.t += 1 / 60) * 5);
     ctx.globalAlpha = k; ctx.fillStyle = 'rgba(4,6,14,.86)'; ctx.fillRect(-EX, 0, W + 2 * EX, H); ctx.globalAlpha = 1;
@@ -267,6 +286,8 @@
       if (top && scene === 'menu') drawMenuX(); else ui().gift = ui().goal = ui().tro = null;
       if (top && scene === 'end' && S) drawEndX(); else { ui().dbl = ui().rev = ui().share = ui().gold = null; }
       if (UNLV) drawUnlockX(); else ui().ushare = null;
+      if (top && scene === 'end' && S && S.win && !G.dg && G.dgS !== S && S.endT > 3.2 && giftReady() && !reh() && !G.adOn) { G.dg = { t: 0 }; G.dgS = S; } /* 13/12: quà ngày hiện sau khi đếm sao xong */
+      if (G.dg && (scene !== 'end' || !giftReady())) G.dg = null; if (G.dg) drawDG();
       if (G.open && scene === 'menu') { if (G.open.k === 'tro') drawTro(); else drawPanel(); } else if (G.open) G.open = null;
       if (scene === 'play' && S && S !== G.gS) { G.gS = S; S.gcH0 = S.hearts; if (G.goldNext && !reh()) { G.goldNext = 0; try { giveCard(rollCard(null, 1), false); banner('GOLDEN CARD!', '#ffe46a', 1.6); } catch (e) { lg('gold err ' + e.message); } } } // VÒNG 16: tim đầu trận (huy hiệu Perfect Defense); thẻ vàng xem quảng cáo
       drawToast(); if (G.adOn) drawAd();
@@ -282,7 +303,8 @@
     if (portrait() || scene === 'load') return;
     const { x, y } = toLogic(ev), U = ui(); let eat = false;
     try { audioOn(); } catch (e) { }
-    if (G.open && scene === 'menu') { eat = true; const P = U.p || {}; if (inR2(P.close, x, y)) G.open = null; else if (G.open.k === 'tro') { for (const m of P.m || []) if (inR2(m, x, y)) troClaim(m[4]); } else if (inR2(P.claim, x, y)) claimGift(); else if (inR2(P.bonus, x, y)) claimBonus(); else for (const m of P.m || []) if (inR2(m, x, y)) claimM(m[4]); }
+    if (G.dg) { eat = true; if (G.dg.t > 0.45) { claimGift(); G.dg = null; } } /* 13/12: chạm đâu cũng nhận quà (trẻ không phải tìm nút) */
+    else if (G.open && scene === 'menu') { eat = true; const P = U.p || {}; if (inR2(P.close, x, y)) G.open = null; else if (G.open.k === 'tro') { for (const m of P.m || []) if (inR2(m, x, y)) troClaim(m[4]); } else if (inR2(P.claim, x, y)) claimGift(); else if (inR2(P.bonus, x, y)) claimBonus(); else for (const m of P.m || []) if (inR2(m, x, y)) claimM(m[4]); }
     else if (UNLV && inR2(U.ushare, x, y)) { eat = true; share(); }
     else if (!codex && !HEROV && !SHOPV && !UNLV && scene === 'menu' && inR2(U.tro, x, y)) { eat = true; G.open = { t: 0, k: 'tro' }; beep(620, 0.08); for (const q of TRO) lazy('huy_' + q[0]); }
     else if (!codex && !HEROV && !SHOPV && !UNLV && scene === 'menu' && (inR2(U.gift, x, y) || inR2(U.goal, x, y))) { eat = true; G.open = (G.goalTro && inR2(U.goal, x, y)) ? { t: 0, k: 'tro' } : { t: 0 }; today(); beep(620, 0.08); }
