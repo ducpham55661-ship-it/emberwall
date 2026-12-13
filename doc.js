@@ -50,6 +50,8 @@
   // đặt đúng chỗ chân của nó trên làn dọc. Chạm trên sân đổi ngược về ô ngang.
   const PF = { on: false, anch: 0, h: 20, a: 1.27, b: 0.87, so: 0.88, FX0: 10, FY0: 180, top: 100, bot: 1100, tray: 1150 };
   window.PFIELD = PF;
+  PF.pick = (px, py) => pfPick(px, py);
+  PF.selClient = (X, Y) => { const o = S && S.sel; if (!o) return null; const lat = o.k === 'tower' ? o.y - 44 : o.k === 'mortar' ? o.y - L.ch + 8 : null, x = o.x + (o.ox || 0), yF = o.y + (o.dy || 0), AX = lx(lat != null ? lat : yF - L.foot), AY = ly(x) + L.foot * PF.so, qx = AX + (X - x) * PF.so, qy = AY + (Y - yF) * PF.so, bb = cv.getBoundingClientRect(), dd = cv.width / Math.max(1, bb.width); return [bb.left + qx * PS / dd, bb.top + qy * PS / dd]; }; // cho bộ thử
   function pfGeom() { // tính hình sân dọc theo cỡ màn
     const hud = 8, hudH = 44, nxH = 44, tr1 = Math.min(1.05, (PW - 24) / 694) * 112, tr2 = Math.min(1.05, (PW - 24) / 590) * 112;
     PF.hudY = hud; PF.nxY = hud + hudH + 4; PF.top = PF.nxY + nxH + 2;
@@ -60,12 +62,13 @@
   }
   const lx = y => PF.FX0 + PF.a * (y - L.y0), ly = x => PF.FY0 + PF.b * (L.x1 - x); // mặt đất: điểm ngang -> điểm dọc
   function pfFree() { const D = PS, a = PF.a, b = PF.b, h = PF.h - L.foot; MAIN.setTransform(0, -b * D, a * D, 0, D * (PF.FX0 + a * (h - L.y0)), D * (PF.FY0 + b * L.x1 - h * PF.so)); }
-  function pfAnchor(x, yF) { const D = PS, k = PF.so * D, AX = lx(yF - L.foot), AY = ly(x) + L.foot * PF.so; MAIN.setTransform(k, 0, 0, k, D * AX - k * x, D * AY - k * yF); }
+  function pfAnchor(x, yF, lat) { const D = PS, k = PF.so * D, AX = lx(lat != null ? lat : yF - L.foot), AY = ly(x) + L.foot * PF.so; MAIN.setTransform(k, 0, 0, k, D * AX - k * x, D * AY - k * yF); }
   function upright(m, px, py) { // giữ hình đứng thẳng: bỏ phần xoay của sân, giữ phần xoay/lật riêng của hình
-    const a = PF.a, b = PF.b, so = PF.so, A = -so * m.b / b, B = so * m.a / a, C = -so * m.d / b, Dd = so * m.c / a, cx = m.a * px + m.c * py + m.e, cy = m.b * px + m.d * py + m.f;
+    const a = PF.a, b = PF.b, so = PF.so, A = -so * m.b / b, B = so * m.a / a, C = -so * m.d / b, Dd = so * m.c / a, cy = m.b * px + m.d * py + m.f; let cx = m.a * px + m.c * py + m.e;
+    if (CLAMP) { const mg = CLAMP * PS; cx = Math.max(mg, Math.min(cv.width - mg, cx)); }
     MAIN.setTransform(A, B, C, Dd, cx - (A * px + C * py), cy - (B * px + Dd * py));
   }
-  const free = () => PF.on && !PF.anch && ctx === MAIN;
+  const free = () => PF.on && !PF.anch && ctx === MAIN; let CLAMP = 0; // CLAMP: nửa bề ngang tối thiểu giữ trong màn (chữ, nhãn)
   function hook(g) {
     const di = g.drawImage, ft = g.fillText, st = g.strokeText, ar = g.arc, el = g.ellipse;
     g.drawImage = function (im, ...q) {
@@ -74,8 +77,10 @@
       let x, y, w, h; if (q.length >= 8) { x = q[4]; y = q[5]; w = q[6]; h = q[7]; } else if (q.length >= 4) { x = q[0]; y = q[1]; w = q[2]; h = q[3]; } else { x = q[0]; y = q[1]; w = im.width || 0; h = im.height || 0; }
       const m = this.getTransform(); upright(m, x + w / 2, y + h / 2); try { di.call(this, im, ...q); } finally { this.setTransform(m); }
     };
-    for (const [nm, f0] of [['fillText', ft], ['strokeText', st]]) g[nm] = function (t, x, y, mw) { if (!free()) return mw === undefined ? f0.call(this, t, x, y) : f0.call(this, t, x, y, mw); const m = this.getTransform(); upright(m, x, y); try { mw === undefined ? f0.call(this, t, x, y) : f0.call(this, t, x, y, mw); } finally { this.setTransform(m); } };
+    for (const [nm, f0] of [['fillText', ft], ['strokeText', st]]) g[nm] = function (t, x, y, mw) { if (!free()) return mw === undefined ? f0.call(this, t, x, y) : f0.call(this, t, x, y, mw); const m = this.getTransform(), al = this.textAlign; CLAMP = al === 'center' ? Math.min(150, this.measureText(t).width / PS * 0.5 * PF.so + 8) : 0; try { upright(m, x, y); } finally { CLAMP = 0; } try { mw === undefined ? f0.call(this, t, x, y) : f0.call(this, t, x, y, mw); } finally { this.setTransform(m); } };
     g.arc = function (x, y, ...q) { if (!free()) return ar.call(this, x, y, ...q); const m = this.getTransform(); upright(m, x, y); try { ar.call(this, x, y, ...q); } finally { this.setTransform(m); } };
+    for (const nm of ['fillRect', 'strokeRect']) { const f0 = g[nm]; g[nm] = function (x, y, w, h) { // thanh máu, ô nhỏ ngoài mặt đất: đứng thẳng; mặt đất (độ cao 20) và tấm phủ lớn: xoay theo sân
+      if (!free() || PF.h === 20 || Math.abs(w) > 220 || Math.abs(h) > 110) return f0.call(this, x, y, w, h); const m = this.getTransform(); upright(m, x + w / 2, y + h / 2); try { f0.call(this, x, y, w, h); } finally { this.setTransform(m); } }; }
     g.ellipse = function (x, y, ...q) { if (!free()) return el.call(this, x, y, ...q); const m = this.getTransform(); upright(m, x, y); try { el.call(this, x, y, ...q); } finally { this.setTransform(m); } };
   }
   function anchored(fn, at) { // vẽ cả một quân quanh điểm chân của nó, không xoay
@@ -83,7 +88,7 @@
     window[fn] = function (...q) {
       if (!free()) return f0.apply(this, q);
       const p = at(q); if (!p || !isFinite(p[0]) || !isFinite(p[1])) return f0.apply(this, q);
-      PF.anch++; MAIN.save(); pfAnchor(p[0], p[1]); try { return f0.apply(this, q); } finally { MAIN.restore(); PF.anch--; }
+      PF.anch++; MAIN.save(); pfAnchor(p[0], p[1], p[2]); try { return f0.apply(this, q); } finally { MAIN.restore(); PF.anch--; }
     };
   }
   function withH(fn, h, after) { // đặt độ cao giả định cho mọi thứ vẽ tự do trong hàm (mặt đất = 20, ngang thân = 46)
@@ -243,7 +248,12 @@
       ctx = MAIN; PF.on = true; PF.h = 20; MAIN.save(); MAIN.globalAlpha = 1; pfFree();
       try { return dg0.apply(this, q); } finally { if (ctx === MAIN) { MAIN.restore(); toOC(); } else { MAIN.restore(); } PF.on = false; PF.anch = 0; }
     };
-    anchored('drawHero', q => [q[1], q[2]]); anchored('drawEnemy', q => [q[0].x, q[0].y]); anchored('drawUnit', q => [q[0].x, q[0].y]);
+    { const f0 = window.rrp; if (f0) window.rrp = function (g, x, y, w, h, r) { // khung bo tròn (nhãn, viên thuốc chữ): đứng thẳng như chữ, trừ ô mặt đất
+      if (g !== MAIN || !free() || PF.h === 20 || Math.abs(w) > 260 || Math.abs(h) > 120) return f0.apply(this, arguments); const m = MAIN.getTransform(); CLAMP = Math.abs(w) * 0.5 * PF.so + 8; try { upright(m, x + w / 2, y + h / 2); } finally { CLAMP = 0; } try { return f0.apply(this, arguments); } finally { MAIN.setTransform(m); } }; }
+    const uAt = u => [u.x, u.y, u.k === 'tower' ? u.y - 44 : u.k === 'mortar' ? u.y - L.ch + 8 : null];
+    anchored('drawPanels', () => { const o = S && S.sel; if (!o) return null; return o.unit || o.k ? uAt(o) : [o.x + (o.ox || 0), o.y + (o.dy || 0) + (o.pet ? 0 : 0)]; }); // bảng nâng cấp / gỡ: gắn theo quân được chọn
+    wrapSwitch('drawPanels', toField, toOC);
+    anchored('drawHero', q => [q[1], q[2]]); anchored('drawEnemy', q => [q[0].x, q[0].y]); anchored('drawUnit', q => uAt(q[0])); // trụ 2x2, cối 2 ô: đặt giữa 2 làn
     { const f0 = window.drawUnit; window.drawUnit = function (u) { // rào chắn 2 hàng: trên sân dọc nằm NGANG chắn 2 làn (hình chữ X xoay theo sân, bề dày giữ nguyên)
       if (!free() || !u || u.k !== 'fence') return f0.apply(this, arguments);
       const y = u.y, x = u.x, s = (2 * L.ch + 18) / 170, r1 = Math.round((y - L.foot - L.y0) / L.ch - 0.5), T0 = lx(L.y0 + (r1 - 1) * L.ch), T1 = lx(L.y0 + (r1 + 1) * L.ch), S0 = y - 162 * s, S1 = y + 8 * s, kx = (T1 - T0) / (S1 - S0), D = PS, so = PF.so;
@@ -279,10 +289,22 @@
     if (!ON) return tl0(ev);
     const b = cv.getBoundingClientRect(), dd = cv.width / Math.max(1, b.width), px = (ev.clientX - b.left) * dd / PS, py = (ev.clientY - b.top) * dd / PS;
     if (fieldOn()) { const inF = py >= PF.top && py <= PF.tray, ty = ev.type || ''; if (/down|start/.test(ty)) DOWN = [px, py];
-      const mv = DOWN && Math.hypot(px - DOWN[0], py - DOWN[1]) > 14; if (inF || (S.drag && mv && !/down|start/.test(ty))) return { x: L.x1 - (py - PF.FY0) / PF.b, y: (px - PF.FX0) / PF.a + L.y0 }; }
+      const mv = DOWN && Math.hypot(px - DOWN[0], py - DOWN[1]) > 14; if (inF || (S.drag && mv && !/down|start/.test(ty))) return pfPick(px, py) || { x: L.x1 - (py - PF.FY0) / PF.b, y: (px - PF.FX0) / PF.a + L.y0 }; }
     return toLand(px, py);
   };
   let DOWN = null;
+  function pfPick(px, py) { // chạm trúng thân quân (tướng, công trình, pet, quái, bảng chọn): đổi ngược theo khung đứng thẳng của chính quân đó, nên nút chiêu trên đầu tướng, bảng nâng cấp... bấm đúng như bản ngang
+    if (!S) return null; const so = PF.so; let best = null, bs = 1e9;
+    const loc = (x, yF, lat) => { const AX = lx(lat != null ? lat : yF - L.foot), AY = ly(x) + L.foot * so; return [x + (px - AX) / so, yF + (py - AY) / so]; };
+    const test = (x, yF, lat, w, up, dn, pr) => { const q = loc(x, yF, lat); if (Math.abs(q[0] - x) > w || q[1] < yF - up || q[1] > yF + dn) return; const sc0 = pr * 1000 + Math.hypot(q[0] - x, (q[1] - yF + up * 0.4) * 0.6); if (sc0 < bs) { bs = sc0; best = { x: q[0], y: q[1] }; } };
+    const o = S.sel; if (o && (UI.up || UI.rm)) { const a = o.unit || o.k ? [o.x, o.y, o.k === 'tower' ? o.y - 44 : o.k === 'mortar' ? o.y - L.ch + 8 : null] : [o.x + (o.ox || 0), o.y + (o.dy || 0)]; const q = loc(a[0], a[1], a[2]);
+      for (const r of [UI.up, UI.rm]) if (r && q[0] >= r[0] - 8 && q[0] <= r[0] + r[2] + 8 && q[1] >= r[1] - 8 && q[1] <= r[1] + r[3] + 8) return { x: q[0], y: q[1] }; }
+    const drag = S.drag && S.drag.moved;
+    for (const h of S.heroes || []) if (!h.dead && h.r >= 0) test(h.x + (h.ox || 0), h.y + (h.dy || 0), null, 52, 170, 18, 0);
+    if (!drag) { for (const u of S.units || []) if (!u.dead && u.k !== 'fence' && u.k !== 'trap') test(u.x, u.y, u.k === 'tower' ? u.y - 44 : u.k === 'mortar' ? u.y - L.ch + 8 : null, u.k === 'tower' ? 90 : 55, 150, 18, 1);
+      for (const e of S.enemies || []) if (!e.dead) test(e.x, e.y, null, 46, Math.min(150, (e.h || 100)), 14, 2); }
+    return best;
+  }
   const fieldOn = () => ON && scene === 'play' && S && REG.some(r => r.field) && !REG.some(r => r.dim);
   function toPort(x, y) { // khung ngang -> màn dọc (đơn vị dọc); dùng cho bộ thử
     if (fieldOn() && y > 46 && y < 606) return [lx(y), ly(x)];
