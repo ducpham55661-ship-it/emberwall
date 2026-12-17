@@ -1549,6 +1549,35 @@ const ULT = {
     });
   },
 };
+/* 17/12 (chủ dự án: "kiểm tra lại toàn bộ tướng lai - xem có chiêu riêng chưa? sức mạnh ntn?" → "Làm đi"): MỖI DẠNG LAI MỘT CHIÊU RIÊNG, không mượn chiêu tướng gốc. Dạng lai luôn 3 sao: chiêu phủ cả sân. m đã gồm hệ số cân bằng ku (tryFuse) nên chiêu nào cũng ~1,75 lần tổng chiêu hai tướng gốc */
+const FULT = {
+  'earth+fire': { n: 'VOLCANO', f(h, m) { // NÚI LỬA: 5 miệng núi lửa phun ở các đám quái đông nhất, nổ choáng rồi cháy
+    const rr = [0, L.rows - 1], used = []; ultArea(h, 99, rr, 2.2);
+    for (let i = 0; i < 5; i++) later(0.1 + i * 0.28, () => {
+      let best = null, bs = -1; for (const e of S.enemies) if (!e.dead && !e.d.chest && e.x < L.x1 + 20 && !used.some(u => Math.abs(u[0] - e.x) < 90 && Math.abs(u[1] - e.row) <= 1)) { let c = 0; for (const o of S.enemies) if (!o.dead && Math.abs(o.x - e.x) < 130 && Math.abs(o.row - e.row) <= 1) c++; if (c > bs) { bs = c; best = e; } }
+      const x = best ? best.x : L.x0 + (5 + i) * L.cw, rw = best ? best.row : rint(L.rows), y = footY(rw); used.push([x, rw]);
+      fxMeteor(x, y, 1.6); later(0.3, () => { aoe(x, y, 125, 60 * m, 'fire', o => { o.stun = Math.max(o.stun, o.d.boss ? 0.3 : 1); o.burn = 2.5; o.burnDps = Math.max(o.burnDps, 5 * m); }); fxCrater(x, y, 1.6); fxQuake(x, y, 1.2); tileMark(x, rw, 1, 1, 'fire', 0.9); });
+    });
+  } },
+  'ice+nature': { n: 'FROST BLOOM', f(h, m) { // HOA SƯƠNG GIÁ: sương băng phủ cả sân 4 giây, mọi quái bị rễ băng trói rồi chậm
+    const rr = [0, L.rows - 1]; S.zones.push({ r0: 0, r1: L.rows - 1, t: 4, tick: 0, dmg: 10 * m, x0: L.x0, z: 2 }); ultArea(h, 99, rr, 2.4, 0);
+    for (const e of S.enemies) if (!e.dead && e.x < L.x1 + 30) { damage(e, 34 * m, 'ice', true); if (!e.dead) { e.root = e.d.boss ? 1 : 2.2; slowE(e, 0.55, 5); } }
+    fxBlizzard(rr); if (!NOFX) for (let r = 0; r < L.rows; r += 2) fxo('quake', L.x0 + 6 * L.cw, footY(r), 0.9, 140, 0, 0, 0, 'nature');
+  } },
+  'fire+storm': { n: 'PHOENIX DIVE', f(h, m) { // PHƯỢNG HOÀNG LAO: lửa quét ngang cả sân, sét giật dây chuyền từ ba điểm cháy
+    const rr = [0, L.rows - 1]; S.fwaves.push({ x: h.x + 20, x1: 1300, r0: 0, r1: L.rows - 1, dmg: 42 * m, id: ++S.wid, m, cc: CC, z: 2 }); fxo('scorchline', h.x + 20, 0, 2.2, 0, 0, L.rows - 1, 0, 'fire'); ultArea(h, 99, rr, 2.4);
+    for (let i = 0; i < 3; i++) later(0.35 + i * 0.3, () => { const t = pickIn(rr, h.x, L.x1 + 20); if (t) chain(h.x + 30, h.y - heroH(h) * 0.9, t, 6, 30 * m, 2.2, true, false, o => { o.stun = Math.max(o.stun, o.d.boss ? 0.2 : 0.8); }); if (!NOFX) shake(0.12, 3); });
+  } },
+  'nature+storm': { n: 'THUNDER GROVE', f(h, m) { // RỪNG SẤM: 6 tia sét giáng xuống, mỗi tia nhảy qua nhiều quái và mọc rễ trói chân
+    const rr = [0, L.rows - 1]; ultArea(h, 99, rr, 2.2);
+    for (let i = 0; i < 6; i++) later(0.1 + i * 0.22, () => { const t = pickIn(rr, h.x - 20, L.x1 + 20); if (!t) return; fxBoltHit(t); chain(t.x, 40, t, 5, 34 * m, 2.3, true, false, o => { o.root = Math.max(o.root || 0, o.d.boss ? 0.5 : 1.5); }); if (!NOFX) { fxo('quake', t.x, t.y, 0.7, 70, 0, 0, 0, 'nature'); shake(0.1, 3); } });
+  } },
+  'earth+ice': { n: 'GLACIER QUAKE', f(h, m) { // ĐỘNG ĐẤT BĂNG: sóng đất băng chạy dọc mọi hàng, quái văng lùi rồi đóng băng
+    const rr = [0, L.rows - 1]; ultArea(h, 99, rr, 1.8); let n = 0;
+    for (const e of S.enemies) if (!e.dead && e.x < L.x1 + 30) { damage(e, 70 * m, 'earth', true); n++; if (!e.dead) { e.pushT = S.time; knock(e, e.d.boss ? 0.5 : 1.5); e.stun = Math.max(e.stun, (e.d.boss ? 0.4 : 1.4) * (e.d.el === 'ice' ? ICE_FRZ : 1)); } }
+    S.stats.pushes += n; if (n >= 8) fxMega(h.x + 140, h.y - 60); fxIce(10); if (!NOFX) { for (let r = 0; r < L.rows; r += 2) fxQuake(L.x0 + 6 * L.cw, footY(r), 1.4); boom(0.6, 0.12, 900); }
+  } },
+};
 ULT.zap = function (h, m, K) { // CÚ LAO SẤM: loé tới từng quái trong 4 ô trước mặt (yếu máu trước), mỗi con một nhát + choáng ngắn
   const rr = ultRows(h, 1), n = Math.round(6 * K), x1 = h.x + 4 * L.cw; ultArea(h, 4, rr, n * 0.1 + 0.6);
   for (let i = 0; i < n; i++) later(i * 0.1, () => {
@@ -1655,7 +1684,7 @@ function later(t, f) { S.timers.push({ t, f, cc: CC, air: AIR }); }
 function castUlt(h) {
   if (S.bossSg) sigCancel(S.bossSg.e, 'ult'); /* VÒNG 21 (A1): tung chiêu trong 2 giây đếm thì chiêu trùm bị huỷ */
   h.rage = 0; h.ultWait = 0; h.ultT = 0.6; S.stats.ults++; S.ultAt = S.time; /* VÒNG 24 (A6) */
-  CC = CRIT[h.star - 1]; fxUlt(h); AIR = isMelee(h) ? 0 : 1; const fsx = h.x; if (h.fused && isMelee(h)) { let nx = 1e9; for (const e of S.enemies) if (!e.dead && !e.d.chest && rowIn(h, e.row) && e.x > h.x && e.x < nx) nx = e.x; if (nx < 1e9 && nx - h.x > L.cw * 2.2) h.x = Math.min(nx - L.cw * 1.2, L.x1 - L.cw); } /* 17/12 (chủ dự án: xem chiêu tướng lai): dạng lai cận chiến không tự tiến: chiêu ngắn tầm (Tusk, ...) dội tới đám quái gần nhất trong các hàng của nó, không trượt vào khoảng trống */ try { ULT[h.id](h, dmgMul(h), KMUL[h.star - 1]); } finally { h.x = fsx; } AIR = 0; // chiêu của tướng bắn xa trúng cả quái bay
+  CC = CRIT[h.star - 1]; fxUlt(h); AIR = isMelee(h) ? 0 : 1; const fsx = h.x; if (h.fused && isMelee(h)) { let nx = 1e9; for (const e of S.enemies) if (!e.dead && !e.d.chest && rowIn(h, e.row) && e.x > h.x && e.x < nx) nx = e.x; if (nx < 1e9 && nx - h.x > L.cw * 2.2) h.x = Math.min(nx - L.cw * 1.2, L.x1 - L.cw); } /* 17/12 (chủ dự án: xem chiêu tướng lai): dạng lai cận chiến không tự tiến: chiêu ngắn tầm (Tusk, ...) dội tới đám quái gần nhất trong các hàng của nó, không trượt vào khoảng trống */ try { const FU = h.fused && FULT[fuseKey(HERO[h.id].el, h.fused.el2)]; if (FU) FU.f(h, dmgMul(h) / h.fused.k * (h.fused.ku || 1)); else ULT[h.id](h, dmgMul(h), KMUL[h.star - 1]); } finally { h.x = fsx; } AIR = 0; // chiêu của tướng bắn xa trúng cả quái bay
 }
 const shotFree = [];
 function shoot(x, y, row, dmg, el, pierce, fast, cc, sz) {
@@ -2610,7 +2639,7 @@ function fxAxe(h, i, rr, x1, z) { // GỌN (02/12): MỘT vòng rìu xoay suốt
 }
 function fxUlt(h) {
   const D = HERO[h.id], el = D.el, z = ZS[h.star - 1], busy = vt - nameT < 0.7; fxo('rune', h.x, h.y, 0.7, 120 * z);
-  if (!busy || h.star >= 3) { nameK = busy ? (nameK + 1) % 3 : 0; nameT = vt; const ev = evoBox(), ny = h.y - HERO_H[h.star - 1] - 34 - nameK * 44; fxo('name', h.x, ev && Math.abs(clamp(h.x, 250, 1030) - ev[0]) < ev[2] + 100 && Math.abs(ny - ev[1]) < ev[3] ? ev[1] + ev[3] + 30 + nameK * 44 : ny, 1.2, 0, 0, 0, 0, el, D.ult); } // nhiều chiêu cùng lúc: chỉ gọi tên chiêu tướng 3 sao, xếp nấc dọc
+  if (!busy || h.star >= 3) { nameK = busy ? (nameK + 1) % 3 : 0; nameT = vt; const ev = evoBox(), ny = h.y - HERO_H[h.star - 1] - 34 - nameK * 44; fxo('name', h.x, ev && Math.abs(clamp(h.x, 250, 1030) - ev[0]) < ev[2] + 100 && Math.abs(ny - ev[1]) < ev[3] ? ev[1] + ev[3] + 30 + nameK * 44 : ny, 1.2, 0, 0, 0, 0, el, h.fused && FULT[fuseKey(el, h.fused.el2)] ? FULT[fuseKey(el, h.fused.el2)].n : D.ult); } // nhiều chiêu cùng lúc: chỉ gọi tên chiêu tướng 3 sao, xếp nấc dọc
   ring(h.x, h.y - 6, el, 12, 100 * z, 0.4, 7); burst(h.x, h.y - 60, EL[el].c2, 4 + h.star * 2, 220, 1); // GỌN (02/12): một vòng, ít hạt, không cột sáng, chớp màn chỉ còn rất nhẹ ở 3 sao
   if (h.star >= 3) flash(0.06, ELRGB[el]);
   S.ultDim = 0.45; shake(0.2, 3 + h.star); if (!sfxUlt(h)) { beep(392, 0.12, 0, 'sawtooth', 0.05); beep(587, 0.16, 0.06, 'sawtooth', 0.05); beep(784, 0.22, 0.12, 'triangle', 0.06); } // VÒNG 17 (ÂM THANH): tiếng chiêu theo hệ
@@ -5288,7 +5317,7 @@ function draw() {
   let sx = 0, sy = 0; if (shakeT > 0 && !(S && S.pause && scene === 'play')) { /* 03/12 (chủ dự án: bảng tạm dừng rung quá): đang tạm dừng thì không rung màn hình */ sx = (Math.random() - 0.5) * shakeA; sy = (Math.random() - 0.5) * shakeA; }
   ctx.setTransform(sc, 0, 0, sc, ox + sx * sc, oy + sy * sc);
   ctx.save(); ctx.beginPath(); ctx.rect(-EX - 1, 0, W + 2 * EX + 2, H); ctx.clip();
-  if (scene === 'load') drawLoad(); else if (scene === 'menu') { drawMenu(); ctx.globalAlpha = 0.55; txt('build 17/12 18:08', W - 8, H - 9, 13, '#d8ccec', 'right', 0); ctx.globalAlpha = 1; /* DẤU BẢN: đổi mỗi lần đẩy lên web (để chủ dự án biết đang chơi bản nào) */ } else if (scene === 'team') drawTeam(); else if (scene === 'map') LV50.draw(); else { drawGame(); if (scene === 'end') drawEnd(); else if (S && S.rdy && !S.bossIn && !(S.waveOn && S.enemies.some(e => !e.dead))) { /* GD VÒNG 22 (C6): còn quái trên sân thì không phủ 'Get ready...' giữa đợt */ /* GD VÒNG 21 (C5): băng tên trùm đang hiện thì không có 'Get ready...' (băng hiện riêng 1,5 giây) */ ctx.fillStyle = 'rgba(10,4,18,.55)'; ctx.fillRect(-EX, 0, W + 2 * EX, H); txt('Get ready...', W / 2, H / 2 - 20, 46, '#ffe46a', 'center', '#3a1a08'); } }
+  if (scene === 'load') drawLoad(); else if (scene === 'menu') { drawMenu(); ctx.globalAlpha = 0.55; txt('build 17/12 21:30', W - 8, H - 9, 13, '#d8ccec', 'right', 0); ctx.globalAlpha = 1; /* DẤU BẢN: đổi mỗi lần đẩy lên web (để chủ dự án biết đang chơi bản nào) */ } else if (scene === 'team') drawTeam(); else if (scene === 'map') LV50.draw(); else { drawGame(); if (scene === 'end') drawEnd(); else if (S && S.rdy && !S.bossIn && !(S.waveOn && S.enemies.some(e => !e.dead))) { /* GD VÒNG 22 (C6): còn quái trên sân thì không phủ 'Get ready...' giữa đợt */ /* GD VÒNG 21 (C5): băng tên trùm đang hiện thì không có 'Get ready...' (băng hiện riêng 1,5 giây) */ ctx.fillStyle = 'rgba(10,4,18,.55)'; ctx.fillRect(-EX, 0, W + 2 * EX, H); txt('Get ready...', W / 2, H / 2 - 20, 46, '#ffe46a', 'center', '#3a1a08'); } }
   if (codex) drawCodex();
   if (HEROV) drawHeroes(); if (SHOPV) drawShop(); if (UNLV) drawUnlock(); // KIM CƯƠNG: kho tướng, cửa hàng, hoạt cảnh mở khoá nằm trên cùng
   ctx.restore();
@@ -5405,6 +5434,11 @@ const fuseMate = (key, team) => { if (!key || key.indexOf('h:') || !HERO[key.sli
 const fusePairIn = team => team.some(k => fuseMate(k, team));
 const fuseCutTick = dt => { S.fuseCut.t += dt; if (S.fuseCut.t > FCUT_T) S.fuseCut = null; };
 const FCUT_T = 3.0, fuseHide = h => !!(S && S.fuseCut && S.fuseCut.h === h && S.fuseCut.t < FCUT_T - 0.4); // VÒNG 10 (A1): cảnh lai dài 3 giây; dạng lai trên sân giấu tên, vương miện, dải sao tới 0,4 giây cuối cảnh
+/* 17/12 CÂN BẰNG DẠNG LAI (chủ dự án: "sức mạnh ntn?" → "Làm đi"): đo bằng máy (scratchpad laiall.mjs: 36 quái đứng yên phủ 6 hàng x 6 cột, tướng 3 sao cấp 1, 6 giây đồng hồ trong game; chiêu: 24 quái rải khắp sân, 2,5 giây). FZ_E = sát thương đánh thường một tướng đứng riêng; FZ_U = sát thương dạng lai dựng trên tướng đó, tính cho hệ số k = 1; FZ_EU = sát thương chiêu một tướng đứng riêng (tướng chiêu hỗ trợ lấy sàn 3000); FZ_UU = chiêu riêng của từng dạng lai với ku = 1. Dạng lai = FUSE_T lần TỔNG hai tướng gốc ở cả đánh thường lẫn chiêu */
+const FZ_E = { sable: 7638, rhino: 1416, opal: 1131, leo: 4043, pyra: 1027, bjorn: 2534, frost: 950, tusk: 2640, hoot: 897, zap: 17601, talon: 2742, ram: 2640, flint: 528, ember: 7613, cinder: 1666, lynx: 8377, pip: 369, thorn: 2112, sylva: 1126, rowan: 686, vela: 7525, magnus: 798 };
+const FZ_U = { sable: 8139, rhino: 3525, opal: 2513, leo: 6947, pyra: 5934, frost: 1900, tusk: 7260, hoot: 1584, zap: 17680, talon: 4396, ram: 4513, flint: 3083, ember: 9541, cinder: 2595, lynx: 9874, thorn: 4620, sylva: 2816, rowan: 1830, vela: 11407, magnus: 2813, bjorn: 4787, pip: 2094 };
+const FZ_EU = { sable: 4435, rhino: 4567, opal: 6234, leo: 10366, pyra: 7506, bjorn: 1319, frost: 10559, tusk: 3080, hoot: 3185, zap: 7176, talon: 7203, ram: 924, flint: 4356, ember: 3879, cinder: 12400, lynx: 10471, pip: 5630, thorn: 1240, sylva: 5508, rowan: 3137, vela: 13281, magnus: 13995 };
+const FZ_UU = { 'earth+fire': 7130, 'ice+nature': 9810, 'fire+storm': 8380, 'earth+ice': 8910, 'nature+storm': 5050 } /* lần đo 1 ra chiêu lai chỉ 1,1-1,4 lần (cửa sổ 2,5 giây còn gồm đánh thường hai tướng): chia thêm theo từng dạng */, FUSE_T = 1.75;
 const FUSE_DMG = 1.3; // VÒNG 10: hệ số chỉnh sát thương dạng lai (đo 8 giây lên 6 golem phải từ 1,5 lần tổng hai tướng gốc)
 function drawWpnHalo() { if (!S || !S.units) return; const p = 0.5 + 0.5 * Math.sin(vt * 4); for (const u of S.units) { if (u.dead || u.wait || !(u.k === 'tower' || u.k === 'mortar')) continue; const b = boxOf(u); let n = 0; for (const e of S.enemies) if (!e.dead && e.x > b[0] + 8 && e.x < b[0] + b[2] - 8 && e.y > b[1] + 20 && e.y < b[1] + b[3] + 10) n++; if (n < 2) { u._halo = Math.max(0, (u._halo || 0) - 0.08); if (!u._halo) continue; } else u._halo = Math.min(1, (u._halo || 0) + 0.12);
     const el = u.k === 'tower' && TW[u.id] ? TW[u.id].el : null, c = el && EL[el] ? EL[el].c : '#ffd86a', x0 = b[0] + 4, y0 = b[1] + 10, w = b[2] - 8, h = b[3] - 14, L4 = Math.min(30, w * 0.22); ctx.save(); ctx.globalAlpha = u._halo * (0.7 + 0.3 * p); ctx.lineCap = 'round';
@@ -5502,7 +5536,7 @@ function tryFuse(a, b) { // kéo tướng a thả lên tướng b: 'star' (chưa
   for (const [o, c2, r2] of sp.moves) fuseMove(o, c2, r2); const c = sp.c, r = sp.r; if (sp.moves.length) S.stats.fusePush = (S.stats.fusePush || 0) + sp.moves.length;
   const sa = statMul(a), sb = statMul(b), Da = HERO[a.id], Db = HERO[b.id], dps = (D, m) => D.dmg * m / D.rate * (D.role === 'melee' ? 1.6 : 1); /* VÒNG 10 (A3): máu và sát thương = TỔNG hai tướng gốc x1,5 (sát thương tính theo nhịp đánh; cận chiến chém lan 6 ô tính x1,6) */ for (let q = 0; q < L.rows; q++) for (let p = 0; p < L.cols; p++) if (S.grid[q][p] === a || S.grid[q][p] === b) S.grid[q][p] = null;
   S.heroes.splice(S.heroes.indexOf(a), 1); if (S.sel === a) S.sel = null;
-  b.fused = { a: a.id, el2: ea, name: F.name, img: F.img, k: FUSE_DMG * 1.5 * (dps(Da, sa) + dps(Db, sb)) / dps(Db, sb) / (Db.role === 'melee' ? 1 : 1.6), kh: 1.5 * (Da.hp * sa + Db.hp * sb) / (Db.hp * sb), fly: F.fly || 0 }; /* dạng lai bắn xa: 2 viên xuyên mỗi nhịp nên sát thương mỗi viên chia 1,6 */ b.c = c; b.r = r; S.grid[r][c] = b; setHome(b, c, r); for (let q = r; q <= r + 1; q++) for (let p = c; p <= c + 1; p++) S.grid[q][p] = b; b.hp = maxHp(b); b.rage = 100;
+  b.fused = { a: a.id, el2: ea, name: F.name, img: F.img, k: FUSE_DMG * 1.5 * (dps(Da, sa) + dps(Db, sb)) / dps(Db, sb) / (Db.role === 'melee' ? 1 : 1.6), kh: 1.5 * (Da.hp * sa + Db.hp * sb) / (Db.hp * sb), fly: F.fly || 0 }; /* dạng lai bắn xa: 2 viên xuyên mỗi nhịp nên sát thương mỗi viên chia 1,6 */ b.c = c; b.r = r; S.grid[r][c] = b; setHome(b, c, r); for (let q = r; q <= r + 1; q++) for (let p = c; p <= c + 1; p++) S.grid[q][p] = b; { const fk = fuseKey(ea, eb), eu = id => Math.max(3000, FZ_EU[id] || 0); if (FZ_E[a.id] && FZ_E[b.id] && FZ_U[b.id]) b.fused.k = clamp(FUSE_T * (FZ_E[a.id] * sa + FZ_E[b.id] * sb) / (FZ_U[b.id] * sb), 0.4, 6); if (FZ_UU[fk]) b.fused.ku = FUSE_T * (eu(a.id) * sa + eu(b.id) * sb) / (FZ_UU[fk] * sb); b.fused.kh = b.fused.kh; } /* 17/12: k (đánh thường) và ku (chiêu riêng) theo bảng đo FZ_* ở trên */ b.hp = maxHp(b); b.rage = 100;
   for (const h of S.heroes) if (h.back) { let i = 1; while (i <= h.back && S.grid[h.r][h.c - i] && S.grid[h.r][h.c - i].res && S.grid[h.r][h.c - i].own === h) i++; if (i <= h.back) setBack(h, i - 1); } /* VÒNG 12 (A1): ô giữ chỗ của cung thủ nằm trong khối mới: cung thủ thôi lùi vào đó */ S.fuseOf = S.fuseOf || {}; S.fuseOf[a.id] = b; S.fuseOf[b.id] = b; // 02/12: chỉ để tra cứu; thẻ của hai tướng gốc ra sau đó là tướng MỚI 1 sao (fzOf = null)
   S.fuseCut = { h: b, t: 0, img: F.img, el1: eb, el2: ea, name: F.name, ida: a.id, idb: b.id }; S.slowT = 1.2; S.stats.fused = (S.stats.fused || 0) + 1; S.fuseLast = 'ok'; lazy(F.img); lazy(F.img + '_atk');
   if (!NOFX) { flash(0.18); shake(0.4, 8); ring(b.x, b.y - 40, eb, 30, 170, 1.1, 22); ring(b.x, b.y - 40, ea, 10, 120, 0.9, 16); /* GD VÒNG 11 (C4): hai cột sáng thành quầng tròn loang (màu hai hệ) */ ring(b.x, b.y - 10, 'gold', 20, 300, 0.8, 14); boom(0.5, 0.16, 700); if (!musCue('c-lai', 0.05)) { beep(330, 0.25, 0, 'triangle', 0.07); beep(494, 0.25, 0.2, 'triangle', 0.07); beep(740, 0.5, 0.45, 'triangle', 0.09); } }
