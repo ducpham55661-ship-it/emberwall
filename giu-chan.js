@@ -171,13 +171,13 @@
   function drawMenuX() {
     const U = ui(), x = 78, y = 10, w = 206, h = 76, can = anyClaim();
     if (can) { ctx.globalCompositeOperation = 'lighter'; glow('gold', x + w / 2, y + h / 2, 130 + 8 * Math.sin(vt * 4), 0.35); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; }
-    solid3(x, y, w, h, 22, '#ff9a4a', '#c8501a'); if (!chestImg(x + 40, y + h - 6, 74 + (can ? 3 * Math.sin(vt * 6) : 0), 0)) giftIcon(x + 40, y + h / 2 + 2, 1.25 + (can ? 0.06 * Math.sin(vt * 6) : 0)); txt3('DAILY', x + 136, y + 26, 24, '#fff', 'center', 124); txt3('REWARDS', x + 136, y + 52, 20, '#ffe8c8', 'center', 124);
+    solid3(x, y, w, h, 22, '#ff9a4a', '#c8501a'); if (!chestImg(x + 40, y + h - 6, 74 + (can ? 3 * Math.sin(vt * 6) : 0), 0)) giftIcon(x + 40, y + h / 2 + 2, 1.25 + (can ? 0.06 * Math.sin(vt * 6) : 0)); txt('DAILY', x + 138, y + 26, 24, '#fff', 'center', undefined, 108); txt('REWARDS', x + 138, y + 52, 20, '#ffe8c8', 'center', undefined, 108);
     if (can) redDot(x + w - 6, y + 4); U.gift = [x - 4, y - 4, w + 8, h + 8];
     { const tx = 1030, ty = 166, tw = 168, th = 54, tc = anyTro(); // VÒNG 16: nút TROPHIES dưới nút HEROES
       if (tc) { ctx.globalCompositeOperation = 'lighter'; glow('gold', tx + tw / 2, ty + th / 2, 100 + 8 * Math.sin(vt * 4), 0.3); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; }
       solid3(tx, ty, tw, th, 22, '#ffd24a', '#c8781a'); const mi = IMG.huy_thang_dau || lazy('huy_thang_dau'); if (mi) ctx.drawImage(mi, tx + 6, ty + 3, 48, 48); txt('TROPHIES', tx + 106, ty + th / 2 + 1, 21, '#fff', 'center', '#6a3008', 104);
       if (tc) redDot(tx + tw - 6, ty + 4); U.tro = [tx - 4, ty - 4, tw + 8, th + 8]; }
-    const g = nearGoals()[0]; if (g) { const gy = y + h + 14, gw = 290; ctx.fillStyle = 'rgba(16,6,18,.78)'; rrp(ctx, x, gy, gw, 40, 20); ctx.fill(); ctx.strokeStyle = 'rgba(255,216,106,.5)'; ctx.lineWidth = 2; ctx.stroke(); if (g[2] === 'star') { starPath(ctx, x + 22, gy + 20, 11); ctx.fillStyle = '#ffd93a'; ctx.fill(); } else if (g[2] === 'shard') shardIcon(x + 22, gy + 20, 11); else if (g[2] === 'tro') { const mi = IMG['huy_' + g[3]] || lazy('huy_' + g[3]); if (mi) ctx.drawImage(mi, x + 4, gy + 2, 36, 36); } else giftIcon(x + 22, gy + 22, 0.7); G.goalTro = g[2] === 'tro'; txt3(g[1], x + 42, gy + 21, 17, '#ffe8c8', 'left', gw - 52); U.goal = [x, gy, gw, 40]; }
+    U.goal = null; G.goalTro = false; // 19/12: bỏ viên chữ dưới nút quà (dấu ! trên nút đã báo)
   }
   function drawPanel() {
     const U = ui(); U.p = {}; const P = U.p, k = Math.min(1, (G.open.t += 1 / 60) * 5);
@@ -192,10 +192,10 @@
       if (now) { ctx.globalCompositeOperation = 'lighter'; glow('gold', x + TW2 / 2, ty + TH / 2, 110 + 8 * Math.sin(vt * 5), 0.45); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; }
       glass3(x, ty, TW2, TH, 16, now ? 0.95 : 0.75, now ? '#ffe46a' : big ? '#c89aff' : 'rgba(255,255,255,.35)');
       const oi = IMG.o_ngay || lazy('o_ngay'); ctx.globalAlpha = got ? 0.5 : 1; // VÒNG 16: ô lịch a/o_ngay (giữa trống, mã viết Day N), ngày 7 là rương quà
-      if (big && chestImg(x + TW2 / 2, ty + 100, 92, got ? 1 : 0)) txt('Day 7', x + TW2 / 2, ty + 16, 18, '#fff', 'center', '#3a1c04');
+      if (big && chestImg(x + TW2 / 2, ty + 100, 80, got ? 1 : 0)) txt('Day 7', x + TW2 / 2, ty + 16, 18, '#fff', 'center', '#3a1c04');
       else if (oi) { ctx.drawImage(oi, x + TW2 / 2 - 48, ty + 4, 96, 96); txt3('Day ' + (i + 1), x + TW2 / 2, ty + 56, 20, '#4a2a10', 'center', 70); }
       else txt3('Day ' + (i + 1), x + TW2 / 2, ty + 20, 18, now ? '#ffe46a' : '#d8c8e8');
-      gemIcon(x + TW2 / 2 - 22 - (big ? 12 : 0), ty + 114, 0.9); if (big) shardIcon(x + TW2 / 2 + 44, ty + 114, 10); txt3('+' + GIFT[i], x + TW2 / 2 + 8 - (big ? 12 : 0), ty + 115, 22, '#c8f6ff', 'center'); ctx.globalAlpha = 1;
+      gemIcon(x + TW2 / 2 - 28 - (big ? 13 : 0), ty + 114, 0.8); if (big) shardIcon(x + TW2 / 2 + 44, ty + 114, 10); txt3('+' + GIFT[i], x + TW2 / 2 + 9 - (big ? 8 : 0), ty + 115, 22, '#c8f6ff', 'center', big ? 50 : 60); ctx.globalAlpha = 1;
       if (got) { ctx.fillStyle = '#2fae3e'; ctx.beginPath(); ctx.arc(x + TW2 - 18, ty + TH - 40, 13, 0, 7); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 3.5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x + TW2 - 24, ty + TH - 40); ctx.lineTo(x + TW2 - 19, ty + TH - 35); ctx.lineTo(x + TW2 - 11, ty + TH - 46); ctx.stroke(); ctx.lineCap = 'butt'; } }
     if (rdy) { const bx = W / 2 - 120, by = ty + TH + 12; btn(bx, by, 240, 58, '#7dea6a', '#2f9a3a'); txt('CLAIM', bx + 120, by + 30, 30); P.claim = [bx, by, 240, 58]; }
     // nhiệm vụ ngày
@@ -219,14 +219,14 @@
     { const mi = IMG.huy_sao || lazy('huy_sao'); if (mi) ctx.drawImage(mi, PX + 18, PY + 8, 64, 64); } txt3('TROPHIES', PX + 92, PY + 42, 36, '#ffe46a', 'left', 400);
     txt3('Every tier: Bronze +25, Silver +50, Gold +100 gems', PX + PW - 120, PY + 42, 18, '#e8dcc8', 'right', 470);
     { const cx0 = PX + PW - 52, cy0 = PY + 44; glass3(cx0 - 32, cy0 - 28, 64, 56, 18, 0.85, '#f2eaff'); ctx.strokeStyle = '#fff'; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(cx0 - 11, cy0 - 11); ctx.lineTo(cx0 + 11, cy0 + 11); ctx.moveTo(cx0 + 11, cy0 - 11); ctx.lineTo(cx0 - 11, cy0 + 11); ctx.stroke(); ctx.lineCap = 'butt'; P.close = [cx0 - 44, cy0 - 40, 88, 80]; }
-    P.m = []; const CW = 246, CH = 296, GX = 16, x0 = PX + (PW - (4 * CW + 3 * GX)) / 2, y0 = PY + 86;
+    P.m = []; const CW = 246, CH = 284, GX = 16, x0 = PX + (PW - (4 * CW + 3 * GX)) / 2, y0 = PY + 86;
     TRO.forEach((q, i) => { const x = x0 + (i % 4) * (CW + GX), y = y0 + Math.floor(i / 4) * (CH + 12), at = troAt(q), cl = troCl(q), can = at > cl, val = troVal(q[0]), nd = troNeed(q), nx = Math.min(2, at), goal = nd[nx], fx = G.troFx && G.troFx.k === q[0] ? G.troFx : null;
       if (can) { ctx.globalCompositeOperation = 'lighter'; glow('gold', x + CW / 2, y + 90, 120 + 8 * Math.sin(vt * 5), 0.4); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; }
       glass3(x, y, CW, CH, 18, 0.8, can ? '#ffe46a' : at ? TIER_C[at - 1] : 'rgba(255,255,255,.25)');
       const im = IMG['huy_' + q[0]] || lazy('huy_' + q[0]), sz = 112 * (fx ? 1 + 0.15 * Math.sin(Math.min(1, fx.t / 0.5) * Math.PI) : 1);
       if (im) { const src = at ? im : (tinted('huy_' + q[0], '_xam', '#5a5868', 1, 'color') || im); ctx.globalAlpha = at ? 1 : 0.45; ctx.drawImage(src, x + CW / 2 - sz / 2, y + 66 - sz / 2, sz, sz); ctx.globalAlpha = 1; }
-      for (let j = 0; j < 3; j++) { const sx = x + CW / 2 + (j - 1) * 30, sy = y + 134; starPath(ctx, sx, sy, 11); ctx.fillStyle = j < at ? TIER_C[j] : 'rgba(255,255,255,.15)'; ctx.fill(); ctx.strokeStyle = '#1a0e14'; ctx.lineWidth = 2; ctx.stroke(); }
-      txt3(q[1], x + CW / 2, y + (MINZ ? 172 : 166), 22, '#fff', 'center', CW - 20); if (!MINZ) txt3(q[2], x + CW / 2, y + 192, 16, '#c8c0d8', 'center', CW - 20); // điện thoại: chữ phóng to, bỏ dòng mô tả cho khỏi chồng
+      for (let j = 0; j < 3; j++) { const sx = x + CW / 2 + (j - 1) * 30, sy = y + (MINZ ? 128 : 134); starPath(ctx, sx, sy, 11); ctx.fillStyle = j < at ? TIER_C[j] : 'rgba(255,255,255,.15)'; ctx.fill(); ctx.strokeStyle = '#1a0e14'; ctx.lineWidth = 2; ctx.stroke(); }
+      txt3(q[1], x + CW / 2, y + (MINZ ? 154 : 166), 22, '#fff', 'center', CW - 20); txt3(q[2], x + CW / 2, y + (MINZ ? 180 : 192), 16, '#c8c0d8', 'center', CW - 20); // điện thoại: chữ phóng to, bỏ dòng mô tả cho khỏi chồng
       const bx = x + 18, bw = CW - 36, byy = y + 200, bh = 22; ctx.fillStyle = 'rgba(255,255,255,.16)'; rrp(ctx, bx, byy, bw, bh, 11); ctx.fill(); ctx.fillStyle = at >= 3 ? '#ffd24a' : '#ffb04a'; rrp(ctx, bx, byy, Math.max(bh, bw * Math.min(1, val / goal)), bh, 11); ctx.fill(); txt(at >= 3 ? 'MAX' : Math.min(val, goal) + ' / ' + goal, x + CW / 2, byy + bh / 2 + 1, 15, '#fff', 'center', '#3a1c04', bw - 10); /* 04/12 (chủ dự án: chữ dính vào thanh tiến trình): con số nằm TRONG thanh, không còn đè lên nút CLAIM */
       if (can) { btn(x + 30, y + CH - 48, CW - 60, 40, '#7dea6a', '#2f9a3a'); txt('CLAIM +' + TRO_GEMS[cl], x + CW / 2, y + CH - 28, 20, '#fff', 'center', undefined, CW - 70); P.m.push([x + 26, y + CH - 56, CW - 52, 50, q[0]]); }
       else if (at >= 3) txt3('COMPLETE', x + CW / 2, y + CH - 30, 20, '#ffd24a');

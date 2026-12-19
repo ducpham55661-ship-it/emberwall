@@ -210,7 +210,7 @@
   }
   function close() { if (panel) { panel.remove(); panel = null; } }
   // vị trí: ngay dưới nút Sổ tay (góc trên trái menu, chỗ trống trên nền tường), toạ độ game 1280x720
-  const R = [6, 50, 58, 32];
+  const R = [1, 74, 67, 40];
   let lastKey = '';
   function tick() {
     try {

@@ -46,7 +46,7 @@
   function inf(x, y, s, c) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.beginPath(); for (let i = 0; i <= 64; i++) { const a = i / 64 * Math.PI * 2, d = 1 + Math.sin(a) * Math.sin(a); const px = 15 * Math.cos(a) / d, py = 15 * Math.sin(a) * Math.cos(a) / d; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#2a0a3a'; ctx.lineWidth = 9; ctx.stroke(); ctx.strokeStyle = c; ctx.lineWidth = 5; ctx.stroke(); ctx.restore(); }
   function lock(x, y) { ctx.fillStyle = '#ffd86a'; ctx.strokeStyle = '#3a2008'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(x, y - 6, 7, Math.PI, 0); ctx.stroke(); rrp(ctx, x - 10, y - 6, 20, 15, 4); ctx.fill(); ctx.stroke(); }
   function drawBtn() {
-    const x = 78, y = 152, w = 206, h = 58, on = unlocked(), v = st();
+    const x = 78, y = 102, w = 206, h = 58, on = unlocked(), v = st(); if (!on) { E.ui.btn = null; return; } // 19/12: chưa mở thì không bày ra menu cho đỡ rối
     if (on) solid3(x, y, w, h, 22, '#b06aff', '#5a2aa8'); else solid3(x, y, w, h, 22, '#7a7090', '#3a3448');
     inf(x + 36, y + h / 2, 1, on ? '#ffe46a' : '#c8c0d8');
     txt3('ENDLESS', on ? x + 126 : x + 110, y + (on && v.best ? 22 : h / 2), on ? 23 : 21, on ? '#fff' : '#d8d0e8', 'center', on ? 140 : 96); /* GD VÒNG 18 (C5): đang khoá thì chữ dời trái, ổ khoá đứng riêng ở mép phải nút (không đè chữ) */
