@@ -34,13 +34,12 @@ const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 ['touchstart', 'touchmove', 'touchend', 'gesturestart'].forEach(t => document.addEventListener(t, e => { if (e.cancelable) e.preventDefault(); }, { passive: false }));
 let sc = 1, ox = 0, oy = 0, SMALL = false, MINZ = 0, UIK = 1, BK = 1; // MINZ: cỡ chữ nhỏ nhất (đơn vị khung 1280) để ra 16 px thật trên điện thoại; UIK: hệ số phóng của khối giao diện đang vẽ; BK: hệ số phóng thanh dưới // SMALL: màn hình nhỏ (điện thoại): chữ nhỏ được phóng thêm, vùng chạm nới rộng
 let relayoutFn = null, EX = 0, WIDE = false; // EX: phần rộng thêm mỗi bên (đơn vị khung 1280) khi màn hình dài hơn 16:9
-// 19/12 MÁY CẦM DỌC (điện thoại): nhắc xoay máy vài giây rồi game TỰ NẰM NGANG trên màn hình dọc (xoay cả <body> 90 độ), chỉ cần nghiêng máy là chơi, kể cả khi máy khoá xoay. Bố cục ngang giữ nguyên
-let SIDE = false, rotT = 0; const TOUCH = (() => { try { return matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 0; } catch (e) { return false; } })();
+// 19/12 MÁY CẦM DỌC (điện thoại): game TỰ NẰM NGANG NGAY trên màn hình dọc, không có màn nhắc (chủ dự án chốt) (xoay cả <body> 90 độ), chỉ cần nghiêng máy là chơi, kể cả khi máy khoá xoay. Bố cục ngang giữ nguyên
+let SIDE = false; const TOUCH = (() => { try { return matchMedia('(pointer:coarse)').matches; } catch (e) { return false; } })();
 const upright = () => innerHeight > innerWidth * 1.2, VW = () => SIDE ? innerHeight : innerWidth, VH = () => SIDE ? innerWidth : innerHeight;
-function setSide(on) { if (SIDE === on) return; SIDE = on; rotT = 0; resize(); }
 function sideCss() { const s = document.body.style; if (SIDE) { s.position = 'fixed'; s.left = innerWidth + 'px'; s.top = '0'; s.width = innerHeight + 'px'; s.height = innerWidth + 'px'; s.transformOrigin = '0 0'; s.transform = 'rotate(90deg)'; } else if (s.transform) s.position = s.left = s.top = s.width = s.height = s.transformOrigin = s.transform = ''; }
 function resize() {
-  if (SIDE && !upright()) { SIDE = false; rotT = 0; } sideCss();
+  SIDE = TOUCH && upright(); sideCss();
   const d = Math.min(devicePixelRatio || 1, window.LQ_DPR || 2); // VÒNG 15 (tối ưu): máy yếu (LOWQ) hạ độ nét canvas còn 1,5x
   cv.width = Math.max(1, VW() * d); cv.height = Math.max(1, VH() * d);
   sc = Math.min(cv.width / W, cv.height / H); SMALL = Math.min(VW() / W, VH() / H) < 0.72; MINZ = SMALL ? Math.min(32, Math.ceil(16 / Math.max(0.3, Math.min(VW() / W, VH() / H)))) : 0; ox = (cv.width - W * sc) / 2; oy = (cv.height - H * sc) / 2;
@@ -5443,10 +5442,7 @@ function drawRotate() { // màn dọc: nhắc xoay máy, game tạm dừng
   txt('EMBERWALL', 0, -230, 50, '#ffd24a', 'center', '#3a0c0c');
   ctx.save(); ctx.translate(0, -50); ctx.rotate(-1.5708 * ease((Math.sin(vt * 1.7) + 1) / 2));
   ctx.fillStyle = '#2a1a36'; ctx.strokeStyle = '#ffd86a'; ctx.lineWidth = 5; rrp(ctx, -44, -80, 88, 160, 14); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#ff9a4a'; rrp(ctx, -34, -64, 68, 120, 6); ctx.fill(); ctx.fillStyle = '#ffd86a'; ctx.beginPath(); ctx.arc(0, 68, 5, 0, 7); ctx.fill(); ctx.restore();
-  txt('Rotate your device', 0, 96, 30, '#fff3c0', 'center', undefined, 330); if (TOUCH) { // nút CHƠI to + thanh nạp: không ai bị kẹt ở màn này
-    const k = scene === 'load' ? clamp((coreN + failN) / Math.max(1, NAMES.length), 0, 1) * (PEND ? 0.9 : 1) : 1; ctx.fillStyle = 'rgba(0,0,0,.45)'; rrp(ctx, -110, 214, 220, 12, 6); ctx.fill(); if (k > 0.04) { ctx.fillStyle = '#ffb84a'; rrp(ctx, -110, 214, 220 * k, 12, 6); ctx.fill(); }
-    solid3(-105, 136, 210, 62, 24, '#6ee06a', '#2a8f3a'); txt('PLAY', 0, 168, 30, '#fff', 'center', undefined, 180);
-  } else { txt('This game plays', 0, 134, 18, '#ffb07a', 'center', undefined, 330); txt('in landscape', 0, 134 + (MINZ ? MINZ + 6 : 26), 18, '#ffb07a', 'center', undefined, 330); }
+  txt('Rotate your device', 0, 96, 30, '#fff3c0', 'center', undefined, 330); txt('This game plays', 0, 134, 18, '#ffb07a', 'center', undefined, 330); txt('in landscape', 0, 134 + (MINZ ? MINZ + 6 : 26), 18, '#ffb07a', 'center', undefined, 330);
 }
 function drawLoad() { // màn nạp: chờ đủ ảnh mới vào game
   const gr = ctx.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#2a1238'); gr.addColorStop(1, '#120c1c'); ctx.fillStyle = gr; ctx.fillRect(-EX, 0, W + 2 * EX, H);
@@ -5458,11 +5454,11 @@ function drawLoad() { // màn nạp: chờ đủ ảnh mới vào game
 }
 function draw() {
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#120c1c'; ctx.fillRect(0, 0, cv.width, cv.height);
-  if (portrait()) { const n = performance.now() / 1000; rotT += Math.min(0.1, Math.max(0, n - (window.__rotN || n))); window.__rotN = n; if (TOUCH && scene !== 'load' && rotT > 2.4) setSide(true); else { drawRotate(); return; } }
+  if (portrait()) { drawRotate(); return; }
   let sx = 0, sy = 0; if (shakeT > 0 && !(S && S.pause && scene === 'play')) { /* 03/12 (chủ dự án: bảng tạm dừng rung quá): đang tạm dừng thì không rung màn hình */ sx = (Math.random() - 0.5) * shakeA; sy = (Math.random() - 0.5) * shakeA; }
   ctx.setTransform(sc, 0, 0, sc, ox + sx * sc, oy + sy * sc);
   ctx.save(); ctx.beginPath(); ctx.rect(-EX - 1, 0, W + 2 * EX + 2, H); ctx.clip();
-  if (scene === 'load') drawLoad(); else if (scene === 'menu') { drawMenu(); ctx.globalAlpha = 0.5; ctx.font = font(13); ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#d8ccec'; ctx.fillText('build 19/12 18:00', W - 8, H - 10); ctx.globalAlpha = 1; /* DẤU BẢN: đổi mỗi lần đẩy lên web (để chủ dự án biết đang chơi bản nào) */ } else if (scene === 'team') drawTeam(); else if (scene === 'map') LV50.draw(); else { drawGame(); if (scene === 'end') drawEnd(); else if (S && S.rdy && !S.bossIn && !(S.waveOn && S.enemies.some(e => !e.dead))) { /* GD VÒNG 22 (C6): còn quái trên sân thì không phủ 'Get ready...' giữa đợt */ /* GD VÒNG 21 (C5): băng tên trùm đang hiện thì không có 'Get ready...' (băng hiện riêng 1,5 giây) */ ctx.fillStyle = 'rgba(10,4,18,.55)'; ctx.fillRect(-EX, 0, W + 2 * EX, H); txt('Get ready...', W / 2, H / 2 - 20, 46, '#ffe46a', 'center', '#3a1a08'); } }
+  if (scene === 'load') drawLoad(); else if (scene === 'menu') { drawMenu(); ctx.globalAlpha = 0.5; ctx.font = font(13); ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#d8ccec'; ctx.fillText('build 19/12 18:12', W - 8, H - 10); ctx.globalAlpha = 1; /* DẤU BẢN: đổi mỗi lần đẩy lên web (để chủ dự án biết đang chơi bản nào) */ } else if (scene === 'team') drawTeam(); else if (scene === 'map') LV50.draw(); else { drawGame(); if (scene === 'end') drawEnd(); else if (S && S.rdy && !S.bossIn && !(S.waveOn && S.enemies.some(e => !e.dead))) { /* GD VÒNG 22 (C6): còn quái trên sân thì không phủ 'Get ready...' giữa đợt */ /* GD VÒNG 21 (C5): băng tên trùm đang hiện thì không có 'Get ready...' (băng hiện riêng 1,5 giây) */ ctx.fillStyle = 'rgba(10,4,18,.55)'; ctx.fillRect(-EX, 0, W + 2 * EX, H); txt('Get ready...', W / 2, H / 2 - 20, 46, '#ffe46a', 'center', '#3a1a08'); } }
   if (codex) drawCodex();
   if (!BOT_MODE && scene === 'menu' && !UNLV && !HEROV && !SHOPV && !codex && !(window.GC && GC.open) && !window.__sangMoi) { window.__sangT = (window.__sangT || 0) + 1; if (window.__sangT > 50) { window.__sangMoi = 1; const mo = [['giant', 'moiGiant'], ['meteor', 'moi_meteor'], ['hole', 'moi_hole'], ['t:sang', 'moiSang']].find(q => keyOn(q[0]) && !load(q[1], 0)); if (mo) { save(mo[1], 1); unlShow(mo[0]); window.__sangT = 0; if ((window.__sangN = (window.__sangN || 0) + 1) < 2) window.__sangMoi = 0; } /* mỗi lần vào game giới thiệu nhiều nhất 2 món */ } } /* 19/12: người chơi cũ đã qua màn 5: giới thiệu Pháo Cầu Vồng đúng một lần ở menu */
   if (HEROV) drawHeroes(); if (SHOPV) drawShop(); if (UNLV) drawUnlock(); // KIM CƯƠNG: kho tướng, cửa hàng, hoạt cảnh mở khoá nằm trên cùng
@@ -5503,7 +5499,7 @@ function powerUp() { // CHỦ DỰ ÁN 02/12: "tướng max cấp rồi bấm n�
 cv.addEventListener('contextmenu', e => e.preventDefault());
 cv.addEventListener('pointerdown', ev => {
   ev.preventDefault(); const { x, y } = toLogic(ev); audioOn();
-  if (portrait() && TOUCH && rotT > 0.4) { setSide(true); return; } /* 19/12: chạm màn nhắc xoay máy: vào chơi luôn */ if (portrait() || scene === 'load') return;
+  if (portrait() || scene === 'load') return;
   if (UNLV) { if (UNLV.t > 0.6) UNLV = null; return; } if (UNLV || SHOPV || HEROV || codex) window.__ovlT = performance.now(); /* 04/12 (chủ dự án: không bấm tắt được): chạm vào lớp phủ thì bản đồ thế giới bỏ qua chạm đó (trước: nút X của bảng HEROES trùng nút HEROES của bản đồ, đóng xong bản đồ mở lại ngay) */ if (SHOPV) { shopTap(x, y); return; } if (HEROV) { heroesTap(x, y); return; } // KIM CƯƠNG: lớp phủ nhận chạm trước
   if (codex) { codexTap(x, y); return; }
   if (scene === 'map') return; // VÒNG 15 (thiết kế màn): bản đồ thế giới tự nhận chạm (levels.js)
