@@ -56,7 +56,7 @@
   setInterval(() => { // gameplayStart / Stop, loadingStart / Stop theo trạng thái thật
     if (!G.sdk) return;
     const ld = scene === 'load'; if (ld !== G.loading) { G.loading = ld; sdkCall(s => ld ? s.game.loadingStart() : s.game.loadingStop()); }
-    const pl = scene === 'play' && !!S && !S.pause && !S.rdy && !G.adOn && !document.hidden && !codex; if (pl !== G.playing) { G.playing = pl; sdkCall(s => pl ? s.game.gameplayStart() : s.game.gameplayStop()); }
+    const pl = scene === 'play' && !!S && !S.pause && !S.rdy && !G.adOn && !document.hidden && !codex && !portrait(); if (pl !== G.playing) { G.playing = pl; sdkCall(s => pl ? s.game.gameplayStart() : s.game.gameplayStop()); }
   }, 300);
 
   // ================= LƯU =================

@@ -222,7 +222,7 @@
       const on = !!(g && g.scene === 'menu' && !g.codex && !g.NM && !ov);
       if (!btn) { if (!document.body) return; mk(); }
       if (!on) { if (btn.style.display !== 'none') btn.style.display = 'none'; if (panel && g && g.scene !== 'menu') close(); return; }
-      const a = g.toClient(R[0], R[1]), b = g.toClient(R[0] + R[2], R[1] + R[3]);
+      const a = g.toLocal(R[0], R[1]), b = g.toLocal(R[0] + R[2], R[1] + R[3]);
       const key = a.join() + b.join();
       if (key !== lastKey) { lastKey = key; const w = b[0] - a[0], h = b[1] - a[1]; btn.style.left = a[0] + 'px'; btn.style.top = a[1] + 'px'; btn.style.width = Math.max(44, w) + 'px'; btn.style.height = Math.max(30, h) + 'px'; btn.style.fontSize = Math.max(11, Math.min(17, h * 0.4)) + 'px'; }
       if (btn.style.display !== 'flex') btn.style.display = 'flex';
