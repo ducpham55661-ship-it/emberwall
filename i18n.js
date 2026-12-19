@@ -113,6 +113,7 @@
   }
   I.tr = tr;
   I.reset = () => { CACHE.clear(); DONE.clear(); LOWS.clear(); I.miss.clear(); try { TXC.clear(); } catch (e) { } }; // bảng về muộn (trang đã dựng xong): xoá bộ nhớ đệm, kể cả ảnh chữ của game
+  I.the = s => { const d = (window.I18N_D || {})[lang] || {}, v = d['~c ' + s.toLowerCase()] || d['~c ' + s]; if (v) DONE.add(v); return v || tr(s); }; // 19/12: chữ NGẮN riêng cho thẻ khay
   window.LT = tr; // dùng trong index.html khi phải dịch NGUYÊN câu trước khi cắt dòng
 
   const P = window.CanvasRenderingContext2D && CanvasRenderingContext2D.prototype;
@@ -127,9 +128,12 @@
     const dsc = Object.getOwnPropertyDescriptor(P, 'font');
     if (dsc && dsc.set) { const FC = new Map(); Object.defineProperty(P, 'font', { configurable: true, enumerable: dsc.enumerable, get: dsc.get, set(v) { let r = FC.get(v); if (r === undefined) { r = String(v).replace(/Fredoka,/, 'FredokaTR,'); if (FC.size < 500) FC.set(v, r); } dsc.set.call(this, r); } }); }
   }
-  if (lang === 'ru' || lang === 'vi') {
+  if (lang === 'ru' || lang === 'vi') { // 19/12: phông tròn vui cùng kiểu Fredoka cho tiếng Việt (Itim) và chữ Nga (Pangolin); chữ số, chữ Latin của bản Nga vẫn Fredoka
+    try { const ff = (n, f, u, x) => "@font-face{font-family:" + n + ";src:url(a/font/" + f + ")" + (f.endsWith('2') ? " format('woff2')" : '') + ";font-display:swap;" + (x || '') + "unicode-range:" + u + "}", st = document.createElement('style');
+      st.textContent = lang === 'vi' ? ff('EmbSo', 'Fredoka.ttf', 'U+0025,U+002B,U+002F-0039', 'font-weight:300 700;') + ff('EmbChu', 'itim-latin.woff2', 'U+0000-00FF,U+2000-206F', 'size-adjust:117%;') + ff('EmbChu', 'itim-viet.woff2', 'U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB', 'size-adjust:117%;') : ff('EmbChu', 'pangolin-nga.woff2', 'U+0400-045F,U+0490-0491,U+2116', 'size-adjust:108%;');
+      document.head.appendChild(st); const xong = () => { W.clear(); I.reset(); I.phong = (I.phong || 0) + 1; }; Promise.all([document.fonts.load('700 20px EmbChu', lang === 'vi' ? 'Aa ạưđ' : 'Жя'), document.fonts.load('700 20px EmbSo', '12')]).then(xong, xong); } catch (e) { }
     const dsc = Object.getOwnPropertyDescriptor(P, 'font');
-    if (dsc && dsc.set) { const FC = new Map(); Object.defineProperty(P, 'font', { configurable: true, enumerable: dsc.enumerable, get: dsc.get, set(v) { let r = FC.get(v); if (r === undefined) { r = String(v).replace(/Fredoka,\s*'Trebuchet MS',/, "'Segoe UI',Roboto,'Noto Sans','Helvetica Neue',Arial,").replace(/\bLilita,/, "'Segoe UI',Roboto,'Noto Sans',Arial,"); if (FC.size < 500) FC.set(v, r); } dsc.set.call(this, r); } }); }
+    if (dsc && dsc.set) { const FC = new Map(); Object.defineProperty(P, 'font', { configurable: true, enumerable: dsc.enumerable, get: dsc.get, set(v) { let r = FC.get(v); if (r === undefined) { r = String(v).replace(/Fredoka,\s*'Trebuchet MS',/, (lang === 'vi' ? 'EmbSo,EmbChu,' : 'Fredoka,EmbChu,') + "'Segoe UI',Roboto,'Noto Sans','Helvetica Neue',Arial,").replace(/\bLilita,/, (lang === 'vi' ? 'EmbSo,EmbChu,' : 'Lilita,EmbChu,') + "'Segoe UI',Roboto,'Noto Sans',Arial,"); if (FC.size < 500) FC.set(v, r); } dsc.set.call(this, r); } }); }
   }
 
   const fT = P.fillText, sT = P.strokeText, mT = P.measureText;
