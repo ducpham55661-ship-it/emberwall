@@ -234,6 +234,6 @@ window.I18N_NAMES = ['Frost Gremlin', 'War Hound', 'Mire Crawler', 'Tundra Howle
     'Boar Warlord', 'Thorn Treant', 'Yeti King', 'Horde King', 'Lava Blob', 'Blobling', 'Storm Beetle', // VÒNG 16: trùm vùng 1-3, quái mới
     'Sand Scorpion King', 'Bog Lurker', 'Sand Mummy', // VÒNG 17: quái mới vùng 6-7, trùm vùng 7
     'Bog Toad Brute', 'Desert Raider', 'Blizzard Yeti', 'Crystal Crusher', 'Ash Warlord', 'Goblin King', 'Marsh Toad', 'Tundra Yeti', 'Quarry Titan', 'Sky Brute', 'Night Raider', 'Shadow Treant', 'Sky Giant', 'Lava Titan', 'Horde Emperor', // 20 ZONE: trùm vùng 6-20
-    'Crossbow', 'Rainbow Cannon', 'Stone Giant', 'Fire Cannon', 'Cannon', 'Catapult', 'Goo Gun', 'Frost Gun', 'Storm Pylon', 'Pylon', 'Mortar Squad', 'Mortar', 'Wood Fence', 'Brick Wall', 'Stone Wall', 'Iron Spikes', 'Spikes', 'Trap', 'Lure', 'Spirit House', 'Fence',
+    'Crossbow', 'Rainbow Cannon', 'Stone Giant', 'Black Hole', 'Star Shower', 'Fire Cannon', 'Cannon', 'Catapult', 'Goo Gun', 'Frost Gun', 'Storm Pylon', 'Pylon', 'Mortar Squad', 'Mortar', 'Wood Fence', 'Brick Wall', 'Stone Wall', 'Iron Spikes', 'Spikes', 'Trap', 'Lure', 'Spirit House', 'Fence',
     'Fire Wolf', 'Moss Bear', 'Rock Turtle', 'Ice Falcon', 'Lucky Bug', 'Wolf', 'Bear', 'Turtle', 'Falcon', 'Bug', 'Wolf Den', 'Bear Hollow', 'Turtle Rock', 'Falcon Perch', 'Bug Mound',
     'Sunset Courtyard', 'Whisper Woods', 'Frostfang Rampart', 'Ember Canyon', 'Storm Bastion', 'Card Storm', 'Gold Rush', 'Golden Deck', 'No Weapons', 'Fire & Water'];
